@@ -9,7 +9,7 @@ import { parse } from 'yaml';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const POSTS = join(ROOT, 'content/blog'), AUTHORS = join(ROOT, 'content/authors');
-const SITE = 'https://agentdna.io';
+const SITE = 'https://agentdna.io', BLOG = '/media/blog'; // where the blog is served; old addresses redirect in vercel.json
 // in the repo but not part of the website (dotfiles are skipped as well)
 const PRIVATE = new Set(['dist', 'node_modules', 'content', 'scripts', 'sheets', 'package.json', 'package-lock.json', 'vercel.json']);
 
@@ -72,7 +72,7 @@ const readPost = (file, authors) => {
   if (missing(data.cover)) fail(`there is no cover image at ${data.cover}`);
   const body = m[2] || '';
   return {
-    ...data, date, slug, draft: !!data.draft, author, url: `/blog/${slug}`,
+    ...data, date, slug, draft: !!data.draft, author, url: `${BLOG}/${slug}`,
     day: new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
     minutes: Math.max(1, Math.round(body.split(/\s+/).length / 220)),
     ...render(body),
@@ -189,7 +189,7 @@ const page = ({ path, title, description, image, type = 'website', main, head = 
   h = swap(h, /<\/head>/, `  <link rel="stylesheet" href="blog.css">\n${head}</head>`);
   h = swap(h, /<body class="[^"]*">/, '<body class="page page--blog">');
   h = h.replaceAll(' aria-current="page"', '');
-  h = swap(h, /<a href="\/blog"(?= hidden>|>)/, '<a href="/blog" aria-current="true"'); // the nav link can be hidden
+  h = swap(h, /<a href="\/media\/blog"(?= hidden>|>)/, `<a href="${BLOG}" aria-current="true"`); // the nav link can be hidden
   h = swap(h, /<main>[\s\S]*?(?=<div class="closing )/, '<main>\n%%MAIN%%\n    ');
   h = swap(h, /<\/body>/, `${scripts}</body>`);
   // the blog sits in a folder, so the page's own links have to start from the root
@@ -226,7 +226,7 @@ const listPage = (posts) => {
         <button type="button" aria-pressed="true" data-category="">All</button>${cats.map((c) => `<button type="button" aria-pressed="false" data-category="${esc(c)}">${esc(c)}</button>`).join('')}
       </div>` : '';
   return page({
-    path: '/blog', title: 'Blog | AgentDNA',
+    path: BLOG, title: 'Blog | AgentDNA',
     description: 'Notes from AgentDNA on securing AI agents: identity, context-aware access, provenance and how to build with them.',
     scripts: '  <script src="blog.js"></script>\n',
     main: `    <section class="pg">
@@ -267,7 +267,7 @@ const postPage = (p, posts) => {
       <div class="pg">
         <header class="pg__hero post__head">
           <div>
-            <a class="post__back" href="/blog">${BACK} All posts</a>
+            <a class="post__back" href="${BLOG}">${BACK} All posts</a>
             <span class="pg__kicker">${esc(p.category)}${p.draft ? ' · Draft' : ''}</span>
             <h1 class="pg__title">${esc(p.title)}</h1>
             <p class="pg__lede">${esc(p.summary)}</p>
@@ -321,13 +321,13 @@ export function build({ drafts = false, out = join(ROOT, 'dist') } = {}) {
   for (const f of readdirSync(ROOT)) if (!f.startsWith('.') && !PRIVATE.has(f)) cpSync(join(ROOT, f), join(out, f), { recursive: true });
 
   const write = (path, html) => { mkdirSync(join(out, path), { recursive: true }); writeFileSync(join(out, path, 'index.html'), html); };
-  write('blog', listPage(posts));
+  write(BLOG, listPage(posts));
   for (const p of posts) write(p.url, postPage(p, posts));
 
   const live = posts.filter((p) => !p.draft);
   const entry = (path, date) => `  <url>\n    <loc>${SITE}${path}</loc>\n${date ? `    <lastmod>${date}</lastmod>\n` : ''}  </url>\n`;
   const map = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
-  writeFileSync(join(out, 'sitemap.xml'), swap(map, /<\/urlset>/, `${entry('/blog', live[0]?.date)}${live.map((p) => entry(p.url, p.date)).join('')}</urlset>`));
+  writeFileSync(join(out, 'sitemap.xml'), swap(map, /<\/urlset>/, `${entry(BLOG, live[0]?.date)}${live.map((p) => entry(p.url, p.date)).join('')}</urlset>`));
   console.log(`Built the site with ${posts.length} blog post${posts.length === 1 ? '' : 's'}${drafts ? ' (drafts included)' : ''}`);
 }
 

@@ -21,6 +21,9 @@ watch(ROOT, { recursive: true }, (_, file) => {
 
 const isFile = (p) => { try { return statSync(p).isFile(); } catch { return false; } };
 createServer((req, res) => {
+  // the redirects in vercel.json
+  const to = req.url.replace(/^\/media\/?$/, '/media/blog').replace(/^\/blog(?=\/|$)/, '/media/blog');
+  if (to !== req.url) { res.writeHead(307, { Location: to }).end(); return; }
   let path;
   try { path = join(OUT, decodeURIComponent(new URL(req.url, 'http://localhost').pathname)); } catch { res.writeHead(400).end(); return; }
   const file = path === OUT || path.startsWith(OUT + sep) ? [path, join(path, 'index.html')].find(isFile) : null;
@@ -29,4 +32,4 @@ createServer((req, res) => {
     const body = readFileSync(send);
     res.writeHead(file ? 200 : 404, { 'Content-Type': `${TYPES[extname(send)] || 'application/octet-stream'}; charset=utf-8`, 'Cache-Control': 'no-store' }).end(body);
   } catch { res.writeHead(503).end('Rebuilding, reload in a moment.'); }
-}).listen(PORT, '127.0.0.1', () => console.log(`http://localhost:${PORT}/blog`));
+}).listen(PORT, '127.0.0.1', () => console.log(`http://localhost:${PORT}/media/blog`));

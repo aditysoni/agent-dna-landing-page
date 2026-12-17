@@ -1,7 +1,7 @@
 # The blog
 
 Posts are the Markdown files in `content/blog`. On every push to `main`, Vercel runs `npm run build`, which turns them
-into `/blog` and `/blog/<file name>`. Edit them in Pages CMS, a free visual editor, or directly on GitHub.
+into `/media/blog` and `/media/blog/<file name>`. Edit them in Pages CMS, a free visual editor, or directly on GitHub.
 
 ## Setup (once)
 
@@ -34,4 +34,4 @@ Vercel: a post with missing details stops the build with its name and the reason
 
 ## On your computer
 
-`npm install` once, then `npm run dev` and open http://localhost:3000/blog. It shows drafts and rebuilds as you edit.
+`npm install` once, then `npm run dev` and open http://localhost:3000/media/blog. It shows drafts and rebuilds as you edit.
