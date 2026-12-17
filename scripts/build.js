@@ -189,7 +189,7 @@ const page = ({ path, title, description, image, type = 'website', main, head = 
   h = swap(h, /<\/head>/, `  <link rel="stylesheet" href="blog.css">\n${head}</head>`);
   h = swap(h, /<body class="[^"]*">/, '<body class="page page--blog">');
   h = h.replaceAll(' aria-current="page"', '');
-  h = swap(h, /<a href="\/blog">Blog<\/a>/, '<a href="/blog" aria-current="true">Blog</a>');
+  h = swap(h, /<a href="\/blog"(?= hidden>|>)/, '<a href="/blog" aria-current="true"'); // the nav link can be hidden
   h = swap(h, /<main>[\s\S]*?(?=<div class="closing )/, '<main>\n%%MAIN%%\n    ');
   h = swap(h, /<\/body>/, `${scripts}</body>`);
   // the blog sits in a folder, so the page's own links have to start from the root
