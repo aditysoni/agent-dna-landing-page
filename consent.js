@@ -12,7 +12,7 @@
   box.setAttribute('aria-label', 'Cookie choices');
   box.innerHTML = `
     <p class="consent__title">Cookies on AgentDNA</p>
-    <p class="consent__body">We keep a few preferences in your browser, like the layout you last viewed. No advertising or tracking cookies. <a href="cookies.html">Manage settings</a></p>
+    <p class="consent__body">We keep a few preferences in your browser, like the layout you last viewed. No advertising or tracking cookies. <a href="/cookies.html">Manage settings</a></p>
     <div class="consent__actions">
       <button class="btn btn--outline" type="button" data-consent="off">Reject optional</button>
       <button class="btn btn--primary" type="button" data-consent="on">Accept all</button>

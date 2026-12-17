@@ -1,0 +1,124 @@
+# The blog editor (https://app.pagescms.org). Each post is one Markdown file in content/blog; see content/README.md.
+media:
+  - name: blog-images
+    label: Blog images
+    input: assets/blog
+    output: /assets/blog
+    extensions: [jpg, jpeg, png, webp, gif]
+    rename: safe
+    maxsize: 4MB
+  - name: author-photos
+    label: Author photos
+    input: assets/authors
+    output: /assets/authors
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 1MB
+
+content:
+  - name: blog
+    label: Blog posts
+    type: collection
+    path: content/blog
+    filename: '{primary}.md'
+    view:
+      fields: [title, category, date, draft]
+      primary: title
+      sort: [date, title]
+      search: [title, summary]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: summary
+        label: Summary
+        description: One or two sentences, shown on the blog page, in search results and when the post is shared.
+        type: text
+        required: true
+        options:
+          maxlength: 200
+      - name: date
+        label: Date
+        description: Shown on the post. The newest post comes first.
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values: [Identity, Access, Provenance, Engineering, Company]
+      - name: author
+        label: Author
+        description: Not in the list? Add them under Authors first.
+        type: reference
+        required: true
+        options:
+          collection: authors
+          label: '{fields.name}'
+          search: name
+      - name: cover
+        label: Cover image
+        description: Optional, 1600 × 900 works best. Without one, the post gets a drawing for its category.
+        type: image
+        options:
+          media: blog-images
+      - name: draft
+        label: Draft
+        description: Drafts are not on the website. Turn this off and save to publish.
+        type: boolean
+        default: true
+      - name: body
+        label: Post
+        type: rich-text
+        options:
+          media: blog-images
+
+  - name: authors
+    label: Authors
+    type: collection
+    path: content/authors
+    format: yaml
+    filename: '{primary}.yml'
+    # posts point at these files, so renaming or deleting one would break its posts
+    operations: { rename: false, delete: false }
+    view:
+      fields: [name, role]
+      primary: name
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: role
+        label: Role
+        description: For example Security Engineer.
+        type: string
+        required: true
+      - name: photo
+        label: Photo
+        description: Optional, square, at least 200 × 200. Without one, their initials are shown.
+        type: image
+        options:
+          media: author-photos
+      - name: bio
+        label: Short bio
+        description: One or two sentences, shown at the end of their posts.
+        type: text
+        required: true
+        options:
+          maxlength: 280
+      - name: linkedin
+        label: LinkedIn
+        description: Optional, the full address starting with https://
+        type: string
+      - name: x
+        label: X
+        description: Optional, the full address starting with https://
+        type: string

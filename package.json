@@ -1,0 +1,14 @@
+{
+  "name": "agentdna-landing-page",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node --watch scripts/dev.js"
+  },
+  "dependencies": {
+    "marked": "^18.4.2",
+    "yaml": "^2.9.1"
+  }
+}
