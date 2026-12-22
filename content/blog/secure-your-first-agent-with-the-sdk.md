@@ -4,7 +4,7 @@ summary: One user, one agent, one request. Sign it, check it, record it, in abou
 date: 2026-12-09
 category: Engineering
 author: content/authors/agentdna-team.yml
-draft: false
+draft: true
 ---
 We'll take the smallest case there is. Alice asks an assistant to summarise a document, and the assistant answers. By the end you'll have a record of both, signed by whoever wrote them.
 

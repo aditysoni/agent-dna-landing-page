@@ -173,8 +173,10 @@ if (layers) {
 
 // Nav: highlight the section under the middle of the screen; nothing on the hero or unlinked sections.
 (() => {
-  const links = [...document.querySelectorAll('.nav__links a[href^="#"]')];
-  const map = new Map(links.map(a => [document.querySelector(a.getAttribute('href')), a]).filter(([s]) => s));
+  // a link inside a menu lights the menu's own button (SDK, Gateway and Dashboard light Product)
+  const top = a => { const g = a.closest('.nav__group'); return g ? g.querySelector('.nav__top') : a; };
+  const map = new Map([...document.querySelectorAll('.nav__links a[href^="#"]')].map(a => [document.querySelector(a.getAttribute('href')), top(a)]).filter(([s]) => s));
+  const links = [...document.querySelectorAll('.nav__top')];
   const watched = [...document.querySelectorAll('.hero, .layers, .between, .cover, .protects, .dev, .closing')];
   function update() {
     const mid = innerHeight / 2;
@@ -299,12 +301,12 @@ if (layers) {
   }));
 
 
-  // the DNA hero's layout: Showcase (default), Centered or Core (dnahero.css); the helix refits on restart
-  // (a new key, so a layout saved while Centered was the default doesn't hide the new default)
-  const hlTabs = panel ? [...panel.querySelectorAll('[data-hlayout]')] : [], HLKEY = 'agentdna-hero-layout-3';
+  // the DNA hero's layout: Showcase, Centered (default) or Core (dnahero.css); the helix refits on restart
+  // (a new key, so a layout saved while Showcase was the default doesn't hide the new default)
+  const hlTabs = panel ? [...panel.querySelectorAll('[data-hlayout]')] : [], HLKEY = 'agentdna-hero-layout-4';
   const dh = document.querySelector('.dh');
   const applyHL = (v, replay) => {
-    if (!dh || !hlTabs.some(t => t.dataset.hlayout === v)) v = 'showcase';
+    if (!dh || !hlTabs.some(t => t.dataset.hlayout === v)) v = 'centered';
     if (dh) dh.dataset.hlayout = v;
     hlTabs.forEach(t => t.setAttribute('aria-checked', t.dataset.hlayout === v));
     if (replay && window.DnaHero) window.DnaHero.restart();

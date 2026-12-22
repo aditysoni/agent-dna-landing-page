@@ -4,7 +4,7 @@ summary: You ask for a draft. Three agents later, an email has gone out. How a r
 date: 2026-12-11
 category: Provenance
 author: content/authors/ashish.yml
-draft: false
+draft: true
 ---
 Say you have three agents. A planner breaks work up, a researcher finds things, and a mailer writes and sends email.
 

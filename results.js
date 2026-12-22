@@ -33,3 +33,15 @@
     count();
   }, { threshold: 0.35 }).observe(sec);
 })();
+
+/* Health check ask (the card under the results band): its questions and CTA rise in once it scrolls into view. */
+(() => {
+  'use strict';
+  const probe = document.querySelector('.probe');
+  if (!probe) return;
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    probe.classList.add('is-in');
+  }, { threshold: 0.25 }).observe(probe);
+})();

@@ -139,6 +139,11 @@
 .post__doc code { padding: 2px 6px; border-radius: 6px; background: #f1f3f6; font: 400 .88em/1.5 "Google Sans Code", ui-monospace, monospace; color: var(--navy); }
 .post__doc pre { overflow-x: auto; margin: 28px 0; padding: 24px; border-radius: 16px; background: var(--navy-deep); }
 .post__doc pre code { padding: 0; background: none; font-size: 14px; line-height: 24px; color: #e1e9ff; }
+/* a diagram (a ```mermaid block): a light card, whatever the theme, so its lines stay readable */
+.post__diagram { overflow-x: auto; margin: 28px 0; padding: 24px; border-radius: 16px; background: #f8f9fc; box-shadow: inset 0 0 0 1px rgba(6,33,80,.08); text-align: center; }
+.post__doc .post__diagram pre { margin: 0; padding: 0; border-radius: 0; background: none; font: 400 13px/20px "Google Sans Code", ui-monospace, monospace; color: #3a4a66; text-align: left; }
+.post__doc .post__diagram pre[data-processed] { font: inherit; text-align: center; }
+.post__diagram svg { max-width: 100%; height: auto; }
 .post__table { overflow-x: auto; margin: 28px 0; }
 .post__table table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 24px; }
 .post__table th { padding: 12px 12px 12px 0; border-bottom: 1px solid rgba(6,33,80,.2); font-weight: 500; text-align: left; color: var(--ink); }

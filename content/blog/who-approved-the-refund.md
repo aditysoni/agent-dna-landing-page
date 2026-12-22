@@ -4,7 +4,7 @@ summary: A support agent sends £4,000 to the wrong customer. Finance wants a na
 date: 2026-12-16
 category: Identity
 author: content/authors/hari.yml
-draft: false
+draft: true
 ---
 Picture a Tuesday morning. Your support agent refunded £4,000 to the wrong customer overnight. Nobody hacked anything. Finance asks a fair question: who approved this?
 

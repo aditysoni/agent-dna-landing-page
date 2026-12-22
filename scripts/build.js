@@ -1,6 +1,6 @@
 // Builds the site into dist/: the static files as they are, plus the blog made from content/blog/*.md.
 // The blog's head, nav and footer are taken from about.html, so a change there reaches the blog too.
-// `npm run build` leaves drafts out; `npm run dev` includes them.
+// `npm run build` leaves drafts out; `npm run dev` keeps them off the blog too, and lists them at /media/blog/drafts.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -82,6 +82,7 @@ const readPost = (file, authors) => {
 // Markdown → sections, one per h2, so pages.js can follow the one being read in the contents list
 function render(body) {
   const toc = [], used = new Map();
+  let diagrams = false;
   const md = new Marked({
     renderer: {
       heading({ tokens, depth }) {
@@ -98,6 +99,12 @@ function render(body) {
         return `<a href="${esc(href)}"${title ? ` title="${esc(title)}"` : ''}${out ? ' target="_blank" rel="noopener"' : ''}>${this.parser.parseInline(tokens)}</a>`;
       },
       image: ({ href, title, text }) => `<img src="${esc(href)}" alt="${esc(text)}"${title ? ` title="${esc(title)}"` : ''} loading="lazy">`,
+      // a ```mermaid block is a diagram: the post page loads Mermaid to draw it (until then, and without JS, its source shows)
+      code({ text, lang }) {
+        if ((lang || '').trim() !== 'mermaid') return false;
+        diagrams = true;
+        return `<figure class="post__diagram"><pre class="mermaid">${esc(text)}</pre></figure>\n`;
+      },
       table(t) {
         const row = (cells, tag) => `<tr>${cells.map((c) => `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`).join('')}</tr>`;
         return `<div class="post__table"><table><thead>${row(t.header, 'th')}</thead><tbody>${t.rows.map((r) => row(r, 'td')).join('')}</tbody></table></div>\n`;
@@ -105,7 +112,7 @@ function render(body) {
     },
   });
   const html = md.parse(body);
-  return { toc, html: toc.length ? `${html}</section>` : html };
+  return { toc, diagrams, html: toc.length ? `${html}</section>` : html };
 }
 
 /* ---------- covers ---------- */
@@ -170,6 +177,15 @@ const drawing = (p) => {
 const cover = (p, eager) => `<div class="post-cover">${p.cover ? `<img src="${esc(p.cover)}" alt=""${eager ? '' : ' loading="lazy"'}>` : drawing(p)}</div>`;
 
 /* ---------- pages ---------- */
+// only on posts with a diagram: Mermaid from the CDN, drawn in the site's colours
+const MERMAID = `  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: false, theme: 'base', fontFamily: 'inherit', themeVariables: {
+      primaryColor: '#eef2fe', primaryBorderColor: '#3b6cf0', primaryTextColor: '#14246b', lineColor: '#5d6f96', textColor: '#14246b',
+      secondaryColor: '#f3f5fa', tertiaryColor: '#ffffff', noteBkgColor: '#f3f5fa', noteBorderColor: '#c9d5ff', noteTextColor: '#3a4a66',
+      actorBkg: '#eef2fe', actorBorder: '#3b6cf0', actorTextColor: '#14246b', signalColor: '#5d6f96', signalTextColor: '#14246b', fontSize: '15px' } });
+    mermaid.run({ querySelector: '.post__diagram pre.mermaid' });
+  </script>\n`;
 const shell = readFileSync(join(ROOT, 'about.html'), 'utf8');
 const swap = (html, find, put) => {
   if (!find.test(html)) throw new Error(`about.html changed: the blog can't find ${find} in it (see scripts/build.js)`);
@@ -189,7 +205,7 @@ const page = ({ path, title, description, image, type = 'website', main, head = 
   h = swap(h, /<\/head>/, `  <link rel="stylesheet" href="blog.css">\n${head}</head>`);
   h = swap(h, /<body class="[^"]*">/, '<body class="page page--blog">');
   h = h.replaceAll(' aria-current="page"', '');
-  h = swap(h, /<a href="\/media\/blog"(?= hidden>|>)/, `<a href="${BLOG}" aria-current="true"`); // the nav link can be hidden
+  h = swap(h, /(?<=<button class="nav__top")(?=[^>]*aria-controls="navMedia")/, ' aria-current="true"'); // the blog is under Media
   h = swap(h, /<main>[\s\S]*?(?=<div class="closing )/, '<main>\n%%MAIN%%\n    ');
   h = swap(h, /<\/body>/, `${scripts}</body>`);
   // the blog sits in a folder, so the page's own links have to start from the root
@@ -220,13 +236,14 @@ const band = `<section class="pg__section bl-band">
       </div>
     </section>`;
 
-const listPage = (posts) => {
+// the list; in `npm run dev` a second copy at /media/blog/drafts also shows the drafts
+const listPage = (posts, drafts = false) => {
   const cats = [...new Set(posts.map((p) => p.category))].sort();
   const chips = cats.length > 1 ? `<div class="bl-filter" role="group" aria-label="Filter by category" hidden>
         <button type="button" aria-pressed="true" data-category="">All</button>${cats.map((c) => `<button type="button" aria-pressed="false" data-category="${esc(c)}">${esc(c)}</button>`).join('')}
       </div>` : '';
   return page({
-    path: BLOG, title: 'Blog | AgentDNA',
+    path: drafts ? `${BLOG}/drafts` : BLOG, title: drafts ? 'Blog, with drafts | AgentDNA' : 'Blog | AgentDNA', draft: drafts,
     description: 'Notes from AgentDNA on securing AI agents: identity, context-aware access, provenance and how to build with them.',
     scripts: '  <script src="blog.js"></script>\n',
     main: `    <section class="pg">
@@ -262,7 +279,7 @@ const postPage = (p, posts) => {
   return page({
     path: p.url, title: `${p.title} | AgentDNA`, description: p.summary, image: p.cover, type: 'article', draft: p.draft,
     head: `  <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n`,
-    scripts: '  <script src="pages.js"></script>\n  <script src="blog.js"></script>\n',
+    scripts: `  <script src="pages.js"></script>\n  <script src="blog.js"></script>\n${p.diagrams ? MERMAID : ''}`,
     main: `    <article>
       <div class="pg">
         <header class="pg__hero post__head">
@@ -321,14 +338,17 @@ export function build({ drafts = false, out = join(ROOT, 'dist') } = {}) {
   for (const f of readdirSync(ROOT)) if (!f.startsWith('.') && !PRIVATE.has(f)) cpSync(join(ROOT, f), join(out, f), { recursive: true });
 
   const write = (path, html) => { mkdirSync(join(out, path), { recursive: true }); writeFileSync(join(out, path, 'index.html'), html); };
-  write(BLOG, listPage(posts));
-  for (const p of posts) write(p.url, postPage(p, posts));
-
+  // drafts stay off the list and out of other posts' "more" links; with drafts on, they get their own list and pages
   const live = posts.filter((p) => !p.draft);
+  if (drafts && slugs.has('drafts')) throw new Error(`A post can't have the address ${BLOG}/drafts: the dev server lists the drafts there`);
+  write(BLOG, listPage(live));
+  if (drafts) write(`${BLOG}/drafts`, listPage(posts, true));
+  for (const p of posts) write(p.url, postPage(p, p.draft ? posts : live));
+
   const entry = (path, date) => `  <url>\n    <loc>${SITE}${path}</loc>\n${date ? `    <lastmod>${date}</lastmod>\n` : ''}  </url>\n`;
   const map = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
   writeFileSync(join(out, 'sitemap.xml'), swap(map, /<\/urlset>/, `${entry(BLOG, live[0]?.date)}${live.map((p) => entry(p.url, p.date)).join('')}</urlset>`));
-  console.log(`Built the site with ${posts.length} blog post${posts.length === 1 ? '' : 's'}${drafts ? ' (drafts included)' : ''}`);
+  console.log(`Built the site with ${live.length} blog post${live.length === 1 ? '' : 's'}${drafts ? ` and ${posts.length - live.length} draft${posts.length - live.length === 1 ? '' : 's'} (at ${BLOG}/drafts)` : ''}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) build();

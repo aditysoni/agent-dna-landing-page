@@ -44,7 +44,52 @@
         <img class="brand__name" src="assets/logo-wordmark.png" alt="AgentDNA">
       </a>
       <nav class="nav__links" id="navLinks">
-        <a href="index.html#platform">Platform</a><a href="index.html#how-it-works">How it works</a><a href="index.html#integrations">Integrations</a><a href="index.html#product">Dashboard</a><a href="index.html#quick-start">Quick start</a><a href="/media/blog">Media</a>
+        <!-- Product: the two products, a picture of the one under the pointer, and the dashboard below (nav.js) -->
+        <div class="nav__group">
+          <button class="nav__top" type="button" aria-expanded="false" aria-controls="navProduct">Product<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button>
+          <div class="nav__panel" id="navProduct">
+            <div class="nav__list">
+              <a class="nav__item is-on" href="index.html#quick-start" data-pv="sdk"><small>SDK</small><span>Secure your agent in under a minute.</span></a>
+              <a class="nav__item" href="index.html#how-it-works" data-pv="gateway"><small>Gateway</small><span>Check every tool call before it runs.</span></a>
+            </div>
+            <div class="nav__preview" aria-hidden="true">
+              <div class="nav__pv is-on" data-pv="sdk">
+                <div class="nav__code"><i>$ pip install agent-dna</i>
+<pre><b>from</b> agentdna <b>import</b> AgentDNA
+
+agent = AgentDNA(<u>"Assistant"</u>, <u>"agent"</u>,
+                 api_key=API_KEY)
+code = agent.verify(workflow)</pre>
+                  <em>✓ agentdna.verify.success</em></div>
+              </div>
+              <div class="nav__pv" data-pv="gateway">
+                <div class="nav__gate"><i>Agent → Gateway → Tools</i>
+                  <span><code>gmail.send</code><b>Allowed</b></span>
+                  <span><code>drive.read</code><b>Allowed</b></span>
+                  <span class="is-denied"><code>records.delete</code><b>Denied</b></span></div>
+              </div>
+            </div>
+            <a class="nav__foot" href="index.html#product"><b>Dashboard</b><span>See every agent, decision and denial in one place.</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+        </div>
+        <a class="nav__top" href="index.html#platform">How it works</a>
+        <a class="nav__top" href="index.html#integrations">Integrations</a>
+        <!-- Media: the blog, and what is on its way; the newest post on the right -->
+        <div class="nav__group">
+          <button class="nav__top" type="button" aria-expanded="false" aria-controls="navMedia">Media<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button>
+          <div class="nav__panel" id="navMedia">
+            <div class="nav__list">
+              <a class="nav__item" href="/media/blog"><small>Blog</small><span>Notes on securing AI agents at work.</span></a>
+              <div class="nav__item nav__item--soon"><small>News <em>Soon</em></small><span>Announcements and press.</span></div>
+              <div class="nav__item nav__item--soon"><small>Insights <em>Soon</em></small><span>Research and reports.</span></div>
+            </div>
+            <div class="nav__preview">
+              <a class="nav__post" href="/media/blog/why-short-lived-tokens-are-not-enough-for-agentic-ai"><img src="/assets/blog/short-lived-tokens-cover.png" alt="" loading="lazy"><small>Latest post</small><b>Why short-lived tokens aren't enough for agentic AI</b></a>
+            </div>
+          </div>
+        </div>
+        <!-- phones and tablets: the two next steps, at the foot of the drawer -->
+        <div class="nav__more"><a class="btn btn--primary" href="demo.html">Get A Demo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn btn--outline" href="health-check.html">Free Security Health Check</a></div>
       </nav>
       <a class="btn btn--primary nav__cta" href="demo.html">Get A Demo</a>
       <button class="nav__menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
@@ -114,6 +159,7 @@
                 <img class="brand__name" src="assets/logo-wordmark.png" alt="AgentDNA">
               </a>
               <p>AgentDNA is a security platform that gives organizations visibility, control, and trust across their AI agent ecosystem.</p>
+              <nav class="footer__go" aria-label="Get started"><a href="demo.html">Get a demo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="health-check.html">Free Security Health Check <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></nav>
               <div class="social">
                 <a href="https://github.com/agent-dna" target="_blank" rel="noopener" aria-label="AgentDNA on GitHub"><span class="gh"><img src="assets/github-fill.svg" alt=""></span></a>
                 <a href="#" aria-label="Instagram" hidden><img src="assets/icon-instagram.svg" alt=""></a> <!-- hidden until there is an Instagram page -->
@@ -121,9 +167,10 @@
                 <a href="https://www.linkedin.com/company/agentdna" target="_blank" rel="noopener" aria-label="AgentDNA on LinkedIn"><img src="assets/icon-linkedin.svg" alt=""></a>
               </div>
             </div>
-            <nav class="footer__col" aria-label="Product"><h4>Product</h4><a href="index.html#platform">Platform</a><a href="index.html#how-it-works">How it works</a><a href="index.html#integrations">Integrations</a><a href="index.html#product">Dashboard</a><a href="index.html#quick-start">Quick start</a></nav>
-            <nav class="footer__col" aria-label="Security"><h4>Security</h4><a href="health-check.html">Security Health Check</a><a href="demo.html">Get a demo</a><a href="security.html">Report a vulnerability</a></nav>
-            <nav class="footer__col" aria-label="Company"><h4>Company</h4><a href="https://docs.agentdna.io" target="_blank" rel="noopener">Documentation</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a></nav>
+            <nav class="footer__col" aria-label="Product"><h4>Product</h4><a href="index.html#quick-start">SDK</a><a href="index.html#how-it-works">Gateway</a><a href="index.html#product">Dashboard</a></nav>
+            <nav class="footer__col" aria-label="Platform"><h4>Platform</h4><a href="index.html#platform">How it works</a><a href="index.html#integrations">Integrations</a><a href="https://docs.agentdna.io" target="_blank" rel="noopener">Documentation</a></nav>
+            <nav class="footer__col" aria-label="Media"><h4>Media</h4><a href="/media/blog">Blog</a><span>News <em>Soon</em></span><span>Insights <em>Soon</em></span></nav>
+            <nav class="footer__col" aria-label="Company"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="security.html">Report a vulnerability</a></nav>
           </div>
           <!-- ask an AI assistant about AgentDNA: each opens with the question filled in (hidden for now: remove `hidden` to show it) -->
           <div class="footer__ask" hidden>
@@ -141,6 +188,7 @@
 
 
   <script src="site.js"></script>
+  <script src="nav.js"></script>
   <script src="demo.js"></script>
   <script src="thanks.js"></script>
 </body>

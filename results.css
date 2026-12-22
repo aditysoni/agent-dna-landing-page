@@ -16,7 +16,7 @@
 .rs__fig { margin-bottom: 8px; font-size: 64px; font-weight: 400; line-height: 72px; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; white-space: nowrap;
   background: linear-gradient(90deg, #3b6cf0, #14246b); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .rs__label { font-size: 16px; font-weight: 500; line-height: 24px; }
-.rs__detail { font-size: 14px; line-height: 20px; color: var(--rs-muted); }
+.rs__detail { font-size: 15px; line-height: 22px; color: var(--rs-muted); text-wrap: pretty; }
 
 /* rises in once it scrolls into view */
 .rs__head, .rs__row li { opacity: 0; translate: 0 16px; transition: opacity 0.6s, translate 0.8s var(--rs-ease); }
@@ -25,7 +25,7 @@
 .rs.is-in .rs__head, .rs.is-in .rs__row li { opacity: 1; translate: 0 0; }
 
 @media (max-width: 1100px) {
-  .rs { padding: 0 24px; }
+  .rs { height: auto; min-height: 33svh; padding: 0 24px; }
   .rs__inner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .rs__row li { padding: 4px 24px; }
   .rs__row li:first-child { padding-left: 0; }
@@ -34,27 +34,97 @@
 @media (max-width: 720px) {
   .rs { height: auto; min-height: 0; margin: 32px auto; padding: 24px 16px; }
   .rs__title { font-size: 28px; line-height: 36px; }
-  .rs__row li { padding: 0 12px; }
-  .rs__fig { margin-bottom: 6px; font-size: 44px; line-height: 52px; }
-  .rs__label { font-size: 14px; line-height: 20px; white-space: nowrap; }
-  .rs__detail { display: none; }
+  /* phones: the figures stack, each beside its sentence, a hairline between */
+  .rs__row { grid-template-columns: minmax(0, 1fr); }
+  .rs__row li, .rs__row li:first-child { flex-direction: row; align-items: center; gap: 16px; padding: 12px 0; }
+  .rs__row li + li { border-left: 0; border-top: 1px solid var(--rs-line); }
+  .rs__fig { flex: 0 0 104px; margin-bottom: 0; font-size: 44px; line-height: 52px; }
+  .rs__label { font-size: 14px; line-height: 20px; }
+  .rs__detail { font-size: 14px; line-height: 20px; }
 }
 @media (max-width: 400px) {
-  .rs__row li { padding: 0 8px; }
-  .rs__fig { font-size: 36px; line-height: 44px; letter-spacing: -0.05em; }
+  .rs__fig { flex-basis: 88px; font-size: 36px; line-height: 44px; letter-spacing: -0.05em; }
   .rs__label { font-size: 13px; line-height: 18px; }
 }
 @media (max-width: 340px) {
-  .rs__fig { font-size: 30px; line-height: 38px; }
+  .rs__fig { flex-basis: 72px; font-size: 30px; line-height: 38px; }
   .rs__label { font-size: 12px; line-height: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rs__head, .rs__row li { transition: none; }
 }
 
+/* ---------- Health check ask: the page's one dark card. Three questions, each tagged with the control it tests (identity, access, audit), then the health check CTA ---------- */
+.probe { --probe-ink: #fff; --probe-soft: #b9c6e4; --probe-dim: #8292b8; --probe-accent: #9db9ff; --probe-line: rgba(175, 195, 255, .14); --probe-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: 1440px; margin: clamp(40px, 8vh, 96px) auto; padding: 0 16px; color: var(--probe-ink); }
+.probe * { box-sizing: border-box; }
+.probe h2, .probe p { margin: 0; }
+.probe__card { position: relative; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: stretch; padding: 64px 63px; /* the copy lines up with the results band above */ border-radius: 24px; overflow: hidden;
+  background: radial-gradient(55% 70% at 100% 0%, rgba(59, 108, 240, .38), transparent 70%), radial-gradient(45% 60% at 0% 100%, rgba(59, 108, 240, .16), transparent 70%), linear-gradient(160deg, #0a2a63, #062150 45%, #04173a);
+  box-shadow: inset 0 0 0 1px rgba(175, 195, 255, .1), 0 32px 64px -32px rgba(6, 33, 80, .5); }
+/* the questions: one to a row, numbered, each ending in its tag */
+.probe__qs { display: flex; flex-direction: column; padding-right: 64px; font-size: 30px; font-weight: 400; line-height: 40px; letter-spacing: -0.02em; }
+.probe__q { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 22px 0; }
+.probe__q:first-child { padding-top: 0; }
+.probe__q:last-child { padding-bottom: 0; }
+.probe__q + .probe__q { border-top: 1px solid var(--probe-line); }
+.probe__q > span { text-wrap: pretty; }
+.probe__q i { font: 500 13px/20px var(--mono); font-style: normal; letter-spacing: .04em; color: var(--probe-dim); }
+/* the highlight: a bright blue-to-cyan gradient, light enough to stand off the navy */
+.probe__q em { font-style: normal; font-weight: 600; white-space: nowrap; background: linear-gradient(90deg, #6a9bff, #9fdcff); -webkit-background-clip: text; background-clip: text; -webkit-box-decoration-break: clone; box-decoration-break: clone; color: transparent; }
+.probe__mark { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 10px; border-radius: 999px; background: rgba(157, 185, 255, .1); box-shadow: inset 0 0 0 1px rgba(157, 185, 255, .22); font: 500 12px/16px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--probe-accent); white-space: nowrap; }
+.probe__mark svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+/* the offer, behind a hairline */
+.probe__cta { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-left: 64px; border-left: 1px solid var(--probe-line); }
+.probe__lede { font-size: 24px; line-height: 32px; letter-spacing: -0.01em; color: var(--probe-ink); text-wrap: balance; }
+.probe__btn { margin-top: 28px; background: #fff; color: #062150; box-shadow: 0 12px 28px -12px rgba(0, 0, 0, .6); }
+.probe__btn:hover { background: #e6edff; }
+.probe__meta { display: flex; align-items: center; gap: 8px; margin-top: 16px !important; font-size: 14px; line-height: 20px; color: var(--probe-soft); }
+.probe__meta svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the rows rise in one after another, each tag landing after its question, then the offer */
+.probe__q, .probe__cta { opacity: 0; translate: 0 16px; transition: opacity 0.6s, translate 0.8s var(--probe-ease); }
+.probe__mark { opacity: 0; translate: 8px 0; transition: opacity 0.4s, translate 0.6s var(--probe-ease); }
+.probe__q:nth-child(2) { transition-delay: 0.1s; }
+.probe__q:nth-child(3) { transition-delay: 0.2s; }
+.probe__q:nth-child(1) .probe__mark { transition-delay: 0.45s; }
+.probe__q:nth-child(2) .probe__mark { transition-delay: 0.6s; }
+.probe__q:nth-child(3) .probe__mark { transition-delay: 0.75s; }
+.probe__cta { transition-delay: 0.9s; }
+.probe.is-in .probe__q, .probe.is-in .probe__cta { opacity: 1; translate: 0 0; }
+.probe.is-in .probe__mark { opacity: 1; translate: 0 0; }
+
+@media (max-width: 1100px) {
+  .probe__card { grid-template-columns: minmax(0, 1fr); padding: 48px 24px; }
+  .probe__qs { padding-right: 0; }
+  .probe__cta { margin-top: 40px; padding: 40px 0 0; border-left: 0; border-top: 1px solid var(--probe-line); }
+}
+@media (max-width: 720px) {
+  .probe { margin: 32px auto; }
+  .probe__card { padding: 32px 20px; border-radius: 18px; }
+  .probe__qs { font-size: 22px; line-height: 30px; }
+  /* phones: the tag drops under its question */
+  .probe__q { grid-template-columns: 22px minmax(0, 1fr); gap: 10px 12px; padding: 18px 0; align-items: start; }
+  .probe__q i { line-height: 30px; }
+  .probe__mark { grid-column: 2; justify-self: start; height: 28px; padding: 0 10px 0 8px; font-size: 11px; }
+  .probe__cta { margin-top: 28px; padding-top: 28px; }
+  .probe__lede { font-size: 19px; line-height: 28px; }
+  .probe__btn { margin-top: 24px; align-self: stretch; justify-content: space-between; white-space: normal; text-align: left; }
+  .probe__btn svg { flex: none; }
+}
+@media (max-width: 400px) {
+  .probe__q em { white-space: normal; } /* too narrow to hold a phrase on one line without stranding the words before it */
+}
+@media (prefers-reduced-motion: reduce) {
+  .probe__q, .probe__cta, .probe__mark { opacity: 1; translate: 0 0; transition: none; }
+}
+
 /* forced-dark:start: generated from the rules above, only when the browser forces a dark theme (see the forced-dark script in each page head) */
 html.forced-dark .rs { --rs-ink: #e9effe; --rs-muted: #a4afc2; --rs-line: #28354c; --rs-blue: #8ab0fc; color: #e9effe; }
-html.forced-dark .rs__row li + li { border-left: 1px solid #28354c; }
+html.forced-dark .rs__row li + li { border-color: #28354c; }
 html.forced-dark .rs__fig { background: none; color: #9db4ee; -webkit-text-fill-color: #9db4ee; }
 html.forced-dark .rs__detail { color: #a4afc2; }
+html.forced-dark .probe__card { background: radial-gradient(55% 70% at 100% 0%, rgba(59,108,240,0.3), transparent 70%), radial-gradient(45% 60% at 0% 100%, rgba(59,108,240,0.12), transparent 70%), linear-gradient(160deg, #16233f, #101a2f 45%, #0c1424); box-shadow: inset 0 0 0 1px rgba(175,195,255,0.12); }
+html.forced-dark .probe__btn { background: #3b6cf0; color: #ffffff; }
+html.forced-dark .probe__btn:hover { background: #5f87f7; }
 /* forced-dark:end */

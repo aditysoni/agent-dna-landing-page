@@ -4,7 +4,7 @@ summary: You can write "never delete anything" in the prompt. Or you can make th
 date: 2026-12-15
 category: Engineering
 author: content/authors/arnab-ghose.yml
-draft: false
+draft: true
 ---
 There are three places you can stop an agent from doing something it shouldn't.
 

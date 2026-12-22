@@ -1,4 +1,5 @@
-// `npm run dev`: builds with drafts, serves the result the way Vercel does, and rebuilds when a file changes.
+// `npm run dev`: builds the site, serves it the way Vercel does, and rebuilds when a file changes. The blog looks as it
+// will live; drafts are listed apart, at /media/blog/drafts.
 // It builds into a temporary folder, so it never clashes with `npm run build` or a second dev server.
 import { createServer } from 'node:http';
 import { mkdtempSync, readFileSync, rmSync, statSync, watch } from 'node:fs';
@@ -32,4 +33,4 @@ createServer((req, res) => {
     const body = readFileSync(send);
     res.writeHead(file ? 200 : 404, { 'Content-Type': `${TYPES[extname(send)] || 'application/octet-stream'}; charset=utf-8`, 'Cache-Control': 'no-store' }).end(body);
   } catch { res.writeHead(503).end('Rebuilding, reload in a moment.'); }
-}).listen(PORT, '127.0.0.1', () => console.log(`http://localhost:${PORT}/media/blog`));
+}).listen(PORT, '127.0.0.1', () => console.log(`http://localhost:${PORT}/media/blog\nhttp://localhost:${PORT}/media/blog/drafts (with drafts)`));
