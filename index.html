@@ -63,7 +63,7 @@
         <img class="brand__name" src="assets/logo-wordmark.png" alt="AgentDNA">
       </a>
       <nav class="nav__links" id="navLinks">
-        <!-- Product: the two products, a picture of the one under the pointer, and the dashboard below (nav.js) -->
+        <!-- Product: the two products, a picture of the one under the pointer (it opens that product too), and the dashboard below (nav.js) -->
         <div class="nav__group">
           <button class="nav__top" type="button" aria-expanded="false" aria-controls="navProduct">Product<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button>
           <div class="nav__panel" id="navProduct">
@@ -72,7 +72,7 @@
               <a class="nav__item" href="#how-it-works" data-pv="gateway"><small>Gateway</small><span>Check every tool call before it runs.</span></a>
             </div>
             <div class="nav__preview" aria-hidden="true">
-              <div class="nav__pv is-on" data-pv="sdk">
+              <a class="nav__pv is-on" data-pv="sdk" href="#quick-start" tabindex="-1">
                 <div class="nav__code"><i>$ pip install agent-dna</i>
 <pre><b>from</b> agentdna <b>import</b> AgentDNA
 
@@ -80,13 +80,15 @@ agent = AgentDNA(<u>"Assistant"</u>, <u>"agent"</u>,
                  api_key=API_KEY)
 code = agent.verify(workflow)</pre>
                   <em>✓ agentdna.verify.success</em></div>
-              </div>
-              <div class="nav__pv" data-pv="gateway">
+                <span class="nav__pv-go">Explore the SDK <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              </a>
+              <a class="nav__pv" data-pv="gateway" href="#how-it-works" tabindex="-1">
                 <div class="nav__gate"><i>Agent → Gateway → Tools</i>
                   <span><code>gmail.send</code><b>Allowed</b></span>
                   <span><code>drive.read</code><b>Allowed</b></span>
                   <span class="is-denied"><code>records.delete</code><b>Denied</b></span></div>
-              </div>
+                <span class="nav__pv-go">See the Gateway <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              </a>
             </div>
             <a class="nav__foot" href="#product"><b>Dashboard</b><span>See every agent, decision and denial in one place.</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>

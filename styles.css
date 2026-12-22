@@ -89,9 +89,15 @@ ol, ul { list-style: none; }
   .nav__list { display: flex; flex-direction: column; gap: 2px; }
   .nav__item { display: block; padding: 14px 16px; border-radius: 16px; transition: background .15s; }
   .nav__item.is-on, a.nav__item:hover { background: #f3f5fa; }
-  .nav__preview { position: relative; min-height: 264px; overflow: hidden; border-radius: 16px; background: linear-gradient(160deg, #e6ecfd, #f1f4fc); }
-  .nav__pv { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; visibility: hidden; opacity: 0; transition: opacity .2s, visibility 0s .2s; }
+  .nav__preview { position: relative; min-height: 300px; overflow: hidden; border-radius: 16px; background: linear-gradient(160deg, #e6ecfd, #f1f4fc); }
+  /* the picture is a link to the product it shows: people reach for it, so it answers */
+  a.nav__pv { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px 24px 52px; cursor: pointer; visibility: hidden; opacity: 0; transition: opacity .2s, visibility 0s .2s; }
   .nav__pv.is-on { visibility: visible; opacity: 1; transition: opacity .2s; }
+  .nav__pv > div { transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+  .nav__pv:hover > div { transform: translateY(-3px); }
+  .nav__pv-go { position: absolute; right: 20px; bottom: 16px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 20px; font-weight: 500; color: var(--navy); }
+  .nav__pv-go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+  .nav__pv:hover .nav__pv-go svg { transform: translateX(3px); }
   /* SDK: the first lines of the quick start */
   .nav__code { width: 100%; padding: 16px 18px; border-radius: 14px; background: var(--navy-deep); box-shadow: 0 16px 32px -16px rgba(6,33,80,.5); font: 400 12.5px/22px "Google Sans Code", ui-monospace, monospace; color: #e1e9ff; }
   .nav__code i { display: block; margin-bottom: 8px; font-style: normal; color: #7d8db0; }
@@ -990,6 +996,7 @@ html.forced-dark .nav__item.is-on, html.forced-dark a.nav__item:hover, html.forc
 html.forced-dark .nav__preview { background: #101a2e; }
 html.forced-dark .nav__gate span, html.forced-dark .nav__post { background: #060e1d; box-shadow: 0 0 0 1px rgba(175,195,255,.1); }
 html.forced-dark .nav__gate code { color: #e1edff; }
+html.forced-dark .nav__pv-go { color: #e1edff; }
 html.forced-dark .nav__gate b { color: #59ec96; } html.forced-dark .nav__gate .is-denied b { color: #ff8f8f; }
 html.forced-dark .nav__foot { border-top-color: rgba(175,195,255,.12); }
 html.forced-dark .nav.is-hero .nav__cta { background: #060e1d; color: #e9eef6; box-shadow: inset 0 0 0 1px rgba(175,195,255,0.225); }
