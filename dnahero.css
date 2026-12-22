@@ -71,7 +71,7 @@
 /* the helix sits lower, clear of the buttons (dnahero.js centres it on the slot, so this moves it down) */
 /* the copy sits a little lower than the card's top padding, and the helix keeps a clear gap below the button */
 .dh[data-hlayout="centered"] .dh__title { margin-top: 20px; }
-.dh[data-hlayout="centered"] .dh__band { margin-top: clamp(32px, 6vh, 72px); min-height: clamp(180px, 24vh, 340px); }
+.dh[data-hlayout="centered"] .dh__band { margin-top: clamp(8px, 2vh, 24px); min-height: clamp(200px, 28vh, 360px); }
 
 /* shared by the centred layouts: the headline's lines, the offer and the buttons all centre */
 .dh[data-hlayout="centered"] .dh__headline, .dh[data-hlayout="core"] .dh__headline { align-items: center; }
