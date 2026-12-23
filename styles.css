@@ -92,7 +92,7 @@ ol, ul { list-style: none; }
   .nav__preview { position: relative; min-height: 300px; overflow: hidden; border-radius: 16px; background: linear-gradient(160deg, #e6ecfd, #f1f4fc); }
   /* the picture is a link to the product it shows: people reach for it, so it answers */
   a.nav__pv { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px 24px 52px; cursor: pointer; visibility: hidden; opacity: 0; transition: opacity .2s, visibility 0s .2s; }
-  .nav__pv.is-on { visibility: visible; opacity: 1; transition: opacity .2s; }
+  .nav__pv.is-on { visibility: inherit; opacity: 1; transition: opacity .2s; } /* inherit, not visible: in a shut panel it must not catch the pointer */
   .nav__pv > div { transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
   .nav__pv:hover > div { transform: translateY(-3px); }
   .nav__pv-go { position: absolute; right: 20px; bottom: 16px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 20px; font-weight: 500; color: var(--navy); }
