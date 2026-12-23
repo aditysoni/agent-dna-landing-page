@@ -78,7 +78,7 @@
 .art--navy .s0 { stroke: rgba(200,215,255,.22); } .art--navy .s2 { stroke: #9db8ff; }
 
 /* ---------- authors: a round photo, or initials ---------- */
-.avatar { display: grid; flex: none; place-items: center; overflow: hidden; width: 44px; height: 44px; border-radius: 50%; background: var(--navy); font: 500 15px/1 var(--sans); color: #fff; }
+.avatar { display: grid; flex: none; place-items: center; overflow: hidden; width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(6,33,80,.12); background: var(--navy); font: 500 15px/1 var(--sans); color: #fff; }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .avatar--team img { width: 62%; height: 62%; object-fit: contain; }
 .post__by { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
