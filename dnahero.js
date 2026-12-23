@@ -389,9 +389,10 @@
         G.angle = ((180 - (mobile ? 64 : 72)) * Math.PI) / 180;
       }
       ({ halfW: G.halfW, hp: G.hp } = helixSpan()); // half a turn: the outer crossings sit just past the edges, or at the tips
-      // Centered: the headline sits above the loop, so a short screen leaves the slot little height. Rather than
-      // flatten the loop to fit (it reads thin), keep its proportions and draw it a little narrower.
-      if (G.box && !G.lens && !mobile && W >= 1100 && ROOT.dataset.hlayout === 'centered' && G.hp * 0.28 > ampMax) G.halfW = G.hp = Math.max(ampMax / 0.28, 160);
+      // Centered: the headline sits above the loop, so a short screen leaves the slot little height. The loop keeps
+      // its full width and flattens a little to fit (as the Showcase layout does); only once it would read thin
+      // (flatter than 1 : 5) is it drawn narrower instead.
+      if (G.box && !G.lens && !mobile && W >= 1100 && ROOT.dataset.hlayout === 'centered' && G.hp * 0.2 > ampMax) G.halfW = G.hp = Math.max(ampMax / 0.2, 160);
       G.span = G.lens ? G.halfW : G.hp; // how far along the axis the strands (and the comets' loop) run
       G.k = Math.PI / G.hp;
       G.amp = G.lens ? lensAmp() : Math.min(G.hp * (G.box ? (mobile ? 0.34 : W < 1100 ? 0.34 : ROOT.dataset.hlayout === 'showcase' || ROOT.dataset.hlayout === 'centered' ? 0.28 : 0.24) : 0.4), ampMax);
