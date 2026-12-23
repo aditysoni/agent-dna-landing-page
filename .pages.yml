@@ -109,11 +109,11 @@ content:
           media: author-photos
       - name: bio
         label: Short bio
-        description: One or two sentences, shown at the end of their posts.
+        description: A few sentences, shown at the end of their posts.
         type: text
         required: true
         options:
-          maxlength: 280
+          maxlength: 600
       - name: linkedin
         label: LinkedIn
         description: Optional, the full address starting with https://
