@@ -19,7 +19,7 @@
       if (!g.classList.contains('is-open')) { byHover = true; set(g, true); }
     });
     // a short wait, so the pointer can cross from the button to the panel
-    g.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') timer = setTimeout(() => set(g, false), 140); });
+    g.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && wide.matches) timer = setTimeout(() => set(g, false), 140); });
     btn.addEventListener('click', () => {
       if (!wide.matches) { const open = !g.classList.contains('is-open'); closeAll(g); set(g, open); return; }
       clearTimeout(timer);
