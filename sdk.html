@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentDNA SDK | Build trusted agentic workflows</title>
+  <meta name="description" content="A development kit for integrating AgentDNA into user applications, agentic workflows and MCP infrastructure: signed envelopes, verifiable delegation and encrypted access tokens.">
+  <link rel="canonical" href="https://agentdna.io/sdk">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#062150">
+  <!-- Forced dark: only when the browser itself darkens pages (Chrome's Auto Dark, Samsung Internet's dark mode) does
+       the site switch to its own dark styling (html.forced-dark, at the end of each stylesheet). Chrome reports its page
+       colour, `canvas`, as dark even for a light page. Samsung Internet recolours pages without telling the page (no
+       dark preference, `canvas` stays white), so it always gets the dark styling. A normal dark-mode setting elsewhere
+       keeps the light site. Re-checked every 1.5s and on return to the tab, since turning
+       Auto Dark on or off fires no event; a change is announced as `forceddarkchange` for the canvas drawings. -->
+  <script>(function () { var root = document.documentElement, mq = window.matchMedia && matchMedia('(prefers-color-scheme: dark)'), samsung = /SamsungBrowser/i.test(navigator.userAgent); function forced() { if (samsung) return true; var d = document.createElement('div'); d.style.cssText = 'display:none;background-color:canvas;color-scheme:light'; root.appendChild(d); var c = getComputedStyle(d).backgroundColor; d.remove(); return !!c && c !== 'rgb(255, 255, 255)'; } function check() { try { var on = forced(); if (on !== root.classList.contains('forced-dark')) { root.classList.toggle('forced-dark', on); try { dispatchEvent(new CustomEvent('forceddarkchange', { detail: on })); } catch (e) {} } } catch (e) {} } check(); setInterval(check, 1500); document.addEventListener('visibilitychange', check); addEventListener('focus', check); if (mq && mq.addEventListener) mq.addEventListener('change', check); })();</script>
+  <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=2">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AgentDNA">
+  <meta property="og:url" content="https://agentdna.io/sdk">
+  <meta property="og:title" content="AgentDNA SDK | Build trusted agentic workflows">
+  <meta property="og:description" content="A development kit for integrating AgentDNA into user applications, agentic workflows and MCP infrastructure: signed envelopes, verifiable delegation and encrypted access tokens.">
+  <meta property="og:image" content="https://agentdna.io/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&family=Google+Sans+Code:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="consent.js" defer></script>
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="product.css">
+</head>
+<body class="page page--product">
+
+  <!-- Nav (the landing page's own, its links pointing back to it) -->
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="brand" href="index.html" aria-label="AgentDNA home">
+        <span class="emblem"><img src="assets/logo-emblem.png" alt=""></span>
+        <img class="brand__name" src="assets/logo-wordmark.png" alt="AgentDNA">
+      </a>
+      <nav class="nav__links" id="navLinks">
+        <!-- Product: the two products, a picture of the one under the pointer (it opens that product too), and the dashboard below (nav.js) -->
+        <div class="nav__group">
+          <button class="nav__top" type="button" aria-current="true" aria-expanded="false" aria-controls="navProduct">Product<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button>
+          <div class="nav__panel" id="navProduct">
+            <div class="nav__list">
+              <a class="nav__item is-on" href="sdk.html" data-pv="sdk"><small>SDK</small><span>Secure your agent in under a minute.</span></a>
+              <a class="nav__item" href="gateway.html" data-pv="gateway"><small>Gateway</small><span>Check every tool call before it runs.</span></a>
+            </div>
+            <div class="nav__preview" aria-hidden="true">
+              <a class="nav__pv is-on" data-pv="sdk" href="sdk.html" tabindex="-1">
+                <div class="nav__code"><i>$ pip install agent-dna</i>
+<pre><b>from</b> agentdna <b>import</b> AgentDNA
+
+agent = AgentDNA(<u>"Assistant"</u>, <u>"agent"</u>,
+                 api_key=API_KEY)
+code = agent.verify(workflow)</pre>
+                  <em>✓ agentdna.verify.success</em></div>
+                <span class="nav__pv-go">Explore the SDK <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              </a>
+              <a class="nav__pv" data-pv="gateway" href="gateway.html" tabindex="-1">
+                <div class="nav__gate"><i>Agent → Gateway → Tools</i>
+                  <span><code>gmail.send</code><b>Allowed</b></span>
+                  <span><code>drive.read</code><b>Allowed</b></span>
+                  <span class="is-denied"><code>records.delete</code><b>Denied</b></span></div>
+                <span class="nav__pv-go">See the Gateway <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              </a>
+            </div>
+            <a class="nav__foot" href="index.html#product"><b>Dashboard</b><span>See every agent, decision and denial in one place.</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+        </div>
+        <a class="nav__top" href="index.html#platform">How it works</a>
+        <a class="nav__top" href="index.html#integrations">Integrations</a>
+        <!-- Media: the blog, and what is on its way; the newest post on the right -->
+        <div class="nav__group">
+          <button class="nav__top" type="button" aria-expanded="false" aria-controls="navMedia">Media<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button>
+          <div class="nav__panel" id="navMedia">
+            <div class="nav__list">
+              <a class="nav__item" href="/media/blog"><small>Blog</small><span>Notes on securing AI agents at work.</span></a>
+              <div class="nav__item nav__item--soon"><small>News <em>Soon</em></small><span>Announcements and press.</span></div>
+              <div class="nav__item nav__item--soon"><small>Insights <em>Soon</em></small><span>Research and reports.</span></div>
+            </div>
+            <div class="nav__preview">
+              <a class="nav__post" href="/media/blog/why-traditional-cybersecurity-measures-are-insufficient-for-ai-agents"><img src="/assets/blog/traditional-cybersecurity-cover.png" alt="" loading="lazy"><small>Latest post</small><b>Why Traditional Cybersecurity Measures Are Insufficient for AI Agents?</b></a>
+            </div>
+          </div>
+        </div>
+        <!-- phones and tablets: the two next steps, at the foot of the drawer -->
+        <div class="nav__more"><a class="btn btn--primary" href="demo.html">Get A Demo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn btn--outline" href="health-check.html">Security Health Check</a></div>
+      </nav>
+      <a class="btn btn--primary nav__cta" href="demo.html">Get A Demo</a>
+      <button class="nav__menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="pg">
+      <div class="pg__hero pg__hero--split">
+        <div>
+          <span class="eyebrow">AgentDNA SDK</span>
+          <h1 class="pg__title">Build trusted <span class="pg__accent">agentic workflows.</span></h1>
+          <p class="pg__lede">A development kit for integrating AgentDNA into user applications, agentic workflows and MCP infrastructure.</p>
+          <div class="pg__ctas">
+            <a class="btn btn--primary" href="https://docs.agentdna.io" target="_blank" rel="noopener">Explore the documentation <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+            <a class="btn btn--outline" href="contact.html">Talk to the team</a>
+          </div>
+          <div class="pd-pip"><i aria-hidden="true">$</i>pip install agent-dna<button type="button" id="pipCopy" aria-live="polite">Copy</button></div>
+        </div>
+        <!-- what the SDK makes: one envelope, with the fields the docs give it (example values) -->
+        <div class="pd-env">
+          <div class="pd-env__head">Signed envelope <span class="pd-tag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg>Verified</span></div>
+          <dl>
+            <div><dt>from</dt><dd>Assistant</dd></div>
+            <div><dt>to</dt><dd>GitHub MCP</dd></div>
+            <div><dt>payload</dt><dd>"Open the project README."</dd></div>
+            <div><dt>status_code</dt><dd>1000</dd></div>
+            <div><dt>hash</dt><dd>7d301e81…4dc12</dd></div>
+            <div><dt>signature</dt><dd>30450221…e1d38</dd></div>
+            <div><dt>parent_envelope</dt><dd>Alice → Assistant</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="pg__section" id="integration">
+      <div class="pd-head">
+        <h2 class="pg__h2">Integration with existing workflows</h2>
+        <p>Integrate the SDK at the user, agent and tool boundaries with minimal code.</p>
+      </div>
+      <!-- the samples follow docs.agentdna.io (Getting Started); keep the two in step -->
+      <div class="pd-points">
+        <div class="pd-tabs" role="tablist" aria-label="Where the SDK goes in">
+          <button type="button" role="tab" id="ptUser" aria-controls="pnUser" aria-selected="true"><i><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 13.5c.6-2.6 2.5-4 5-4s4.4 1.4 5 4"/></svg></i><div><b>User</b><span>Your application signs the request</span></div></button>
+          <button type="button" role="tab" id="ptAgent" aria-controls="pnAgent" aria-selected="false" tabindex="-1"><i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="5.5" width="10" height="7.5" rx="2"/><path d="M8 5.5V3M6.2 9v.6M9.8 9v.6"/></svg></i><div><b>Agent</b><span>Checks it, does the work, adds its own</span></div></button>
+          <button type="button" role="tab" id="ptTool" aria-controls="pnTool" aria-selected="false" tabindex="-1"><i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3" width="11" height="4" rx="1.2"/><rect x="2.5" y="9" width="11" height="4" rx="1.2"/><path d="M5 5h.1M5 11h.1"/></svg></i><div><b>Tool</b><span>Your MCP server checks every call</span></div></button>
+        </div>
+        <div class="pd-code">
+          <div role="tabpanel" id="pnUser" aria-labelledby="ptUser"><small>app.py</small>
+<pre tabindex="0"><b>from</b> agentdna.core <b>import</b> AgentDNA
+
+user = AgentDNA(name=<u>"Alice"</u>, type=<u>"user"</u>, api_key=API_KEY)
+
+<i># the first signed envelope</i>
+workflow = user.build(
+    payload=<u>'{"request": "Summarize this document."}'</u>
+)</pre></div>
+          <div role="tabpanel" id="pnAgent" aria-labelledby="ptAgent" hidden><small>agent.py</small>
+<pre tabindex="0"><b>from</b> agentdna.core <b>import</b> AgentDNA
+<b>from</b> agentdna.error <b>import</b> RESULT_OK
+
+assistant = AgentDNA(name=<u>"Assistant"</u>, type=<u>"agent"</u>, api_key=API_KEY)
+
+code = assistant.verify(workflow)
+<b>if</b> code != RESULT_OK:
+    failed = assistant.build(payload=<u>"invalid workflow received"</u>,
+                             verification_code=code)
+    assistant.record(failed)
+    <b>raise</b> RuntimeError(<u>"Invalid AgentDNA workflow"</u>)
+
+<i># your agent does its work, then extends the workflow</i>
+workflow = assistant.build(payload=result, previous_workflows=workflow)</pre></div>
+          <div role="tabpanel" id="pnTool" aria-labelledby="ptTool" hidden><small>mcp_server.py</small>
+<pre tabindex="0"><b>from</b> fastmcp <b>import</b> FastMCP
+<b>from</b> agentdna.core <b>import</b> AgentDNA
+<b>from</b> agentdna.mcp.server.fastmcp <b>import</b> AgentDNAMCPMiddleware
+<b>from</b> cbac <b>import</b> authorize
+
+server = AgentDNA(name=<u>"GitHub MCP"</u>, type=<u>"tool"</u>, api_key=API_KEY)
+
+mcp = FastMCP(<u>"GitHub MCP"</u>)
+mcp.add_middleware(AgentDNAMCPMiddleware(server, authorize))
+
+<i># the rest of your server stays as it is</i></pre></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pg__section" id="envelope">
+      <div class="pd-head">
+        <h2 class="pg__h2">The AgentDNA envelope</h2>
+        <p>Create a structured envelope containing the signed delegation and request context. Each delegation extends the envelope, forming a verifiable graph of authority.</p>
+      </div>
+      <!-- signed, extended and verified in turn once in view (product.js); shown finished without it -->
+      <div class="env-stage" id="envStage">
+        <button class="env-replay" type="button" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v3h3"/></svg>Replay</button>
+        <div class="env-flow">
+          <div class="env-stop">
+            <div class="env-stop__who"><b>User</b><span>Create and sign</span></div>
+            <div class="env-stop__box">
+              <div class="env"><div class="env__by">Alice <span class="pd-tag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg>Signed</span></div><p class="env__msg">Summarize the project README</p></div>
+            </div>
+          </div>
+          <div class="env-link" aria-hidden="true"><i></i></div>
+          <div class="env-stop">
+            <div class="env-stop__who"><b>Agent</b><span>Verify and extend</span></div>
+            <div class="env-stop__box">
+              <div class="env env--2"><div class="env__by">Assistant <span class="pd-tag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg>Signed</span></div>
+                <div class="env"><div class="env__by">Alice <span class="pd-tag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg>Verified</span></div><p class="env__msg">Summarize the project README</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="env-link" aria-hidden="true"><i></i></div>
+          <div class="env-stop">
+            <div class="env-stop__who"><b>Sub-agent / tool</b><span>Verify delegation</span></div>
+            <div class="env-stop__box">
+              <div class="env env--3"><div class="env__by">GitHub MCP <span class="pd-tag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg>Delegation verified</span></div>
+                <div class="env env--2"><div class="env__by">Assistant <span class="pd-tag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg>Verified</span></div>
+                  <div class="env"><div class="env__by">Alice <span class="pd-tag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg>Verified</span></div><p class="env__msg">Summarize the project README</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pg__section" id="access-tokens">
+      <div class="pd-split">
+        <div class="pd-split__text">
+          <h2 class="pg__h2">Secure transmission of access tokens</h2>
+          <p>Encrypt and transmit original access tokens within the workflow without exposing them to intermediate agents or MCP gateways.</p>
+          <p>Token decryption is handled through the identity-binding service.</p>
+        </div>
+        <ol class="tok">
+          <li><i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></i><div><b>Envelope</b><span>The access token is encrypted inside</span></div><code>encrypted</code></li>
+          <li><i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="5.5" width="10" height="7.5" rx="2"/><path d="M8 5.5V3M6.2 9v.6M9.8 9v.6"/></svg></i><div><b>Intermediate agents</b><span>Pass it on without seeing it</span></div><code>••••••••</code></li>
+          <li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l5 2v4c0 3-2 5-5 6-3-1-5-3-5-6V4z"/></svg></i><div><b>MCP gateway</b><span>Passes it on without seeing it</span></div><code>••••••••</code></li>
+          <li class="is-end"><i><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="11" r="2.5"/><path d="M6.8 9.2 13 3M10.5 5.5l2 2"/></svg></i><div><b>Identity-binding service</b><span>Handles decryption</span></div><code>decrypted</code></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="pg__section" id="dashboard">
+      <div class="pd-head">
+        <h2 class="pg__h2">User dashboard</h2>
+        <p>View agent activity, delegated intents and interaction history.</p>
+      </div>
+      <figure class="pd-win pd-win--gap">
+          <div class="mac__bar" aria-hidden="true"><span class="mac__dots"><i></i><i></i><i></i></span><span class="mac__title">dashboard.agentdna.io/visualize</span></div>
+          <img src="assets/visualize-screenshot.png" width="2940" height="1848" alt="AgentDNA dashboard: one interaction selected, with its delegation graph running from the user through two agents and a gateway to the apps, and the blocked step marked in red" loading="lazy" decoding="async">
+        </figure>
+    </section>
+
+    <section class="pg__section">
+      <div class="pg__band">
+        <div>
+          <h2>Get started</h2>
+          <p>Developer documentation and SDK integration guidance.</p>
+        </div>
+        <div class="pg__ctas">
+          <a class="btn btn--primary" href="https://docs.agentdna.io" target="_blank" rel="noopener">Explore the documentation <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+          <a class="btn btn--outline" href="contact.html">Talk to the team</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="closing closing--demo">
+        <footer class="footer">
+          <div class="footer__top">
+            <div class="footer__about">
+              <a class="brand" href="index.html" aria-label="AgentDNA home">
+                <span class="emblem"><img src="assets/logo-emblem.png" alt=""></span>
+                <img class="brand__name" src="assets/logo-wordmark.png" alt="AgentDNA">
+              </a>
+              <p>AgentDNA is a security platform that gives organizations visibility, control, and trust across their AI agent ecosystem.</p>
+              <nav class="footer__go" aria-label="Get started"><a href="demo.html">Get a demo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="health-check.html">Security Health Check <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></nav>
+              <div class="social">
+                <a href="https://github.com/agent-dna" target="_blank" rel="noopener" aria-label="AgentDNA on GitHub"><span class="gh"><img src="assets/github-fill.svg" alt=""></span></a>
+                <a href="#" aria-label="Instagram" hidden><img src="assets/icon-instagram.svg" alt=""></a> <!-- hidden until there is an Instagram page -->
+                <a href="https://x.com/Agent_DNA" target="_blank" rel="noopener" aria-label="AgentDNA on X"><img src="assets/icon-x.svg" alt=""></a>
+                <a href="https://www.linkedin.com/company/agentdna" target="_blank" rel="noopener" aria-label="AgentDNA on LinkedIn"><img src="assets/icon-linkedin.svg" alt=""></a>
+              </div>
+            </div>
+            <nav class="footer__col" aria-label="Product"><h4>Product</h4><a href="sdk.html">SDK</a><a href="gateway.html">Gateway</a><a href="index.html#product">Dashboard</a></nav>
+            <nav class="footer__col" aria-label="Platform"><h4>Platform</h4><a href="index.html#platform">How it works</a><a href="index.html#integrations">Integrations</a><a href="https://docs.agentdna.io" target="_blank" rel="noopener">Documentation</a></nav>
+            <nav class="footer__col" aria-label="Media"><h4>Media</h4><a href="/media/blog">Blog</a><span>News <em>Soon</em></span><span>Insights <em>Soon</em></span></nav>
+            <nav class="footer__col" aria-label="Company"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="security.html">Report a vulnerability</a></nav>
+          </div>
+          <!-- ask an AI assistant about AgentDNA: each opens with the question filled in (hidden for now: remove `hidden` to show it) -->
+          <div class="footer__ask" hidden>
+            <span class="footer__ask-label">Ask AI about AgentDNA</span>
+            <div class="ask"><a class="ask__tile" href="https://chatgpt.com/?q=What%20is%20AgentDNA%20%28agentdna.io%29%2C%20the%20security%20layer%20for%20AI%20agents%3F%20What%20does%20it%20do%20and%20how%20does%20it%20secure%20AI%20agents%3F" target="_blank" rel="noopener" aria-label="Ask ChatGPT about AgentDNA" title="ChatGPT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></a><a class="ask__tile" href="https://claude.ai/new?q=What%20is%20AgentDNA%20%28agentdna.io%29%2C%20the%20security%20layer%20for%20AI%20agents%3F%20What%20does%20it%20do%20and%20how%20does%20it%20secure%20AI%20agents%3F" target="_blank" rel="noopener" aria-label="Ask Claude about AgentDNA" title="Claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.45 11.40L12.82 0.80A0.82 0.82 0 0 0 11.18 0.80L10.55 11.40ZM13.55 12.26L17.99 3.95A0.82 0.82 0 0 0 16.60 3.08L11.09 10.72ZM13.19 13.02L22.00 7.83A0.82 0.82 0 0 0 21.25 6.37L11.88 10.44ZM12.50 13.49L21.52 13.49A0.82 0.82 0 0 0 21.63 11.85L12.70 10.60ZM11.71 13.54L21.11 18.90A0.82 0.82 0 0 0 22.01 17.52L13.29 11.11ZM11.00 13.21L16.06 21.39A0.82 0.82 0 0 0 17.51 20.62L13.56 11.85ZM10.53 12.55L10.80 22.96A0.82 0.82 0 0 0 12.44 23.02L13.43 12.65ZM10.45 11.77L6.25 19.98A0.82 0.82 0 0 0 7.66 20.82L12.93 13.26ZM10.76 11.04L1.89 16.89A0.82 0.82 0 0 0 2.71 18.31L12.21 13.56ZM11.43 10.54L2.02 11.01A0.82 0.82 0 0 0 1.99 12.65L11.37 13.44ZM12.23 10.45L3.25 5.79A0.82 0.82 0 0 0 2.41 7.19L10.74 12.93ZM12.96 10.76L7.56 2.67A0.82 0.82 0 0 0 6.14 3.49L10.44 12.21ZM10.10 12a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0Z"/></svg></a><a class="ask__tile" href="https://www.perplexity.ai/search?q=What%20is%20AgentDNA%20%28agentdna.io%29%2C%20the%20security%20layer%20for%20AI%20agents%3F%20What%20does%20it%20do%20and%20how%20does%20it%20secure%20AI%20agents%3F" target="_blank" rel="noopener" aria-label="Ask Perplexity about AgentDNA" title="Perplexity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></svg></a><a class="ask__tile" href="https://www.google.com/search?udm=50&amp;q=What%20is%20AgentDNA%20%28agentdna.io%29%2C%20the%20security%20layer%20for%20AI%20agents%3F%20What%20does%20it%20do%20and%20how%20does%20it%20secure%20AI%20agents%3F" target="_blank" rel="noopener" aria-label="Ask Google AI Mode about AgentDNA" title="Google AI Mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></a></div>
+          </div>
+          <div class="footer__bottom">
+            <span>© 2026 AgentDNA</span>
+            <nav><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="cookies.html">Cookie Settings</a></nav>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="site.js"></script>
+  <script src="nav.js"></script>
+  <script src="product.js"></script>
+</body>
+</html>
