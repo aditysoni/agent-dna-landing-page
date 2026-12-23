@@ -819,6 +819,7 @@ section[id], #health-check { scroll-margin-top: 80px; }
      Product and Media fold open and shut; without nav.js they are simply open. Demo and health check wait at the foot. */
   .nav__links { align-items: stretch; height: calc(100dvh - 80px); padding: 8px 20px 24px; overflow-y: auto; overscroll-behavior: contain; background: var(--page); border-bottom: 0; box-shadow: none; }
   html.nav-open { overflow: hidden; }
+  html.nav-open body { overflow: visible; } /* or the bar stops sticking and the drawer opens at the top of the page, out of sight */
   .nav__top { justify-content: space-between; width: 100%; height: auto; padding: 18px 4px; border-radius: 0; border-bottom: 1px solid rgba(6,33,80,.08); font-size: 20px; line-height: 28px; color: var(--ink); }
   .nav__top svg { width: 14px; height: 14px; color: #6b7a96; }
   .nav__group { border-bottom: 1px solid rgba(6,33,80,.08); }
