@@ -22,7 +22,7 @@ content:
     path: content/blog
     filename: '{primary}.md'
     view:
-      fields: [title, category, date, draft]
+      fields: [title, date, draft]
       primary: title
       sort: [date, title]
       search: [title, summary]
@@ -48,12 +48,6 @@ content:
         required: true
         options:
           format: yyyy-MM-dd
-      - name: category
-        label: Category
-        type: select
-        required: true
-        options:
-          values: [Identity, Access, Provenance, Engineering, Company]
       - name: author
         label: Author
         description: Not in the list? Add them under Authors first.
@@ -65,7 +59,7 @@ content:
           search: name
       - name: cover
         label: Cover image
-        description: Optional, 1600 × 900 works best. Without one, the post gets a drawing for its category.
+        description: Optional, 1600 × 900 works best. Without one, the post gets a drawing.
         type: image
         options:
           media: blog-images

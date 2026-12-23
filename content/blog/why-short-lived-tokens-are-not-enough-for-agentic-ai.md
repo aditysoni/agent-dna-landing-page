@@ -2,7 +2,6 @@
 title: Why short-lived tokens aren't enough for agentic AI
 summary: "Cost, latency and single-use authorization: OAuth 2.0 Token Exchange (RFC 8693) vs. AgentDNA's nested envelope architecture."
 date: 2026-12-22
-category: Access
 author: content/authors/hari.yml
 cover: /assets/blog/short-lived-tokens-cover.png
 draft: false

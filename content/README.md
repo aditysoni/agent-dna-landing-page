@@ -32,7 +32,6 @@ Vercel: a post with missing details stops the build with its name and the reason
   address; renaming the file breaks old links.
 - Use Heading 2 for sections. They make the "On this page" list.
 - Drafts are hidden from the website, but this repo is public, so anyone can read them on GitHub.
-- To add a category, add it to `values` in `.pages.yml`.
 
 ## On your computer
 

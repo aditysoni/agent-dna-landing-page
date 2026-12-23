@@ -61,7 +61,7 @@ const readPost = (file, authors) => {
   let data;
   try { data = parse(m[1]) || {}; } catch (e) { fail(e.message); }
   if (data.draft && !data.title) return { draft: true, untitled: true };
-  for (const k of ['title', 'summary', 'date', 'category', 'author']) if (!data[k]) fail(`"${k}" is missing`);
+  for (const k of ['title', 'summary', 'date', 'author']) if (!data[k]) fail(`"${k}" is missing`);
   const date = String(data.date).slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) fail(`"${data.date}" is not a date like 2026-12-16`);
   const slug = slugify(file.replace(/\.md$/, ''));
@@ -116,7 +116,7 @@ function render(body) {
 }
 
 /* ---------- covers ---------- */
-// No image: a drawing for the category, arranged from the post's address so every post keeps its own
+// No image: one of these drawings, picked and arranged from the post's address so every post keeps its own
 const random = (slug) => {
   let h = 2166136261;
   for (const c of slug) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
@@ -169,10 +169,10 @@ const art = {
     return out;
   },
 };
-const ART = { Identity: ['strand', 1], Access: ['scope', 0], Provenance: ['chain', 1], Engineering: ['code', 1] };
+const ART = [['strand', 1], ['scope', 0], ['chain', 1], ['code', 1]];
 const drawing = (p) => {
-  const [kind, navy] = ART[p.category] || ['strand', 0];
-  return `<svg class="art${navy ? ' art--navy' : ''}" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[kind](random(p.slug))}</svg>`;
+  const pick = random(p.slug), [kind, navy] = ART[pick(0, ART.length - 1)];
+  return `<svg class="art${navy ? ' art--navy' : ''}" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[kind](pick)}</svg>`;
 };
 const cover = (p, eager) => `<div class="post-cover">${p.cover ? `<img src="${esc(p.cover)}" alt=""${eager ? '' : ' loading="lazy"'}>` : drawing(p)}</div>`;
 
@@ -213,11 +213,10 @@ const page = ({ path, title, description, image, type = 'website', main, head = 
   return h.replace('%%MAIN%%', () => main);
 };
 
-const card = (p, first) => `<li class="bl-card" data-category="${esc(p.category)}"><a href="${p.url}">
+const card = (p, first) => `<li class="bl-card"><a href="${p.url}">
           ${cover(p, first)}
           <div class="bl-card__body">
-            <small>${esc(p.category)}${p.draft ? ' · Draft' : ''}</small>
-            <h2>${esc(p.title)}</h2>
+            ${p.draft ? '<small>Draft</small>' : ''}<h2>${esc(p.title)}</h2>
             <p>${esc(p.summary)}</p>
             <span class="bl-card__meta">${avatar(p.author)}<b>${esc(p.author.name)}</b><time datetime="${p.date}">${p.day.replace(/([A-Z][a-z]{2})[a-z]*/, '$1')}</time></span>
           </div>
@@ -238,10 +237,6 @@ const band = `<section class="pg__section bl-band">
 
 // the list; in `npm run dev` a second copy at /media/blog/drafts also shows the drafts
 const listPage = (posts, drafts = false) => {
-  const cats = [...new Set(posts.map((p) => p.category))].sort();
-  const chips = cats.length > 1 ? `<div class="bl-filter" role="group" aria-label="Filter by category" hidden>
-        <button type="button" aria-pressed="true" data-category="">All</button>${cats.map((c) => `<button type="button" aria-pressed="false" data-category="${esc(c)}">${esc(c)}</button>`).join('')}
-      </div>` : '';
   return page({
     path: drafts ? `${BLOG}/drafts` : BLOG, title: drafts ? 'Blog, with drafts | AgentDNA' : 'Blog | AgentDNA', draft: drafts,
     description: 'Notes from AgentDNA on securing AI agents: identity, context-aware access, provenance and how to build with them.',
@@ -257,7 +252,6 @@ const listPage = (posts, drafts = false) => {
     </section>
 
     <section class="bl">
-      ${chips}
       ${posts.length ? `<ul class="bl-grid">
         ${posts.map((p, i) => card(p, i === 0)).join('\n        ')}
       </ul>` : '<p class="bl-empty">No posts yet. The first one is on its way.</p>'}
@@ -268,8 +262,7 @@ const listPage = (posts, drafts = false) => {
 };
 
 const postPage = (p, posts) => {
-  const others = posts.filter((o) => o !== p);
-  const more = [...others.filter((o) => o.category === p.category), ...others.filter((o) => o.category !== p.category)].slice(0, 3);
+  const more = posts.filter((o) => o !== p).slice(0, 3); // the newest
   const ld = {
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.summary, datePublished: p.date,
     author: { '@type': p.author.team ? 'Organization' : 'Person', name: p.author.name, sameAs: [p.author.linkedin, p.author.x].filter(Boolean) },
@@ -285,8 +278,7 @@ const postPage = (p, posts) => {
         <header class="pg__hero post__head">
           <div>
             <a class="post__back" href="${BLOG}">${BACK} All posts</a>
-            <span class="pg__kicker">${esc(p.category)}${p.draft ? ' · Draft' : ''}</span>
-            <h1 class="pg__title">${esc(p.title)}</h1>
+            ${p.draft ? '<span class="pg__kicker">Draft</span>' : ''}<h1 class="pg__title">${esc(p.title)}</h1>
             <p class="pg__lede">${esc(p.summary)}</p>
             <div class="post__by">
               ${avatar(p.author)}
