@@ -25,9 +25,12 @@ createServer((req, res) => {
   // the redirects in vercel.json
   const to = req.url.replace(/^\/media\/?$/, '/media/blog').replace(/^\/blog(?=\/|$)/, '/media/blog');
   if (to !== req.url) { res.writeHead(307, { Location: to }).end(); return; }
+  // cleanUrls in vercel.json: /about serves about.html, and /about.html goes to /about
+  const clean = req.url.replace(/^([^?]*?)(?:\/index)?\.html(?=\?|$)/, (_, p) => p || '/');
+  if (clean !== req.url) { res.writeHead(308, { Location: clean }).end(); return; }
   let path;
   try { path = join(OUT, decodeURIComponent(new URL(req.url, 'http://localhost').pathname)); } catch { res.writeHead(400).end(); return; }
-  const file = path === OUT || path.startsWith(OUT + sep) ? [path, join(path, 'index.html')].find(isFile) : null;
+  const file = path === OUT || path.startsWith(OUT + sep) ? [path, `${path}.html`, join(path, 'index.html')].find(isFile) : null;
   const send = file || join(OUT, '404.html');
   try {
     const body = readFileSync(send);
