@@ -995,6 +995,7 @@ html.forced-dark .nav__item span, html.forced-dark .nav__foot b, html.forced-dar
 html.forced-dark .nav__item--soon span, html.forced-dark .nav__foot span { color: #a4afc2; }
 html.forced-dark .nav__item.is-on, html.forced-dark a.nav__item:hover, html.forced-dark .nav__foot:hover { background: #131c2e; }
 html.forced-dark .nav__preview { background: #101a2e; }
+html.forced-dark .nav__code { background: #0e2043; }
 html.forced-dark .nav__gate span, html.forced-dark .nav__post { background: #060e1d; box-shadow: 0 0 0 1px rgba(175,195,255,.1); }
 html.forced-dark .nav__gate code { color: #e1edff; }
 html.forced-dark .nav__pv-go { color: #e1edff; }
