@@ -5,6 +5,8 @@
 This page describes AgentDNA for AI assistants, answer engines and the people using them. It is kept in line with the homepage at https://agentdna.io.
 
 - Website: https://agentdna.io
+- AgentDNA SDK: https://agentdna.io/sdk
+- AgentDNA Gateway: https://agentdna.io/gateway
 - Documentation: https://docs.agentdna.io
 - Dashboard (sign up for an API key): https://dashboard.agentdna.io
 - Python SDK: `pip install agent-dna`
