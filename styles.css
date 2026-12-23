@@ -62,7 +62,7 @@ ol, ul { list-style: none; }
 /* Nav */
 .nav { position: sticky; top: 0; z-index: 50; background: rgba(254,254,254,.86); -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3); border-bottom: 1px solid rgba(6,33,80,.08); }
 .nav__inner { max-width: 1440px; height: 80px; margin: 0 auto; padding: 0 48px; display: flex; align-items: center; }
-/* the links sit in the middle of the bar; Product and Media open a panel below it (nav.js) */
+/* the links sit in the middle of the bar; Product, Media and Company open a panel below it (nav.js) */
 .nav__links { display: flex; align-items: center; gap: 4px; font-size: 15px; color: #3a4a66; }
 .nav__links a { position: relative; transition: color .2s; }
 .nav__top { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: none; font: inherit; color: inherit; white-space: nowrap; cursor: pointer; transition: color .2s, background .2s; }
@@ -112,6 +112,19 @@ ol, ul { list-style: none; }
   .nav__gate code { font: 400 13px/20px "Google Sans Code", ui-monospace, monospace; color: var(--navy); }
   .nav__gate b { padding: 2px 10px; border-radius: 999px; background: rgba(89,236,150,.28); font-size: 12px; line-height: 20px; font-weight: 500; color: var(--green-edge); }
   .nav__gate .is-denied b { background: rgba(236,89,89,.16); color: var(--red-edge); }
+  /* About: the page's own headline */
+  .nav__about { display: flex; flex-direction: column; justify-content: space-between; width: 100%; height: 208px; padding: 24px; border-radius: 14px; background: radial-gradient(80% 110% at 100% 0%, rgba(59,108,240,.55), transparent 70%), #062150; box-shadow: 0 16px 32px -16px rgba(6,33,80,.5); }
+  .nav__about img { width: 32px; height: 32px; object-fit: contain; }
+  .nav__about b { max-width: 300px; font-size: 24px; line-height: 32px; font-weight: 400; letter-spacing: -.02em; color: #fff; }
+  /* Contact: the topics on its form */
+  .nav__topics { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
+  .nav__topics i { width: 100%; margin-bottom: 4px; font-size: 12px; line-height: 16px; font-style: normal; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6b7a96; }
+  .nav__topics span { padding: 10px 16px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px rgba(6,33,80,.06), 0 8px 16px -12px rgba(6,33,80,.3); font-size: 15px; line-height: 20px; color: var(--ink); }
+  /* Report a vulnerability: the disclosure policy's terms, as one sheet */
+  .nav__policy { width: 100%; padding: 18px 20px 6px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(6,33,80,.06), 0 16px 32px -20px rgba(6,33,80,.35); font-size: 14px; line-height: 20px; color: var(--ink); }
+  .nav__policy b { display: block; padding-bottom: 12px; font-size: 16px; line-height: 24px; font-weight: 500; }
+  .nav__policy span { display: flex; justify-content: space-between; gap: 24px; padding: 12px 0; font-weight: 500; border-top: 1px solid rgba(6,33,80,.08); }
+  .nav__policy i { font-style: normal; font-weight: 400; color: var(--muted); }
   /* Media: the newest post */
   .nav__post { display: block; height: 100%; background: #fff; box-shadow: inset 0 0 0 1px rgba(6,33,80,.08); border-radius: 16px; overflow: hidden; }
   .nav__post img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
@@ -816,7 +829,7 @@ section[id], #health-check { scroll-margin-top: 80px; }
     visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .2s, transform .2s, visibility 0s .2s; }
   .nav.is-open .nav__links { visibility: visible; opacity: 1; transform: none; transition: opacity .2s, transform .2s; }
   /* the drawer fills the screen under the bar and scrolls on its own (the page behind is held still, nav.js).
-     Product and Media fold open and shut; without nav.js they are simply open. Demo and health check wait at the foot. */
+     Product, Media and Company fold open and shut; without nav.js they are simply open. Demo and health check wait at the foot. */
   .nav__links { align-items: stretch; height: calc(100dvh - 80px); padding: 8px 20px 24px; overflow-y: auto; overscroll-behavior: contain; background: var(--page); border-bottom: 0; box-shadow: none; }
   html.nav-open { overflow: hidden; }
   html.nav-open body { overflow: visible; } /* or the bar stops sticking and the drawer opens at the top of the page, out of sight */
@@ -844,7 +857,7 @@ section[id], #health-check { scroll-margin-top: 80px; }
   /* the rows arrive one after another as the drawer opens */
   .nav.is-open .nav__links > * { animation: nav-in .35s cubic-bezier(.2, .7, .2, 1) backwards; }
   .nav.is-open .nav__links > :nth-child(2) { animation-delay: .04s; } .nav.is-open .nav__links > :nth-child(3) { animation-delay: .08s; }
-  .nav.is-open .nav__links > :nth-child(4) { animation-delay: .12s; } .nav.is-open .nav__links > :nth-child(5) { animation-delay: .16s; }
+  .nav.is-open .nav__links > :nth-child(4) { animation-delay: .12s; } .nav.is-open .nav__links > :nth-child(5) { animation-delay: .16s; } .nav.is-open .nav__links > :nth-child(6) { animation-delay: .2s; }
   .nav__inner { position: relative; padding: 0 24px; }
   .layer { height: auto; padding-bottom: 16px; }
   .layers { padding: 72px 24px 80px; }
@@ -998,6 +1011,8 @@ html.forced-dark .nav__preview { background: #101a2e; }
 html.forced-dark .nav__code { background: #0e2043; }
 html.forced-dark .nav__gate span, html.forced-dark .nav__post { background: #060e1d; box-shadow: 0 0 0 1px rgba(175,195,255,.1); }
 html.forced-dark .nav__gate code { color: #e1edff; }
+html.forced-dark .nav__policy { background: #060e1d; box-shadow: 0 0 0 1px rgba(175,195,255,.1); } html.forced-dark .nav__policy span { border-top-color: rgba(175,195,255,.12); }
+html.forced-dark .nav__topics span { background: #060e1d; box-shadow: 0 0 0 1px rgba(175,195,255,.1); }
 html.forced-dark .nav__pv-go { color: #e1edff; }
 html.forced-dark .nav__gate b { color: #59ec96; } html.forced-dark .nav__gate .is-denied b { color: #ff8f8f; }
 html.forced-dark .nav__foot { border-top-color: rgba(175,195,255,.12); }

@@ -1,4 +1,4 @@
-// The nav's two menus (Product, Media) on every page: they open on hover, click or focus, and close on Escape,
+// The nav's menus (Product, Media, Company) on every page: they open on hover, click or focus, and close on Escape,
 // a click outside or when focus leaves. In the phone and tablet drawer they fold open and shut on a tap, one at a
 // time, starting with Product open; the page behind the open drawer is held still.
 // Without this script the menus still open on hover and focus, and are simply open in the drawer (styles.css).
@@ -43,7 +43,7 @@
     const open = groups.find((g) => g.classList.contains('is-open'));
     if (open && wide.matches) { set(open, false); open.querySelector('.nav__top').focus(); }
   });
-  // the drawer starts with Product open; the bar starts with both shut
+  // the drawer starts with Product open; the bar starts with all of them shut
   const reset = () => { closeAll(); if (!wide.matches) set(groups[0], true); };
   wide.addEventListener('change', reset);
   reset();

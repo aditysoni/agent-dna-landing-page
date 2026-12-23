@@ -205,7 +205,8 @@ const page = ({ path, title, description, image, type = 'website', main, head = 
   h = swap(h, /<\/head>/, `  <link rel="stylesheet" href="blog.css">\n${head}</head>`);
   h = swap(h, /<body class="[^"]*">/, '<body class="page page--blog">');
   h = h.replaceAll(' aria-current="page"', '');
-  h = swap(h, /(?<=<button class="nav__top")(?=[^>]*aria-controls="navMedia")/, ' aria-current="true"'); // the blog is under Media
+  h = h.replace(/(<button class="nav__top"[^>]*) aria-current="true"/g, '$1'); // about.html is under Company, the blog under Media
+  h = swap(h, /(?<=<button class="nav__top")(?=[^>]*aria-controls="navMedia")/, ' aria-current="true"');
   h = swap(h, /<main>[\s\S]*?(?=<div class="closing )/, '<main>\n%%MAIN%%\n    ');
   h = swap(h, /<\/body>/, `${scripts}</body>`);
   // the blog sits in a folder, so the page's own links have to start from the root
