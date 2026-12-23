@@ -231,7 +231,7 @@ const band = `<section class="pg__section bl-band">
         </div>
         <div class="pg__ctas">
           <a class="btn btn--primary" href="/demo.html">Get A Demo ${ARROW}</a>
-          <a class="btn btn--outline" href="/health-check.html">Free Security Health Check</a>
+          <a class="btn btn--outline" href="/health-check.html">Security Health Check</a>
         </div>
       </div>
     </section>`;
@@ -309,7 +309,7 @@ ${p.html}
             <a href="https://x.com/intent/post?url=${encodeURIComponent(SITE + p.url)}&amp;text=${encodeURIComponent(p.title)}" target="_blank" rel="noopener" aria-label="Share on X"><img src="/assets/icon-x.svg" alt=""></a>
             <button type="button" data-copy="${SITE + p.url}" hidden>Copy link</button>
           </div>
-          <a class="rail__card" href="/health-check.html"><b>How secure are your agents?</b><span>Get a security health score and a customised report in 5 minutes.</span><em>Free Security Health Check ${ARROW}</em></a>
+          <a class="rail__card" href="/health-check.html"><b>How secure are your agents?</b><span>Get a security health score and a customised report in 5 minutes.</span><em>Security Health Check ${ARROW}</em></a>
         </aside>
       </div>
     </article>

@@ -16,7 +16,7 @@ Secondary: the AI / platform engineers who implement it (install the SDK, wire a
 
 AgentDNA is a security layer for AI agents. It gives every agent a verifiable identity, enforces what the agent can access, and records every action, so teams can deploy autonomous AI with confidence.
 
-Success on the website means a security leader understands what AgentDNA checks between a user's prompt and an agent's output, and starts the Free Security Health Check.
+Success on the website means a security leader understands what AgentDNA checks between a user's prompt and an agent's output, and starts the Security Health Check.
 
 ## Positioning
 
@@ -36,7 +36,7 @@ AgentDNA checks every hand-off in an agent's work, not just the login at the sta
 ## Capabilities and Constraints
 
 - Generally available.
-- Primary call to action: **Free Security Health Check** (an instant security health score that identifies risks, gaps and control weaknesses across a company's AI agents; it takes 5 minutes to complete and produces a customised report). Secondary: **Get A Demo**. The SDK quick-start supports the engineer audience but is not the main conversion.
+- Primary call to action: **Security Health Check** (an instant security health score that identifies risks, gaps and control weaknesses across a company's AI agents; it takes 5 minutes to complete and produces a customised report). Secondary: **Get A Demo**. The SDK quick-start supports the engineer audience but is not the main conversion.
 - Navigation and footer link labels are not fixed: sensible guesses or placeholders are acceptable until real pages exist (currently "Item 1–5", "Sub 1 / Page 1").
 
 ## Brand Commitments
