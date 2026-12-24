@@ -59,21 +59,19 @@
   max-width: 1440px; margin: clamp(40px, 8vh, 96px) auto; padding: 0 16px; color: var(--probe-ink); }
 .probe * { box-sizing: border-box; }
 .probe h2, .probe p { margin: 0; }
-.probe__card { position: relative; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: stretch; padding: 64px 63px; /* the copy lines up with the results band above */ border-radius: 24px; overflow: hidden;
+.probe__card { position: relative; padding: 16px 24px 8px; border-radius: 24px; overflow: hidden;
   background: radial-gradient(55% 70% at 100% 0%, rgba(59, 108, 240, .38), transparent 70%), radial-gradient(45% 60% at 0% 100%, rgba(59, 108, 240, .16), transparent 70%), linear-gradient(160deg, #0a2a63, #062150 45%, #04173a);
   box-shadow: inset 0 0 0 1px rgba(175, 195, 255, .1), 0 32px 64px -32px rgba(6, 33, 80, .5); }
-/* the questions: one to a row, numbered */
-.probe__qs { display: flex; flex-direction: column; padding-right: 64px; font-size: 30px; font-weight: 400; line-height: 40px; letter-spacing: -0.02em; }
-.probe__q { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; gap: 20px; padding: 22px 0; }
-.probe__q:first-child { padding-top: 0; }
-.probe__q:last-child { padding-bottom: 0; }
+/* the questions, numbered, one to a row at every width */
+.probe__qs { display: flex; flex-direction: column; font-size: 30px; font-weight: 400; line-height: 40px; letter-spacing: -0.02em; }
+.probe__q { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; gap: 20px; padding: 24px 0; }
 .probe__q + .probe__q { border-top: 1px solid var(--probe-line); }
 .probe__q > span { text-wrap: pretty; }
 .probe__q i { font: 500 13px/20px var(--mono); font-style: normal; letter-spacing: .04em; color: var(--probe-dim); }
 /* the highlight: a bright blue-to-cyan gradient, light enough to stand off the navy */
 .probe__q em { font-style: normal; font-weight: 600; white-space: nowrap; background: linear-gradient(90deg, #6a9bff, #9fdcff); -webkit-background-clip: text; background-clip: text; -webkit-box-decoration-break: clone; box-decoration-break: clone; color: transparent; }
-/* the offer, behind a hairline */
-.probe__cta { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-left: 64px; border-left: 1px solid var(--probe-line); }
+/* the offer, under the questions: the line, the button, then the time, one below the other */
+.probe__cta { display: flex; flex-direction: column; align-items: flex-start; padding: 40px 0 36px 48px; /* lines up with the questions, past their numbers */ border-top: 1px solid var(--probe-line); }
 .probe__lede { font-size: 24px; line-height: 32px; letter-spacing: -0.01em; color: var(--probe-ink); text-wrap: balance; }
 .probe__btn { margin-top: 28px; background: #fff; color: #062150; box-shadow: 0 12px 28px -12px rgba(0, 0, 0, .6); }
 .probe__btn:hover { background: #e6edff; }
@@ -87,22 +85,19 @@
 .probe__cta { transition-delay: 0.45s; }
 .probe.is-in .probe__q, .probe.is-in .probe__cta { opacity: 1; translate: 0 0; }
 
-/* below 1280 the two columns squeeze the questions onto three lines, so the ask drops under them */
-@media (max-width: 1279px) {
-  .probe__card { grid-template-columns: minmax(0, 1fr); }
-  .probe__qs { padding-right: 0; }
-  .probe__cta { margin-top: 40px; padding: 40px 0 0; border-left: 0; border-top: 1px solid var(--probe-line); }
-}
-@media (max-width: 1100px) {
-  .probe__card { padding: 48px 24px; }
+/* wide screens: the copy lines up with the results band above */
+@media (min-width: 1101px) {
+  .probe__card { padding: 40px 63px 28px; }
+  .probe__qs { font-size: 36px; line-height: 48px; }
+  .probe__q { padding: 28px 0; }
 }
 @media (max-width: 720px) {
   .probe { margin: 32px auto; }
-  .probe__card { padding: 32px 20px; border-radius: 18px; }
+  .probe__card { padding: 14px 20px 4px; border-radius: 18px; }
   .probe__qs { font-size: 22px; line-height: 30px; }
   .probe__q { grid-template-columns: 22px minmax(0, 1fr); gap: 10px 12px; padding: 18px 0; align-items: start; }
   .probe__q i { line-height: 30px; }
-  .probe__cta { margin-top: 28px; padding-top: 28px; }
+  .probe__cta { padding: 28px 0; }
   .probe__lede { font-size: 19px; line-height: 28px; }
   .probe__btn { margin-top: 24px; align-self: stretch; justify-content: space-between; white-space: normal; text-align: left; text-wrap: balance; }
   .probe__btn svg { flex: none; }
