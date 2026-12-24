@@ -5,6 +5,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
+  "functions": {
+    "api/health-check.js": { "includeFiles": "api/_health-check/config/*.json" }
+  },
   "redirects": [
     {
       "source": "/media",
