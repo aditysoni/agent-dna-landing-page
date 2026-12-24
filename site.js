@@ -1,7 +1,7 @@
 // Shared by the inner pages (demo, about, legal, 404): the nav's phone and tablet menu, and where the forms send to.
 
-// The Apps Script web app that writes form submissions to the Google Sheet (see sheets/README.md). Used by demo.js
-// and vuln.js. Empty = nothing is sent (the forms still show their thank-you).
+// The Apps Script web app that writes form submissions to the Google Sheet (see sheets/README.md). Used by demo.js,
+// vuln.js and healthcheck.js. Empty = nothing is sent (the forms still show their thank-you).
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycby8hWCkM7x84VkC2Kk4P1o8Ei5V_EEczG2twwXDO_1lCgDIGn5VUllNLTvBBt6lo0TiuA/exec';
 
 // Sends one form to the sheet. `note` is the form's small print: on failure it shows the error until the next try,

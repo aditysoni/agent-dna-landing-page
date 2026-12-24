@@ -330,6 +330,12 @@ export function build({ drafts = false, out = join(ROOT, 'dist') } = {}) {
   mkdirSync(out);
   for (const f of readdirSync(ROOT)) if (!f.startsWith('.') && !PRIVATE.has(f)) cpSync(join(ROOT, f), join(out, f), { recursive: true });
 
+  // the health check's questions go into its page; the rules that rate the answers stay on the server (api/health-check.js)
+  const check = join(out, 'health-check.html'), slot = '<script type="application/json" id="hcQuestions"></script>', html = readFileSync(check, 'utf8');
+  if (!html.includes(slot)) throw new Error(`health-check.html changed: the questions have nowhere to go (${slot} is missing)`);
+  const questions = JSON.stringify(JSON.parse(readFileSync(join(ROOT, 'api/_health-check/config/questions.json'), 'utf8'))).replace(/</g, '\\u003c');
+  writeFileSync(check, html.replace(slot, () => slot.replace('><', () => `>${questions}<`)));
+
   const write = (path, html) => { mkdirSync(join(out, path), { recursive: true }); writeFileSync(join(out, path, 'index.html'), html); };
   // drafts stay off the list and out of other posts' "more" links; with drafts on, they get their own list and pages
   const live = posts.filter((p) => !p.draft);
