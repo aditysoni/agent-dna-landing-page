@@ -55,23 +55,21 @@
 }
 
 /* ---------- Health check ask: the page's one dark card. Three questions, then the health check CTA ---------- */
-.probe { --probe-ink: #fff; --probe-soft: #b9c6e4; --probe-dim: #8292b8; --probe-accent: #9db9ff; --probe-line: rgba(175, 195, 255, .14); --probe-ease: cubic-bezier(0.16, 1, 0.3, 1);
+.probe { --probe-ink: #fff; --probe-soft: #b9c6e4; --probe-accent: #9db9ff; --probe-line: rgba(175, 195, 255, .14); --probe-ease: cubic-bezier(0.16, 1, 0.3, 1);
   max-width: 1440px; margin: clamp(40px, 8vh, 96px) auto; padding: 0 16px; color: var(--probe-ink); }
 .probe * { box-sizing: border-box; }
 .probe h2, .probe p { margin: 0; }
 .probe__card { position: relative; padding: 16px 24px 8px; border-radius: 24px; overflow: hidden;
   background: radial-gradient(55% 70% at 100% 0%, rgba(59, 108, 240, .38), transparent 70%), radial-gradient(45% 60% at 0% 100%, rgba(59, 108, 240, .16), transparent 70%), linear-gradient(160deg, #0a2a63, #062150 45%, #04173a);
   box-shadow: inset 0 0 0 1px rgba(175, 195, 255, .1), 0 32px 64px -32px rgba(6, 33, 80, .5); }
-/* the questions, numbered, one to a row at every width */
+/* the questions, one to a row at every width */
 .probe__qs { display: flex; flex-direction: column; font-size: 30px; font-weight: 400; line-height: 40px; letter-spacing: -0.02em; }
-.probe__q { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; gap: 20px; padding: 24px 0; }
+.probe__q { padding: 24px 0; text-wrap: pretty; }
 .probe__q + .probe__q { border-top: 1px solid var(--probe-line); }
-.probe__q > span { text-wrap: pretty; }
-.probe__q i { font: 500 13px/20px var(--mono); font-style: normal; letter-spacing: .04em; color: var(--probe-dim); }
 /* the highlight: a bright blue-to-cyan gradient, light enough to stand off the navy */
 .probe__q em { font-style: normal; font-weight: 600; white-space: nowrap; background: linear-gradient(90deg, #6a9bff, #9fdcff); -webkit-background-clip: text; background-clip: text; -webkit-box-decoration-break: clone; box-decoration-break: clone; color: transparent; }
 /* the offer, under the questions: the line, the button, then the time, one below the other */
-.probe__cta { display: flex; flex-direction: column; align-items: flex-start; padding: 40px 0 36px 48px; /* lines up with the questions, past their numbers */ border-top: 1px solid var(--probe-line); }
+.probe__cta { display: flex; flex-direction: column; align-items: flex-start; padding: 40px 0 36px; border-top: 1px solid var(--probe-line); }
 .probe__lede { font-size: 24px; line-height: 32px; letter-spacing: -0.01em; color: var(--probe-ink); text-wrap: balance; }
 .probe__btn { margin-top: 28px; background: #fff; color: #062150; box-shadow: 0 12px 28px -12px rgba(0, 0, 0, .6); }
 .probe__btn:hover { background: #e6edff; }
@@ -95,15 +93,14 @@
   .probe { margin: 32px auto; }
   .probe__card { padding: 14px 20px 4px; border-radius: 18px; }
   .probe__qs { font-size: 22px; line-height: 30px; }
-  .probe__q { grid-template-columns: 22px minmax(0, 1fr); gap: 10px 12px; padding: 18px 0; align-items: start; }
-  .probe__q i { line-height: 30px; }
+  .probe__q { padding: 18px 0; }
   .probe__cta { padding: 28px 0; }
   .probe__lede { font-size: 19px; line-height: 28px; }
   .probe__btn { margin-top: 24px; align-self: stretch; justify-content: space-between; white-space: normal; text-align: left; text-wrap: balance; }
   .probe__btn svg { flex: none; }
 }
 @media (max-width: 384px) {
-  .probe__q > span { text-wrap: balance; }
+  .probe__q { text-wrap: balance; }
   .probe__q em { white-space: normal; } /* too narrow to hold a phrase on one line without stranding the words before it */
 }
 @media (prefers-reduced-motion: reduce) {
