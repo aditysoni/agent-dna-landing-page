@@ -191,35 +191,6 @@ html:has(.hc-box[open]) { overflow: hidden; }
   .hc-box[open], #hcRest.is-clear .hc-steps:not(.hc-more *), #hcRest.is-clear .hc-expo, #hcRest.is-clear .hc-finds { animation: none; }
 }
 
-/* the printed report: the profile alone, on white */
-@media print {
-  .nav, .closing, .consent, .hc-lock, .hc-box, .hc-talk, .hc-hero .pg__ctas { display: none !important; }
-  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .pg, .pg__section { padding: 0; }
-  .pg__hero { padding: 0; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
-  .pg__hero::before { display: none; }
-  .pg__title { font-size: 32px; line-height: 40px; }
-  .pg__hero--split, .hc-first { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .pg__section { margin-top: 32px; }
-  #hcReport .pg__h2 { font-size: 24px; line-height: 32px; break-after: avoid; }
-  .hc-panel { max-width: none; box-shadow: 0 0 0 1px rgba(6,33,80,.16); }
-  .hc-find, .hc-panel, .hc-steps li { break-inside: avoid; }
-  .hc-find { grid-template-columns: minmax(0, 1fr); padding: 14px 0; gap: 6px; }
-  .hc-find__head { flex-direction: row; align-items: center; justify-content: space-between; }
-  .hc-find h3 { font-size: 16px; line-height: 22px; }
-  .hc-find p, .hc-find p.hc-find__focus, .hc-unknown li { margin-top: 0; font-size: 13px; line-height: 19px; }
-  .hc-find p.hc-find__focus { margin-top: 8px; padding: 8px 12px; border-radius: 8px; }
-  .hc-find__focus b { font-size: 12px; line-height: 17px; }
-  .hc-find details, .hc-find dl { margin-top: 6px; }
-  .hc-find dl, .hc-find details p, #hcReport summary { font-size: 12px; line-height: 17px; }
-  .hc-find dd { margin-bottom: 6px; }
-  .hc-areas li { min-height: 0; padding: 8px 0; }
-  .hc-more .hc-steps li { padding: 8px 0; font-size: 13px; line-height: 19px; }
-  .hc-more .hc-steps i { line-height: 19px; }
-  .hc-finds, .hc-steps { margin-top: 12px; }
-  .hc-steps li { padding: 10px 0; font-size: 15px; line-height: 22px; }
-}
-
 /* forced-dark:start: only when the browser forces a dark theme (see the forced-dark script in the page head) */
 html.forced-dark .demo-page .eyebrow { background: none; box-shadow: none; color: #9db4ee; }
 html.forced-dark .hc__how { border-top: 1px solid rgba(175,195,255,0.125); color: #b3b8c0; }

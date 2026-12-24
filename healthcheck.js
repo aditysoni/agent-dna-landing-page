@@ -309,6 +309,7 @@
         <p>Questionnaire v${esc(r.versions.questionnaire)} · Rules v${esc(r.versions.rules)} · <a href="${esc(r.owaspReference)}" target="_blank" rel="noopener">OWASP reference</a></p>
       </section>`;
     card.hidden = true; report.hidden = false;
+    Paper.set(r); // what prints (healthpaper.js)
     window.scrollTo({ top: 0, behavior: 'instant' });
     report.querySelector('h1').focus({ preventScroll: true });
     $('hcAsk').addEventListener('submit', (e) => {
@@ -319,6 +320,7 @@
 
   // the details are in: the blur clears where it was, and the rest of the page (a note half typed, say) stays as it is
   const unlock = (r) => {
+    Paper.set(r, person);
     $('hcRest').innerHTML = rest(r); $('hcRest').className = 'is-clear';
     $('hcFor').innerHTML = forWhom(); report.querySelector('.hc-ask__note').innerHTML = replyTo();
   };
@@ -346,18 +348,9 @@
     if (what === 'view') { askDetails('view', toRest); return; }
     if (what === 'print') { if (person) window.print(); else askDetails('print', () => window.print()); return; }
     if (what === 'again') { answers = {}; saved = ''; details.reset(); } // a new health check, maybe for someone else
-    step = 0; report.hidden = true; card.hidden = false;
+    step = 0; report.hidden = true; card.hidden = false; Paper.set(null);
     window.scrollTo({ top: 0, behavior: 'instant' });
     draw(true);
   });
-  // on paper every "why" and the extra actions are open, and the forced dark theme is off
-  let opened = [], dark = false;
-  const root = document.documentElement;
-  addEventListener('beforeprint', () => {
-    opened = [...report.querySelectorAll('details:not([open])')]; opened.forEach((d) => { d.open = true; });
-    dark = root.classList.contains('forced-dark'); root.classList.remove('forced-dark');
-  });
-  addEventListener('afterprint', () => { opened.forEach((d) => { d.open = false; }); opened = []; if (dark) root.classList.add('forced-dark'); });
-
   draw();
 })();
