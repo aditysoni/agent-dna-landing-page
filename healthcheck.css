@@ -110,10 +110,10 @@
 .hc-lock__card p { margin: 6px 0 0; font-size: 15px; line-height: 22px; color: var(--muted); text-wrap: balance; }
 .hc-lock__card p.hc-lock__title { margin-top: 14px; font-size: 20px; font-weight: 500; line-height: 28px; color: var(--ink); }
 .hc-lock__card .btn { width: 100%; height: 48px; margin-top: 24px; padding-top: 0; padding-bottom: 0; }
-/* once they are, the blur clears */
+/* once they are, the blur clears (not in the closed "more actions" list, where it would start only when that's opened) */
 #hcRest { scroll-margin-top: 24px; }
 #hcRest h2 { outline: none; }
-#hcRest.is-clear .hc-steps, #hcRest.is-clear .hc-expo, #hcRest.is-clear .hc-finds { animation: hc-clear .9s cubic-bezier(.16,1,.3,1); }
+#hcRest.is-clear .hc-steps:not(.hc-more *), #hcRest.is-clear .hc-expo, #hcRest.is-clear .hc-finds { animation: hc-clear .9s cubic-bezier(.16,1,.3,1); }
 @keyframes hc-clear { from { filter: blur(7px); opacity: .7; } }
 
 /* the box that asks for them */
@@ -188,7 +188,7 @@ html:has(.hc-box[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hc__bar b { transition: none; }
-  .hc-box[open], #hcRest.is-clear .hc-steps, #hcRest.is-clear .hc-expo, #hcRest.is-clear .hc-finds { animation: none; }
+  .hc-box[open], #hcRest.is-clear .hc-steps:not(.hc-more *), #hcRest.is-clear .hc-expo, #hcRest.is-clear .hc-finds { animation: none; }
 }
 
 /* the printed report: the profile alone, on white */
