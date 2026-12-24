@@ -1,4 +1,4 @@
-// The form on Get a demo, Contact and Security Health Check (same markup and ids): checks each field, sends it to
+// The form on Get a demo and Contact (same markup and ids): checks each field, sends it to
 // the Google Sheet (sendToSheet, in site.js), then shows the thank-you state. The menu is in site.js.
 (() => {
   const form = document.getElementById('demoForm'), done = document.getElementById('demoDone');
@@ -7,7 +7,7 @@
     firstName: 'Enter your first name.', lastName: 'Enter your last name.',
     email: 'Enter a work email, like name@company.com.', company: 'Enter your company.',
     companySize: 'Choose your company size.', role: 'Choose your role.',
-    agentCount: 'Choose how many agents you run.', topic: 'Choose a topic.', message: 'Add a short message.',
+    topic: 'Choose a topic.', message: 'Add a short message.',
   };
   // one message under a field, shown after it's been left or on submit
   const show = (el) => {
@@ -45,7 +45,7 @@
       done.hidden = false;
       done.focus();
     };
-    // the page name picks the sheet tab (demo, contact, health-check); works for /contact.html and /contact/
+    // the page name picks the sheet tab (demo, contact); works for /contact.html and /contact/
     const page = location.pathname.replace(/\/$/, '').split('/').pop().replace(/\.html$/, '') || 'demo';
     // sendToSheet is in site.js; if that's an old cached copy, give the button back rather than freeze it
     const sent = typeof sendToSheet === 'function' ? sendToSheet({ ...data, form: page }, note) : Promise.reject();

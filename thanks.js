@@ -1,4 +1,4 @@
-// The thank-you on Get a demo, Contact and Security Health Check: a drawn check, the page's own thanks, then three
+// The thank-you on Get a demo and Contact: a drawn check, the page's own thanks, then three
 // "what happens next" steps (the first done, the second next). demo.js calls Thanks.show(data) once a form is sent.
 (() => {
   const form = document.getElementById('demoForm'), done = document.getElementById('demoDone');
@@ -17,7 +17,6 @@
   const STEPS = {
     demo: [['Request received', '{ago}'], ['We email you to find a time', 'A short note to {email} from the AgentDNA team.'], ['Your walkthrough', 'One of your agent flows, mapped from user to output.']],
     contact: [['Message received', '{ago}'], ['It reaches the right person', 'Product, sales, partnerships or press.'], ['We reply', 'To {email}.']],
-    'health-check': [['Details received', '{ago}'], ['We look at your agents', 'The agents you run and the tools they reach.'], ['Your customised report', 'A health score and prioritised next steps, sent to {email}.']],
   }[page] || [['Request received', '{ago}'], ['We email you', 'At {email}.'], ['We follow up', 'With what you asked for.']];
 
   const TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4 6.6 11.4 12.5 5"/></svg>';
