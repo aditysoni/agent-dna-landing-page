@@ -11,7 +11,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const POSTS = join(ROOT, 'content/blog'), AUTHORS = join(ROOT, 'content/authors');
 const SITE = 'https://agentdna.io', BLOG = '/media/blog'; // where the blog is served; old addresses redirect in vercel.json
 // in the repo but not part of the website (dotfiles are skipped as well)
-const PRIVATE = new Set(['dist', 'node_modules', 'content', 'scripts', 'sheets', 'package.json', 'package-lock.json', 'vercel.json']);
+const PRIVATE = new Set(['dist', 'node_modules', 'api', 'content', 'scripts', 'sheets', 'package.json', 'package-lock.json', 'vercel.json']);
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slugify = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
