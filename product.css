@@ -1,0 +1,216 @@
+/* ---------- Product pages: SDK and Gateway (built on styles.css and pages.css) ----------
+ * The colours that change when a browser forces a dark theme are variables, swapped once at the end. */
+.page--product { --card: #fff; --soft: #f3f5fa; --tint: #eef2fe; --tint-2: #dfe7ff; --head: #222; --body: #3a4a66; --dim: #5d6b85; --line: rgba(6,33,80,.1); --blue: #3b6cf0; --blue-ink: #14246b;
+  --ok-bg: rgba(89,236,150,.28); --ok: #0b6b33; --no-bg: rgba(236,89,89,.14); --no: #b32b2b; --lift: 0 32px 64px -40px rgba(20,36,107,.4); --code: "Google Sans Code", ui-monospace, monospace; }
+
+/* the homepage hero's label (dnahero.css): blue capitals between two fading lines, instead of the pill */
+.page--product .eyebrow { height: auto; gap: 14px; padding: 0; border-radius: 0; background: none; box-shadow: none; font-size: 12px; font-weight: 500; line-height: 16px; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; color: #3558c8; }
+.page--product .eyebrow::before, .page--product .eyebrow::after { content: ""; flex: none; width: 48px; height: 1px; background: linear-gradient(90deg, transparent, rgba(59,108,240,.6)); }
+.page--product .eyebrow::after { transform: scaleX(-1); }
+
+.pd-head { max-width: 720px; }
+.pd-head .pg__h2 { margin-top: 0; max-width: none; }
+.pd-head p, .pd-split__text > p { margin: 16px 0 0; max-width: 60ch; font-size: 17px; line-height: 28px; color: var(--body); }
+.pd-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: 72px; }
+.pd-split__text .pg__h2 { margin-top: 0; }
+.pd-list { display: grid; gap: 12px; margin-top: 24px; }
+.pd-list li { position: relative; padding-left: 28px; font-size: 16px; line-height: 24px; color: var(--body); }
+.pd-list svg { position: absolute; left: 0; top: 4px; width: 16px; height: 16px; fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pd-tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: var(--ok-bg); font: 500 12px/20px var(--sans); color: var(--ok); white-space: nowrap; }
+.pd-tag svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- SDK hero: the install line, and one envelope opened up ---------- */
+.pd-pip { display: inline-flex; align-items: center; gap: 12px; height: 44px; margin-top: 24px; padding: 0 6px 0 16px; border-radius: 12px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); font: 400 14px/20px var(--code); color: var(--head); }
+.pd-pip i { font-style: normal; color: var(--dim); }
+.pd-pip button { height: 32px; min-width: 68px; padding: 0 12px; border-radius: 8px; background: var(--soft); font: 500 13px/16px var(--sans); text-align: center; color: var(--blue-ink); transition: background .2s; }
+.pd-pip button:hover { background: var(--tint-2); }
+.pd-pip button:focus-visible, .pd-tabs button:focus-visible, .env-replay:focus-visible { outline: 2px solid #2b5cff; outline-offset: 2px; }
+.pd-env { border-radius: 20px; background: var(--card); box-shadow: 0 0 0 1px var(--line), var(--lift); overflow: hidden; }
+.pd-env__head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 500; line-height: 24px; color: var(--head); }
+.pd-env dl { margin: 0; padding: 8px 20px 12px; }
+.pd-env dl div { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 12px; padding: 9px 0; font: 400 13px/20px var(--code); }
+.pd-env dl div + div { border-top: 1px solid var(--line); }
+.pd-env dt { color: var(--dim); }
+.pd-env dd { margin: 0; color: var(--head); overflow-wrap: anywhere; }
+
+/* ---------- tabs: one set of buttons, one panel at a time (product.js) ---------- */
+.pd-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.pd-tabs button { transition: background .2s, color .2s, box-shadow .2s; }
+[role="tabpanel"][hidden] { display: none; }
+
+/* SDK: the points where it goes in (left), the code for each (right) */
+.pd-points { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 1.9fr); gap: 16px; margin-top: 48px; }
+.pd-points .pd-tabs { position: relative; flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+.pd-points .pd-tabs button { position: relative; flex: 1; display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 16px; padding: 20px; border-radius: 16px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.pd-points .pd-tabs button + button::before { content: ""; position: absolute; left: 40px; top: -8px; height: 8px; border-left: 1px dashed var(--dim); }
+.pd-points .pd-tabs button:hover { background: var(--soft); }
+.pd-points .pd-tabs button[aria-selected="true"] { background: var(--tint); box-shadow: inset 0 0 0 1px var(--blue); }
+.pd-points .pd-tabs i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); color: var(--blue-ink); }
+.pd-points .pd-tabs i svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.pd-points .pd-tabs b { display: block; font-size: 17px; font-weight: 500; line-height: 24px; color: var(--head); }
+.pd-points .pd-tabs span { display: block; margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--dim); }
+.pd-code { display: grid; border-radius: 20px; background: #0e2043; box-shadow: var(--lift); overflow: hidden; }
+.pd-code > div { grid-area: 1 / 1; min-width: 0; }
+.pd-code [role="tabpanel"][hidden] { display: block; visibility: hidden; } /* keeps the box as tall as the longest sample */
+.pd-code small { display: block; padding: 14px 24px; border-bottom: 1px solid rgba(201,213,255,.12); font: 400 13px/20px var(--code); color: #9aa9cb; }
+.pd-code pre { margin: 0; padding: 20px 24px 24px; overflow-x: auto; font: 400 13.5px/23px var(--code); color: #e1e9ff; tab-size: 4; }
+.pd-code pre:focus-visible { outline: 2px solid #8fb0ff; outline-offset: -4px; border-radius: 16px; }
+.pd-code pre b { font-weight: 400; color: #9db8ff; }
+.pd-code pre u { text-decoration: none; color: #59ec96; }
+.pd-code pre i { font-style: normal; color: #8c9bbd; }
+
+/* ---------- the envelope: each stop checks it, then wraps it in a layer of its own ---------- */
+.env-stage { position: relative; margin-top: 48px; padding: 32px; border-radius: 24px; background: var(--soft); box-shadow: inset 0 0 0 1px var(--line); }
+.env-flow { display: grid; grid-template-columns: minmax(0, .85fr) 56px minmax(0, 1fr) 56px minmax(0, 1.15fr); align-items: center; }
+.env-stop { display: grid; grid-template-rows: auto 1fr; align-self: stretch; }
+.env-stop__who { display: flex; flex-direction: column; margin-bottom: 20px; }
+.env-stop__who b { font-size: 18px; font-weight: 500; line-height: 24px; color: var(--head); }
+.env-stop__who span { font-size: 15px; line-height: 22px; color: var(--dim); }
+.env-stop__box { align-self: center; }
+.env { padding: 12px; border-radius: 16px; background: var(--card); box-shadow: 0 0 0 1px rgba(59,108,240,.3); }
+.env .env { margin-top: 12px; }
+.env--2 { background: var(--tint); }
+.env--3 { background: var(--tint-2); }
+.env__by { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 500; line-height: 20px; color: var(--blue-ink); }
+.env__msg { margin: 8px 0 0; font: 400 13px/20px var(--code); color: var(--body); }
+.env-link { position: relative; align-self: center; height: 1px; margin: 44px 8px 0; background: var(--dim); opacity: .6; }
+.env-link::before { content: ""; position: absolute; right: 0; top: -3px; width: 6px; height: 6px; border: solid var(--dim); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+.env-link i { position: absolute; inset: 0; background: var(--blue); }
+.env-replay { position: absolute; right: 24px; top: 24px; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 10px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; font-weight: 500; color: var(--blue-ink); }
+.env-replay[hidden] { display: none; }
+.env-replay svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.env-replay:hover { box-shadow: inset 0 0 0 1px var(--blue); }
+/* played once in view (product.js adds is-live, then lets each part in by taking its wait- class away). The envelope
+ * itself travels to the next stop, is checked there, and a new layer closes round it: .shell::before is that layer.
+ * Without the script everything is simply shown */
+.is-live .env-stop__who { transition: opacity .5s; }
+.is-live .wait-stop .env-stop__who { opacity: .45; }
+.is-live .env { transition: opacity .5s, transform .6s cubic-bezier(.16,1,.3,1), box-shadow .4s; }
+.is-live .wait-in { opacity: 0; transform: translateY(8px); }
+.is-live .wait-trip { opacity: 0; }
+.is-live .is-trip { box-shadow: 0 0 0 1px var(--blue), 0 20px 32px -16px rgba(20,36,107,.45); }
+.is-live .env__by { transition: opacity .35s .15s; }
+.is-live .shell { position: relative; isolation: isolate; background: none; box-shadow: none; }
+.is-live .shell::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 16px; background: var(--tint); box-shadow: 0 0 0 1px rgba(59,108,240,.3); transition: inset .6s cubic-bezier(.16,1,.3,1), opacity .25s; }
+.is-live .env--3.shell::before { background: var(--tint-2); }
+.is-live .wait-wrap::before { inset: 48px 12px 12px; opacity: 0; }
+.is-live .wait-wrap > .env__by { opacity: 0; }
+.is-live .pd-tag { transition: opacity .2s, transform .35s cubic-bezier(.16,1,.3,1); }
+.is-live .pd-tag path { stroke-dasharray: 10; transition: stroke-dashoffset .3s .12s ease-out; }
+.is-live .wait-tag { opacity: 0; transform: scale(.9); }
+.is-live .wait-tag path { stroke-dashoffset: 10; }
+.is-live .env-link i { transform: scaleX(0); transform-origin: 0 0; }
+.is-live .env-link.is-go i { transform: none; transition: transform .8s cubic-bezier(.65,0,.35,1); }
+/* Replay starts from a clean slate rather than running everything backwards */
+.is-live.is-reset *, .is-live.is-reset *::before { transition: none !important; }
+
+/* ---------- the token's path: sealed at every stop until the identity-binding service ---------- */
+.tok { padding: 8px 28px; border-radius: 24px; background: var(--card); box-shadow: 0 0 0 1px var(--line), var(--lift); }
+.tok li { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 20px 0; }
+.tok li + li::before { content: ""; position: absolute; left: 20px; top: -20px; height: 40px; border-left: 1.5px dashed var(--blue); opacity: .55; }
+.tok i { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--tint); box-shadow: inset 0 0 0 1px rgba(59,108,240,.3); color: var(--blue-ink); }
+.tok i svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.tok b { display: block; font-size: 16px; font-weight: 500; line-height: 24px; color: var(--head); }
+.tok span { display: block; font-size: 14px; line-height: 20px; color: var(--dim); }
+.tok code { padding: 4px 10px; border-radius: 8px; background: var(--soft); font: 400 13px/20px var(--code); color: var(--dim); white-space: nowrap; }
+.tok .is-end i { background: var(--blue); color: #fff; box-shadow: none; }
+.tok .is-end code { background: var(--ok-bg); color: var(--ok); }
+
+/* ---------- dashboard windows ---------- */
+.pd-win { margin: 0; border-radius: 16px; overflow: hidden; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 40px 80px -48px rgba(20,36,107,.5); }
+.pd-win img { width: 100%; height: auto; }
+.pd-win--gap { margin-top: 48px; }
+.pd-hero-win { margin: 56px 0 -64px; border-radius: 16px 16px 0 0; }
+.pd-strip { margin: 48px 0 0; }
+.pd-strip div { border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line), var(--lift); }
+.pd-strip img { width: 100%; height: auto; }
+.pd-strip figcaption { margin-top: 16px; font-size: 14px; line-height: 20px; color: var(--dim); }
+.pd-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 72px; }
+.pd-duo .pd-list { margin: 0; }
+
+/* Gateway: two requests, each weighed on the same four things */
+.cb { border-radius: 24px; background: var(--card); box-shadow: 0 0 0 1px var(--line), var(--lift); overflow: hidden; }
+.cb .pd-tabs { padding: 8px; background: var(--soft); border-bottom: 1px solid var(--line); }
+.cb .pd-tabs button, .pd-views button { flex: 1; min-height: 44px; padding: 8px 16px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 20px; text-align: center; color: var(--dim); }
+.cb .pd-tabs button { font: 400 14px/20px var(--code); }
+.cb .pd-tabs button:hover, .pd-views button:hover { color: var(--head); }
+.cb .pd-tabs button[aria-selected="true"], .pd-views button[aria-selected="true"] { background: var(--card); color: var(--blue-ink); box-shadow: 0 0 0 1px var(--line), 0 8px 16px -12px rgba(20,36,107,.5); }
+.cb__ask { padding: 24px 28px 8px; font-size: 16px; line-height: 24px; color: var(--head); }
+.cb__ask span { display: block; font-size: 14px; line-height: 20px; color: var(--dim); }
+.cb dl { margin: 0; padding: 8px 28px; }
+.cb dl div { display: grid; grid-template-columns: 24px 152px minmax(0, 1fr); align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 22px; }
+.cb dl svg { width: 20px; height: 20px; padding: 4px; border-radius: 6px; background: var(--ok-bg); fill: none; stroke: var(--ok); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cb dl .is-no svg { background: var(--no-bg); stroke: var(--no); }
+.cb dt { color: var(--dim); }
+.cb dd { margin: 0; color: var(--head); }
+.cb__out { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 28px; background: var(--ok-bg); font-size: 16px; font-weight: 500; line-height: 24px; color: var(--ok); }
+.cb__out.is-no { background: var(--no-bg); color: var(--no); }
+.cb__out span { font-size: 14px; font-weight: 400; }
+
+/* Gateway: the dashboard's views */
+.pd-views { max-width: 640px; margin: 32px 0 16px; padding: 6px; border-radius: 16px; background: var(--soft); box-shadow: inset 0 0 0 1px var(--line); }
+.pd-view p { margin: 0 0 24px; font-size: 16px; line-height: 24px; color: var(--body); }
+
+@media (prefers-reduced-motion: reduce) {
+  .is-live *, .is-live *::before { transition: none !important; }
+}
+
+/* ---------- tablets ---------- */
+@media (max-width: 1100px) {
+  .pd-split, .pd-duo { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .pd-duo { gap: 24px; }
+  .pd-env { max-width: 560px; }
+  .pd-points { grid-template-columns: minmax(0, 1fr); }
+  .pd-points .pd-tabs { flex-direction: row; }
+  .pd-points .pd-tabs button { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 12px; }
+  .pd-points .pd-tabs button + button::before { left: -8px; top: 40px; width: 8px; height: 0; border-left: 0; border-top: 1px dashed var(--dim); }
+  .pd-hero-win { margin: 40px 0 -40px; }
+  /* the envelope travels down instead of across */
+  .env-flow { grid-template-columns: minmax(0, 560px); justify-content: center; }
+  .env-link { justify-self: center; width: 1px; height: 40px; margin: 12px 0; }
+  .env-link::before { right: -3px; top: auto; bottom: 0; transform: rotate(135deg); }
+  .is-live .env-link i { transform: scaleY(0); }
+}
+/* ---------- phones ---------- */
+@media (max-width: 720px) {
+  .page--product .eyebrow { gap: 10px; font-size: 11px; letter-spacing: .12em; }
+  .page--product .eyebrow::before, .page--product .eyebrow::after { width: 20px; }
+  .pd-head p, .pd-split__text > p { font-size: 16px; line-height: 26px; }
+  .pd-pip { display: flex; justify-content: space-between; }
+  .pd-pip i { margin-right: -4px; }
+  .pd-env dl div { grid-template-columns: 112px minmax(0, 1fr); font-size: 12.5px; }
+  .pd-points, .env-stage, .pd-win--gap, .pd-strip { margin-top: 32px; }
+  .pd-points .pd-tabs { gap: 6px; }
+  .pd-points .pd-tabs button { padding: 12px; }
+  .pd-points .pd-tabs button + button::before { display: none; }
+  .pd-points .pd-tabs i { width: 32px; height: 32px; border-radius: 10px; }
+  .pd-points .pd-tabs b { font-size: 15px; line-height: 20px; }
+  .pd-points .pd-tabs span { display: none; }
+  .pd-code { border-radius: 16px; }
+  .pd-code small { padding: 12px 16px; }
+  .pd-code pre { padding: 16px; font-size: 12.5px; line-height: 21px; }
+  .env-stage { padding: 20px 16px; border-radius: 18px; }
+  .env-replay { right: 12px; top: 14px; }
+  .tok { padding: 4px 16px; border-radius: 18px; }
+  .tok li { gap: 12px; }
+  .tok li > code { grid-column: 2; justify-self: start; margin-top: -8px; }
+  .pd-win, .pd-strip div { border-radius: 12px; }
+  .pd-hero-win { margin: 32px -8px -28px; border-radius: 12px 12px 0 0; }
+  /* wide screenshots keep a readable size: the window shows their left side */
+  .pd-hero-win img { width: 190%; max-width: none; }
+  .pd-strip img { width: 230%; max-width: none; }
+  .pd-view .pd-win img, .pd-win--gap img { width: 170%; max-width: none; }
+  .cb { border-radius: 18px; }
+  .cb__ask { padding: 20px 16px 4px; }
+  .cb dl { padding: 8px 16px; }
+  .cb dl div { grid-template-columns: 24px minmax(0, 1fr); row-gap: 0; }
+  .cb dl svg { grid-row: span 2; }
+  .cb dd { grid-column: 2; }
+  .cb__out { padding: 16px; flex-wrap: wrap; gap: 0 16px; }
+  .pd-views button { padding: 8px; }
+}
+
+/* forced dark: only when the browser forces a dark theme (see the forced-dark script in each page head) */
+html.forced-dark .page--product { --card: #060e1d; --soft: #131c2e; --tint: #17223b; --tint-2: #1f2d4e; --head: #e9eef6; --body: #c3cfe2; --dim: #a4afc2; --line: rgba(175,195,255,.14); --blue-ink: #c9d8ff;
+  --ok-bg: #12301f; --ok: #64d997; --no-bg: #301718; --no: #fd8c81; --lift: 0 32px 64px -40px rgba(0,0,0,.72); }
+html.forced-dark .page--product .eyebrow { background: none; box-shadow: none; color: #9db4ee; }

@@ -3,5 +3,21 @@
   "framework": null,
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "functions": {
+    "api/health-check.js": { "includeFiles": "api/_health-check/config/*.json" }
+  },
+  "redirects": [
+    {
+      "source": "/media",
+      "destination": "/media/blog",
+      "permanent": false
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/media/blog/:path*",
+      "permanent": true
+    }
+  ]
 }

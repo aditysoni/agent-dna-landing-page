@@ -1,0 +1,385 @@
+{
+  "version": "2.0.0",
+  "title": "Agentic Security Health Check",
+  "instructions": "Answer for one representative, highest-impact workflow. Choose all applicable mechanisms for multiple-choice questions. If the workflow is still in development, answer for the planned deployment where known.",
+  "questions": [
+    {
+      "id": "q1",
+      "section": "Agentic environment",
+      "text": "How are AI agents currently used in your organization?",
+      "mode": "single",
+      "options": [
+        {
+          "id": "pilot",
+          "label": "Exploring or developing pilot projects"
+        },
+        {
+          "id": "assist",
+          "label": "Assisting employees with everyday tasks"
+        },
+        {
+          "id": "approval",
+          "label": "Executing workflows with human approval"
+        },
+        {
+          "id": "independent",
+          "label": "Executing workflows independently"
+        },
+        {
+          "id": "unknown",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "section": "Agentic environment",
+      "text": "What can your AI agents do?",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "retrieve",
+          "label": "Retrieve information and generate responses"
+        },
+        {
+          "id": "internal",
+          "label": "Access internal applications and databases"
+        },
+        {
+          "id": "modify",
+          "label": "Create or modify records and documents"
+        },
+        {
+          "id": "transaction",
+          "label": "Execute transactions or trigger business processes"
+        },
+        {
+          "id": "delegate",
+          "label": "Delegate tasks to other agents"
+        },
+        {
+          "id": "unknown",
+          "label": "Not sure"
+        }
+      ],
+      "exclusive": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "q3",
+      "section": "Identity and delegation",
+      "text": "Whose credentials do agents use when accessing applications?",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "user",
+          "label": "The initiating user’s credentials"
+        },
+        {
+          "id": "shared",
+          "label": "Shared application or service accounts"
+        },
+        {
+          "id": "individual",
+          "label": "Credentials assigned to individual agents"
+        },
+        {
+          "id": "platform",
+          "label": "Credentials managed by the AI platform"
+        },
+        {
+          "id": "none",
+          "label": "No authentication required"
+        },
+        {
+          "id": "unknown",
+          "label": "Not sure"
+        }
+      ],
+      "exclusive": [
+        "unknown",
+        "none"
+      ]
+    },
+    {
+      "id": "q4",
+      "section": "Identity and delegation",
+      "text": "How are individual agents identified when making requests?",
+      "mode": "single",
+      "options": [
+        {
+          "id": "application",
+          "label": "Application or service identity"
+        },
+        {
+          "id": "agent",
+          "label": "Individual agent identity"
+        },
+        {
+          "id": "user",
+          "label": "Initiating user’s identity"
+        },
+        {
+          "id": "workflow",
+          "label": "Session or workflow identifiers"
+        },
+        {
+          "id": "none",
+          "label": "Agents are not individually identified"
+        },
+        {
+          "id": "unknown",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "section": "Identity and delegation",
+      "text": "When one agent delegates a task to another, how is the original authority carried forward?",
+      "mode": "single",
+      "options": [
+        {
+          "id": "context",
+          "label": "Shared workflow context"
+        },
+        {
+          "id": "token",
+          "label": "The original user’s access token"
+        },
+        {
+          "id": "record",
+          "label": "A record of delegated authority and permissions"
+        },
+        {
+          "id": "own",
+          "label": "Each agent uses its own permissions"
+        },
+        {
+          "id": "none",
+          "label": "No specific mechanism"
+        },
+        {
+          "id": "no_delegation",
+          "label": "Our agents do not delegate tasks"
+        },
+        {
+          "id": "unknown",
+          "label": "Not sure"
+        }
+      ],
+      "showWhen": {
+        "q": "q2",
+        "anyOf": [
+          "delegate",
+          "unknown"
+        ]
+      },
+      "optionWhen": {
+        "no_delegation": {
+          "q": "q2",
+          "anyOf": [
+            "unknown"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q6",
+      "section": "Access and runtime control",
+      "text": "What determines which applications, tools and data an agent can access?",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "user",
+          "label": "Permissions of the initiating user"
+        },
+        {
+          "id": "roles",
+          "label": "Roles assigned to agents or applications"
+        },
+        {
+          "id": "developer",
+          "label": "Resources configured by developers"
+        },
+        {
+          "id": "task",
+          "label": "Permissions determined by the task being performed"
+        },
+        {
+          "id": "approval",
+          "label": "Administrator or human approval"
+        },
+        {
+          "id": "none",
+          "label": "No specific access restrictions"
+        },
+        {
+          "id": "unknown",
+          "label": "Not sure"
+        }
+      ],
+      "exclusive": [
+        "unknown",
+        "none"
+      ]
+    },
+    {
+      "id": "q7",
+      "section": "Access and runtime control",
+      "text": "What controls the actions an agent can perform during a workflow?",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "instructions",
+          "label": "Agent instructions and guardrails"
+        },
+        {
+          "id": "application",
+          "label": "Permissions enforced by target applications"
+        },
+        {
+          "id": "workflow",
+          "label": "Predefined workflow rules"
+        },
+        {
+          "id": "purpose",
+          "label": "Checks against the current task and its purpose"
+        },
+        {
+          "id": "human",
+          "label": "Human approval before execution"
+        },
+        {
+          "id": "none",
+          "label": "No additional checks"
+        },
+        {
+          "id": "unknown",
+          "label": "Not sure"
+        }
+      ],
+      "exclusive": [
+        "unknown",
+        "none"
+      ]
+    },
+    {
+      "id": "q8",
+      "section": "Access and runtime control",
+      "text": "How is an agent’s access withdrawn when it is no longer required?",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "roles",
+          "label": "Modifying roles or permissions"
+        },
+        {
+          "id": "disable",
+          "label": "Disabling the agent or workflow"
+        },
+        {
+          "id": "credentials",
+          "label": "Revoking or rotating credentials"
+        },
+        {
+          "id": "expiry",
+          "label": "Waiting for access credentials to expire"
+        },
+        {
+          "id": "task",
+          "label": "Withdrawing permissions for the specific task"
+        },
+        {
+          "id": "none",
+          "label": "No established process"
+        },
+        {
+          "id": "unknown",
+          "label": "Not sure"
+        }
+      ],
+      "exclusive": [
+        "unknown",
+        "none"
+      ]
+    },
+    {
+      "id": "q9",
+      "section": "Traceability and accountability",
+      "text": "How are agent actions recorded?",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "application",
+          "label": "Application and API logs"
+        },
+        {
+          "id": "platform",
+          "label": "AI platform or orchestration logs"
+        },
+        {
+          "id": "siem",
+          "label": "Centralized security monitoring systems"
+        },
+        {
+          "id": "dedicated",
+          "label": "Dedicated agent activity records"
+        },
+        {
+          "id": "verifiable",
+          "label": "Audit records with independently verifiable integrity"
+        },
+        {
+          "id": "none",
+          "label": "No dedicated logging"
+        },
+        {
+          "id": "unknown",
+          "label": "Not sure"
+        }
+      ],
+      "exclusive": [
+        "unknown",
+        "none"
+      ]
+    },
+    {
+      "id": "q10",
+      "section": "Traceability and accountability",
+      "text": "If an agent performs an unauthorized action, how would you determine who initiated it and what happened?",
+      "mode": "single",
+      "options": [
+        {
+          "id": "logs",
+          "label": "Review application and system logs"
+        },
+        {
+          "id": "history",
+          "label": "Review agent execution histories"
+        },
+        {
+          "id": "workflow",
+          "label": "Correlate requests using workflow identifiers"
+        },
+        {
+          "id": "chain",
+          "label": "Reconstruct the chain of authority, permissions and actions"
+        },
+        {
+          "id": "manual",
+          "label": "Investigate manually with the teams involved"
+        },
+        {
+          "id": "none",
+          "label": "No established method"
+        },
+        {
+          "id": "unknown",
+          "label": "Not sure"
+        }
+      ]
+    }
+  ]
+}

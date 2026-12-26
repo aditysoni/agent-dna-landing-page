@@ -5,7 +5,8 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "build": "node scripts/build.js",
-    "dev": "node --watch scripts/dev.js"
+    "dev": "node --watch scripts/dev.js",
+    "test": "node --test"
   },
   "dependencies": {
     "marked": "^18.4.2",

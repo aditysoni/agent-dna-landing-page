@@ -1,6 +1,6 @@
 // Builds the site into dist/: the static files as they are, plus the blog made from content/blog/*.md.
 // The blog's head, nav and footer are taken from about.html, so a change there reaches the blog too.
-// `npm run build` leaves drafts out; `npm run dev` includes them.
+// `npm run build` leaves drafts out; `npm run dev` keeps them off the blog too, and lists them at /media/blog/drafts.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,9 +9,9 @@ import { parse } from 'yaml';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const POSTS = join(ROOT, 'content/blog'), AUTHORS = join(ROOT, 'content/authors');
-const SITE = 'https://agentdna.io';
+const SITE = 'https://agentdna.io', BLOG = '/media/blog'; // where the blog is served; old addresses redirect in vercel.json
 // in the repo but not part of the website (dotfiles are skipped as well)
-const PRIVATE = new Set(['dist', 'node_modules', 'content', 'scripts', 'sheets', 'package.json', 'package-lock.json', 'vercel.json']);
+const PRIVATE = new Set(['dist', 'node_modules', 'api', 'content', 'scripts', 'sheets', 'package.json', 'package-lock.json', 'vercel.json']);
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slugify = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -61,7 +61,7 @@ const readPost = (file, authors) => {
   let data;
   try { data = parse(m[1]) || {}; } catch (e) { fail(e.message); }
   if (data.draft && !data.title) return { draft: true, untitled: true };
-  for (const k of ['title', 'summary', 'date', 'category', 'author']) if (!data[k]) fail(`"${k}" is missing`);
+  for (const k of ['title', 'summary', 'date', 'author']) if (!data[k]) fail(`"${k}" is missing`);
   const date = String(data.date).slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) fail(`"${data.date}" is not a date like 2026-12-16`);
   const slug = slugify(file.replace(/\.md$/, ''));
@@ -72,7 +72,7 @@ const readPost = (file, authors) => {
   if (missing(data.cover)) fail(`there is no cover image at ${data.cover}`);
   const body = m[2] || '';
   return {
-    ...data, date, slug, draft: !!data.draft, author, url: `/blog/${slug}`,
+    ...data, date, slug, draft: !!data.draft, author, url: `${BLOG}/${slug}`,
     day: new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
     minutes: Math.max(1, Math.round(body.split(/\s+/).length / 220)),
     ...render(body),
@@ -82,6 +82,7 @@ const readPost = (file, authors) => {
 // Markdown → sections, one per h2, so pages.js can follow the one being read in the contents list
 function render(body) {
   const toc = [], used = new Map();
+  let diagrams = false;
   const md = new Marked({
     renderer: {
       heading({ tokens, depth }) {
@@ -98,6 +99,12 @@ function render(body) {
         return `<a href="${esc(href)}"${title ? ` title="${esc(title)}"` : ''}${out ? ' target="_blank" rel="noopener"' : ''}>${this.parser.parseInline(tokens)}</a>`;
       },
       image: ({ href, title, text }) => `<img src="${esc(href)}" alt="${esc(text)}"${title ? ` title="${esc(title)}"` : ''} loading="lazy">`,
+      // a ```mermaid block is a diagram: the post page loads Mermaid to draw it (until then, and without JS, its source shows)
+      code({ text, lang }) {
+        if ((lang || '').trim() !== 'mermaid') return false;
+        diagrams = true;
+        return `<figure class="post__diagram"><pre class="mermaid">${esc(text)}</pre></figure>\n`;
+      },
       table(t) {
         const row = (cells, tag) => `<tr>${cells.map((c) => `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`).join('')}</tr>`;
         return `<div class="post__table"><table><thead>${row(t.header, 'th')}</thead><tbody>${t.rows.map((r) => row(r, 'td')).join('')}</tbody></table></div>\n`;
@@ -105,11 +112,11 @@ function render(body) {
     },
   });
   const html = md.parse(body);
-  return { toc, html: toc.length ? `${html}</section>` : html };
+  return { toc, diagrams, html: toc.length ? `${html}</section>` : html };
 }
 
 /* ---------- covers ---------- */
-// No image: a drawing for the category, arranged from the post's address so every post keeps its own
+// No image: one of these drawings, picked and arranged from the post's address so every post keeps its own
 const random = (slug) => {
   let h = 2166136261;
   for (const c of slug) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
@@ -162,14 +169,23 @@ const art = {
     return out;
   },
 };
-const ART = { Identity: ['strand', 1], Access: ['scope', 0], Provenance: ['chain', 1], Engineering: ['code', 1] };
+const ART = [['strand', 1], ['scope', 0], ['chain', 1], ['code', 1]];
 const drawing = (p) => {
-  const [kind, navy] = ART[p.category] || ['strand', 0];
-  return `<svg class="art${navy ? ' art--navy' : ''}" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[kind](random(p.slug))}</svg>`;
+  const pick = random(p.slug), [kind, navy] = ART[pick(0, ART.length - 1)];
+  return `<svg class="art${navy ? ' art--navy' : ''}" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[kind](pick)}</svg>`;
 };
 const cover = (p, eager) => `<div class="post-cover">${p.cover ? `<img src="${esc(p.cover)}" alt=""${eager ? '' : ' loading="lazy"'}>` : drawing(p)}</div>`;
 
 /* ---------- pages ---------- */
+// only on posts with a diagram: Mermaid from the CDN, drawn in the site's colours
+const MERMAID = `  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: false, theme: 'base', fontFamily: 'inherit', themeVariables: {
+      primaryColor: '#eef2fe', primaryBorderColor: '#3b6cf0', primaryTextColor: '#14246b', lineColor: '#5d6f96', textColor: '#14246b',
+      secondaryColor: '#f3f5fa', tertiaryColor: '#ffffff', noteBkgColor: '#f3f5fa', noteBorderColor: '#c9d5ff', noteTextColor: '#3a4a66',
+      actorBkg: '#eef2fe', actorBorder: '#3b6cf0', actorTextColor: '#14246b', signalColor: '#5d6f96', signalTextColor: '#14246b', fontSize: '15px' } });
+    mermaid.run({ querySelector: '.post__diagram pre.mermaid' });
+  </script>\n`;
 const shell = readFileSync(join(ROOT, 'about.html'), 'utf8');
 const swap = (html, find, put) => {
   if (!find.test(html)) throw new Error(`about.html changed: the blog can't find ${find} in it (see scripts/build.js)`);
@@ -189,7 +205,8 @@ const page = ({ path, title, description, image, type = 'website', main, head = 
   h = swap(h, /<\/head>/, `  <link rel="stylesheet" href="blog.css">\n${head}</head>`);
   h = swap(h, /<body class="[^"]*">/, '<body class="page page--blog">');
   h = h.replaceAll(' aria-current="page"', '');
-  h = swap(h, /<a href="\/blog"(?= hidden>|>)/, '<a href="/blog" aria-current="true"'); // the nav link can be hidden
+  h = h.replace(/(<button class="nav__top"[^>]*) aria-current="true"/g, '$1'); // about.html is under Company, the blog under Media
+  h = swap(h, /(?<=<button class="nav__top")(?=[^>]*aria-controls="navMedia")/, ' aria-current="true"');
   h = swap(h, /<main>[\s\S]*?(?=<div class="closing )/, '<main>\n%%MAIN%%\n    ');
   h = swap(h, /<\/body>/, `${scripts}</body>`);
   // the blog sits in a folder, so the page's own links have to start from the root
@@ -197,11 +214,10 @@ const page = ({ path, title, description, image, type = 'website', main, head = 
   return h.replace('%%MAIN%%', () => main);
 };
 
-const card = (p, first) => `<li class="bl-card" data-category="${esc(p.category)}"><a href="${p.url}">
+const card = (p, first) => `<li class="bl-card"><a href="${p.url}">
           ${cover(p, first)}
           <div class="bl-card__body">
-            <small>${esc(p.category)}${p.draft ? ' · Draft' : ''}</small>
-            <h2>${esc(p.title)}</h2>
+            ${p.draft ? '<small>Draft</small>' : ''}<h2>${esc(p.title)}</h2>
             <p>${esc(p.summary)}</p>
             <span class="bl-card__meta">${avatar(p.author)}<b>${esc(p.author.name)}</b><time datetime="${p.date}">${p.day.replace(/([A-Z][a-z]{2})[a-z]*/, '$1')}</time></span>
           </div>
@@ -215,18 +231,15 @@ const band = `<section class="pg__section bl-band">
         </div>
         <div class="pg__ctas">
           <a class="btn btn--primary" href="/demo.html">Get A Demo ${ARROW}</a>
-          <a class="btn btn--outline" href="/health-check.html">Free Security Health Check</a>
+          <a class="btn btn--outline" href="/health-check.html">Security Health Check</a>
         </div>
       </div>
     </section>`;
 
-const listPage = (posts) => {
-  const cats = [...new Set(posts.map((p) => p.category))].sort();
-  const chips = cats.length > 1 ? `<div class="bl-filter" role="group" aria-label="Filter by category" hidden>
-        <button type="button" aria-pressed="true" data-category="">All</button>${cats.map((c) => `<button type="button" aria-pressed="false" data-category="${esc(c)}">${esc(c)}</button>`).join('')}
-      </div>` : '';
+// the list; in `npm run dev` a second copy at /media/blog/drafts also shows the drafts
+const listPage = (posts, drafts = false) => {
   return page({
-    path: '/blog', title: 'Blog | AgentDNA',
+    path: drafts ? `${BLOG}/drafts` : BLOG, title: drafts ? 'Blog, with drafts | AgentDNA' : 'Blog | AgentDNA', draft: drafts,
     description: 'Notes from AgentDNA on securing AI agents: identity, context-aware access, provenance and how to build with them.',
     scripts: '  <script src="blog.js"></script>\n',
     main: `    <section class="pg">
@@ -240,7 +253,6 @@ const listPage = (posts) => {
     </section>
 
     <section class="bl">
-      ${chips}
       ${posts.length ? `<ul class="bl-grid">
         ${posts.map((p, i) => card(p, i === 0)).join('\n        ')}
       </ul>` : '<p class="bl-empty">No posts yet. The first one is on its way.</p>'}
@@ -251,8 +263,7 @@ const listPage = (posts) => {
 };
 
 const postPage = (p, posts) => {
-  const others = posts.filter((o) => o !== p);
-  const more = [...others.filter((o) => o.category === p.category), ...others.filter((o) => o.category !== p.category)].slice(0, 3);
+  const more = posts.filter((o) => o !== p).slice(0, 3); // the newest
   const ld = {
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.summary, datePublished: p.date,
     author: { '@type': p.author.team ? 'Organization' : 'Person', name: p.author.name, sameAs: [p.author.linkedin, p.author.x].filter(Boolean) },
@@ -262,14 +273,13 @@ const postPage = (p, posts) => {
   return page({
     path: p.url, title: `${p.title} | AgentDNA`, description: p.summary, image: p.cover, type: 'article', draft: p.draft,
     head: `  <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n`,
-    scripts: '  <script src="pages.js"></script>\n  <script src="blog.js"></script>\n',
+    scripts: `  <script src="pages.js"></script>\n  <script src="blog.js"></script>\n${p.diagrams ? MERMAID : ''}`,
     main: `    <article>
       <div class="pg">
         <header class="pg__hero post__head">
           <div>
-            <a class="post__back" href="/blog">${BACK} All posts</a>
-            <span class="pg__kicker">${esc(p.category)}${p.draft ? ' · Draft' : ''}</span>
-            <h1 class="pg__title">${esc(p.title)}</h1>
+            <a class="post__back" href="${BLOG}">${BACK} All posts</a>
+            ${p.draft ? '<span class="pg__kicker">Draft</span>' : ''}<h1 class="pg__title">${esc(p.title)}</h1>
             <p class="pg__lede">${esc(p.summary)}</p>
             <div class="post__by">
               ${avatar(p.author)}
@@ -292,7 +302,7 @@ ${p.html}
             <a href="https://x.com/intent/post?url=${encodeURIComponent(SITE + p.url)}&amp;text=${encodeURIComponent(p.title)}" target="_blank" rel="noopener" aria-label="Share on X"><img src="/assets/icon-x.svg" alt=""></a>
             <button type="button" data-copy="${SITE + p.url}" hidden>Copy link</button>
           </div>
-          <a class="rail__card" href="/health-check.html"><b>How secure are your agents?</b><span>Get a security health score and a customised report in 5 minutes.</span><em>Free Security Health Check ${ARROW}</em></a>
+          <a class="rail__card" href="/health-check.html"><b>How secure are your agents?</b><span>Get a security health score and a customised report in 5 minutes.</span><em>Security Health Check ${ARROW}</em></a>
         </aside>
       </div>
     </article>
@@ -320,15 +330,24 @@ export function build({ drafts = false, out = join(ROOT, 'dist') } = {}) {
   mkdirSync(out);
   for (const f of readdirSync(ROOT)) if (!f.startsWith('.') && !PRIVATE.has(f)) cpSync(join(ROOT, f), join(out, f), { recursive: true });
 
-  const write = (path, html) => { mkdirSync(join(out, path), { recursive: true }); writeFileSync(join(out, path, 'index.html'), html); };
-  write('blog', listPage(posts));
-  for (const p of posts) write(p.url, postPage(p, posts));
+  // the health check's questions go into its page; the rules that rate the answers stay on the server (api/health-check.js)
+  const check = join(out, 'health-check.html'), slot = '<script type="application/json" id="hcQuestions"></script>', html = readFileSync(check, 'utf8');
+  if (!html.includes(slot)) throw new Error(`health-check.html changed: the questions have nowhere to go (${slot} is missing)`);
+  const questions = JSON.stringify(JSON.parse(readFileSync(join(ROOT, 'api/_health-check/config/questions.json'), 'utf8'))).replace(/</g, '\\u003c');
+  writeFileSync(check, html.replace(slot, () => slot.replace('><', () => `>${questions}<`)));
 
+  const write = (path, html) => { mkdirSync(join(out, path), { recursive: true }); writeFileSync(join(out, path, 'index.html'), html); };
+  // drafts stay off the list and out of other posts' "more" links; with drafts on, they get their own list and pages
   const live = posts.filter((p) => !p.draft);
+  if (drafts && slugs.has('drafts')) throw new Error(`A post can't have the address ${BLOG}/drafts: the dev server lists the drafts there`);
+  write(BLOG, listPage(live));
+  if (drafts) write(`${BLOG}/drafts`, listPage(posts, true));
+  for (const p of posts) write(p.url, postPage(p, p.draft ? posts : live));
+
   const entry = (path, date) => `  <url>\n    <loc>${SITE}${path}</loc>\n${date ? `    <lastmod>${date}</lastmod>\n` : ''}  </url>\n`;
   const map = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
-  writeFileSync(join(out, 'sitemap.xml'), swap(map, /<\/urlset>/, `${entry('/blog', live[0]?.date)}${live.map((p) => entry(p.url, p.date)).join('')}</urlset>`));
-  console.log(`Built the site with ${posts.length} blog post${posts.length === 1 ? '' : 's'}${drafts ? ' (drafts included)' : ''}`);
+  writeFileSync(join(out, 'sitemap.xml'), swap(map, /<\/urlset>/, `${entry(BLOG, live[0]?.date)}${live.map((p) => entry(p.url, p.date)).join('')}</urlset>`));
+  console.log(`Built the site with ${live.length} blog post${live.length === 1 ? '' : 's'}${drafts ? ` and ${posts.length - live.length} draft${posts.length - live.length === 1 ? '' : 's'} (at ${BLOG}/drafts)` : ''}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) build();
