@@ -1,0 +1,725 @@
+{
+  "version": "2.0.0",
+  "domains": [
+    {
+      "id": "identity",
+      "label": "Identity & authentication",
+      "questions": [
+        "q3",
+        "q4"
+      ]
+    },
+    {
+      "id": "delegation",
+      "label": "Delegated authority",
+      "questions": [
+        "q5"
+      ]
+    },
+    {
+      "id": "access",
+      "label": "Access & revocation",
+      "questions": [
+        "q6",
+        "q8"
+      ]
+    },
+    {
+      "id": "runtime",
+      "label": "Runtime enforcement",
+      "questions": [
+        "q7"
+      ]
+    },
+    {
+      "id": "provenance",
+      "label": "Traceability & accountability",
+      "questions": [
+        "q9",
+        "q10"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "identity.unidentified",
+      "domain": "identity",
+      "title": "Agent identity ambiguity",
+      "when": {
+        "q": "q4",
+        "anyOf": [
+          "application",
+          "user",
+          "workflow",
+          "none"
+        ]
+      },
+      "severity": "moderate",
+      "kind": "risk",
+      "reason": "The selected identifiers do not establish whether each calling agent has an independently verifiable identity.",
+      "recommendation": "Verify unique agent identification at each application and tool boundary.",
+      "owasp": [
+        "ASI03"
+      ],
+      "escalations": [
+        {
+          "when": {
+            "q": "q2",
+            "anyOf": [
+              "modify",
+              "transaction"
+            ]
+          },
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "id": "identity.shared",
+      "domain": "identity",
+      "title": "Credential isolation or attribution gap",
+      "when": {
+        "q": "q3",
+        "anyOf": [
+          "shared",
+          "user"
+        ]
+      },
+      "severity": "moderate",
+      "kind": "risk",
+      "reason": "User or shared credentials can obscure the calling agent and may carry permissions beyond the task.",
+      "recommendation": "Verify that shared and delegated credentials are scoped and that every request identifies the actual agent.",
+      "owasp": [
+        "ASI03"
+      ],
+      "escalations": [
+        {
+          "when": {
+            "all": [
+              {
+                "q": "q2",
+                "anyOf": [
+                  "modify",
+                  "transaction"
+                ]
+              },
+              {
+                "q": "q4",
+                "anyOf": [
+                  "application",
+                  "user",
+                  "workflow",
+                  "none"
+                ]
+              }
+            ]
+          },
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "id": "identity.no_auth",
+      "domain": "identity",
+      "title": "Unauthenticated access",
+      "when": {
+        "q": "q3",
+        "anyOf": [
+          "none"
+        ]
+      },
+      "severity": "moderate",
+      "kind": "risk",
+      "reason": "The reported application access does not require authentication. Its sensitivity and reach should be confirmed.",
+      "recommendation": "Require authenticated requests to protected applications and tools.",
+      "owasp": [
+        "ASI03"
+      ],
+      "escalations": [
+        {
+          "when": {
+            "all": [
+              {
+                "q": "q1",
+                "anyOf": [
+                  "independent"
+                ]
+              },
+              {
+                "q": "q2",
+                "anyOf": [
+                  "transaction"
+                ]
+              }
+            ]
+          },
+          "severity": "critical"
+        },
+        {
+          "when": {
+            "q": "q2",
+            "anyOf": [
+              "modify",
+              "transaction"
+            ]
+          },
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "id": "identity.platform",
+      "domain": "identity",
+      "title": "Platform credential model needs verification",
+      "when": {
+        "q": "q3",
+        "anyOf": [
+          "platform"
+        ]
+      },
+      "severity": "review",
+      "kind": "verification",
+      "reason": "Platform-managed credentials do not establish whether credentials are unique, scoped, or bound to the calling agent.",
+      "recommendation": "Confirm credential isolation, scope and independent agent attribution with the platform.",
+      "owasp": [],
+      "escalations": []
+    },
+    {
+      "id": "delegation.context",
+      "domain": "delegation",
+      "title": "Authority continuity gap",
+      "when": {
+        "q": "q5",
+        "anyOf": [
+          "context",
+          "token",
+          "own",
+          "none"
+        ]
+      },
+      "severity": "moderate",
+      "kind": "risk",
+      "reason": "The selected delegation mechanism does not demonstrate that the originating authority and its scope can be independently verified across hops.",
+      "recommendation": "Preserve and verify the originating authority and delegated scope at every agent and tool boundary.",
+      "owasp": [
+        "ASI03",
+        "ASI07"
+      ],
+      "escalations": [
+        {
+          "when": {
+            "q": "q2",
+            "anyOf": [
+              "modify",
+              "transaction"
+            ]
+          },
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "id": "delegation.record",
+      "domain": "delegation",
+      "title": "Delegation enforcement needs verification",
+      "when": {
+        "q": "q5",
+        "anyOf": [
+          "record"
+        ]
+      },
+      "severity": "review",
+      "kind": "verification",
+      "reason": "A delegation record is reported, but verification and scope enforcement at each downstream boundary are not established.",
+      "recommendation": "Validate that downstream agents verify the delegation record and cannot expand its authority.",
+      "owasp": [],
+      "escalations": []
+    },
+    {
+      "id": "access.unrestricted",
+      "domain": "access",
+      "title": "Unrestricted resource access",
+      "when": {
+        "q": "q6",
+        "anyOf": [
+          "none"
+        ]
+      },
+      "severity": "moderate",
+      "kind": "risk",
+      "reason": "No specific restrictions on resource access are reported.",
+      "recommendation": "Define and enforce least-privilege access to tools, applications and data.",
+      "owasp": [
+        "ASI03"
+      ],
+      "escalations": [
+        {
+          "when": {
+            "all": [
+              {
+                "q": "q1",
+                "anyOf": [
+                  "independent"
+                ]
+              },
+              {
+                "q": "q2",
+                "anyOf": [
+                  "transaction"
+                ]
+              }
+            ]
+          },
+          "severity": "critical"
+        },
+        {
+          "when": {
+            "q": "q2",
+            "anyOf": [
+              "modify",
+              "transaction"
+            ]
+          },
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "id": "access.scope",
+      "domain": "access",
+      "title": "Task-specific scope not established",
+      "when": {
+        "q": "q6",
+        "onlyOf": [
+          "user",
+          "roles",
+          "developer",
+          "approval"
+        ]
+      },
+      "severity": "moderate",
+      "kind": "risk",
+      "reason": "The reported mechanism is based on users, roles, configured resources or approval; task-specific scoping is not established by these responses.",
+      "recommendation": "Test whether permissions are narrowed to the purpose and resources of each authorized task.",
+      "owasp": [
+        "ASI03"
+      ],
+      "escalations": [
+        {
+          "when": {
+            "q": "q2",
+            "anyOf": [
+              "modify",
+              "transaction"
+            ]
+          },
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "id": "access.mixed",
+      "domain": "access",
+      "title": "Scope consistency needs verification",
+      "when": {
+        "all": [
+          {
+            "q": "q6",
+            "anyOf": [
+              "task"
+            ]
+          },
+          {
+            "q": "q6",
+            "anyOf": [
+              "roles",
+              "user",
+              "developer",
+              "approval"
+            ]
+          }
+        ]
+      },
+      "severity": "review",
+      "kind": "verification",
+      "reason": "Both task-based and broader mechanisms are reported; it is unclear whether task constraints consistently govern every access path.",
+      "recommendation": "Verify that task-scoped constraints apply across every access path.",
+      "owasp": [],
+      "escalations": []
+    },
+    {
+      "id": "runtime.none",
+      "domain": "runtime",
+      "title": "No additional action checks",
+      "when": {
+        "q": "q7",
+        "anyOf": [
+          "none"
+        ]
+      },
+      "severity": "moderate",
+      "kind": "risk",
+      "reason": "No additional action-level controls were reported; target-side safeguards may still exist but were not demonstrated.",
+      "recommendation": "Add independent checks before sensitive tool calls and transactions.",
+      "owasp": [
+        "ASI01",
+        "ASI02",
+        "ASI10"
+      ],
+      "escalations": [
+        {
+          "when": {
+            "all": [
+              {
+                "q": "q1",
+                "anyOf": [
+                  "independent"
+                ]
+              },
+              {
+                "q": "q2",
+                "anyOf": [
+                  "transaction"
+                ]
+              }
+            ]
+          },
+          "severity": "critical"
+        },
+        {
+          "when": {
+            "q": "q2",
+            "anyOf": [
+              "modify",
+              "transaction"
+            ]
+          },
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "id": "runtime.context",
+      "domain": "runtime",
+      "title": "Task-purpose enforcement not established",
+      "when": {
+        "q": "q7",
+        "onlyOf": [
+          "instructions",
+          "application",
+          "workflow"
+        ]
+      },
+      "severity": "moderate",
+      "kind": "risk",
+      "reason": "Instructions, application permissions or workflow rules alone do not establish that each action is checked against the authorized purpose.",
+      "recommendation": "Validate independent task-context and action-level checks at execution time.",
+      "owasp": [
+        "ASI01",
+        "ASI02"
+      ],
+      "escalations": [
+        {
+          "when": {
+            "q": "q2",
+            "anyOf": [
+              "modify",
+              "transaction"
+            ]
+          },
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "id": "runtime.approval",
+      "domain": "runtime",
+      "title": "Approval coverage needs verification",
+      "when": {
+        "q": "q7",
+        "anyOf": [
+          "human"
+        ]
+      },
+      "severity": "review",
+      "kind": "verification",
+      "reason": "Human approval is reported, but whether it applies to every high-impact action and its exact parameters is unclear.",
+      "recommendation": "Verify approval coverage and bind approvals to the specific action before execution.",
+      "owasp": [],
+      "escalations": []
+    },
+    {
+      "id": "runtime.mixed",
+      "domain": "runtime",
+      "title": "Purpose-check enforcement needs verification",
+      "when": {
+        "q": "q7",
+        "anyOf": [
+          "purpose"
+        ]
+      },
+      "severity": "review",
+      "kind": "verification",
+      "reason": "Task-purpose checks are reported, but their enforcement location, coverage and resistance to bypass are unknown.",
+      "recommendation": "Verify that purpose checks are enforced independently of agent-controlled instructions.",
+      "owasp": [],
+      "escalations": []
+    },
+    {
+      "id": "access.revocation",
+      "domain": "access",
+      "title": "Residual access after workflow termination",
+      "when": {
+        "q": "q8",
+        "onlyOf": [
+          "disable",
+          "expiry",
+          "none"
+        ]
+      },
+      "severity": "moderate",
+      "kind": "risk",
+      "reason": "The selected withdrawal mechanism does not establish immediate invalidation of credentials or downstream authority.",
+      "recommendation": "Test whether stopping a workflow or expiring access also invalidates outstanding permissions; support prompt revocation.",
+      "owasp": [
+        "ASI03"
+      ],
+      "escalations": [
+        {
+          "when": {
+            "q": "q2",
+            "anyOf": [
+              "modify",
+              "transaction"
+            ]
+          },
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "id": "access.revocation_scope",
+      "domain": "access",
+      "title": "Revocation propagation needs verification",
+      "when": {
+        "q": "q8",
+        "anyOf": [
+          "roles",
+          "credentials",
+          "task"
+        ]
+      },
+      "severity": "review",
+      "kind": "verification",
+      "reason": "Revocation mechanisms are reported, but propagation to active sessions and downstream agents is not established.",
+      "recommendation": "Test timely revocation across outstanding credentials, sessions and delegated grants.",
+      "owasp": [],
+      "escalations": []
+    },
+    {
+      "id": "runtime.propagation",
+      "domain": "runtime",
+      "title": "Unauthorized actions may propagate across agents",
+      "when": {
+        "all": [
+          {
+            "q": "q2",
+            "anyOf": [
+              "delegate"
+            ]
+          },
+          {
+            "q": "q5",
+            "anyOf": [
+              "context",
+              "token",
+              "own",
+              "none"
+            ]
+          },
+          {
+            "q": "q7",
+            "onlyOf": [
+              "instructions",
+              "application",
+              "workflow",
+              "none"
+            ]
+          }
+        ]
+      },
+      "severity": "moderate",
+      "kind": "risk",
+      "reason": "Delegation continuity and independent task-purpose checks are not demonstrated; unwanted actions may propagate through dependent steps.",
+      "recommendation": "Enforce per-hop authority and action checks and test containment across agents.",
+      "owasp": [
+        "ASI07",
+        "ASI08"
+      ],
+      "escalations": [
+        {
+          "when": {
+            "q": "q2",
+            "anyOf": [
+              "modify",
+              "transaction"
+            ]
+          },
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "id": "provenance.no_logs",
+      "domain": "provenance",
+      "title": "Missing dedicated action records",
+      "when": {
+        "q": "q9",
+        "anyOf": [
+          "none"
+        ]
+      },
+      "severity": "moderate",
+      "kind": "risk",
+      "reason": "Dedicated agent activity recording is absent. Attribution may depend on incomplete external records.",
+      "recommendation": "Record actor, request, delegated authority, decision and outcome for agent actions.",
+      "owasp": [],
+      "escalations": [
+        {
+          "when": {
+            "q": "q2",
+            "anyOf": [
+              "modify",
+              "transaction"
+            ]
+          },
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "id": "provenance.attribution",
+      "domain": "provenance",
+      "title": "Incomplete end-to-end attribution",
+      "when": {
+        "q": "q10",
+        "anyOf": [
+          "logs",
+          "history",
+          "workflow",
+          "manual",
+          "none"
+        ]
+      },
+      "severity": "moderate",
+      "kind": "risk",
+      "reason": "The reported investigation mechanism does not establish a complete, verifiable chain from originating authority to action.",
+      "recommendation": "Correlate and verify originating authority, agent identities, permissions and action outcomes.",
+      "owasp": [],
+      "escalations": [
+        {
+          "when": {
+            "q": "q2",
+            "anyOf": [
+              "modify",
+              "transaction"
+            ]
+          },
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "id": "provenance.integrity",
+      "domain": "provenance",
+      "title": "Audit integrity not established",
+      "when": {
+        "q": "q9",
+        "onlyOf": [
+          "application",
+          "platform",
+          "siem",
+          "dedicated"
+        ]
+      },
+      "severity": "moderate",
+      "kind": "risk",
+      "reason": "Logs are reported, but independent verification of audit-record integrity is not established. Existing logs may have other protections.",
+      "recommendation": "Verify tamper-evidence and retention of the records required for incident investigation.",
+      "owasp": [],
+      "escalations": []
+    },
+    {
+      "id": "provenance.verifiable",
+      "domain": "provenance",
+      "title": "Audit completeness needs verification",
+      "when": {
+        "q": "q9",
+        "anyOf": [
+          "verifiable"
+        ]
+      },
+      "severity": "review",
+      "kind": "verification",
+      "reason": "Verifiable audit records are reported; completeness and linkage to originating authority remain untested.",
+      "recommendation": "Test completeness, integrity and cross-boundary linkage of audit records.",
+      "owasp": [],
+      "escalations": []
+    },
+    {
+      "id": "runtime.high_impact",
+      "domain": "runtime",
+      "title": "Independent transactions without reported access or action restrictions",
+      "when": {
+        "all": [
+          {
+            "q": "q1",
+            "anyOf": [
+              "independent"
+            ]
+          },
+          {
+            "q": "q2",
+            "anyOf": [
+              "transaction"
+            ]
+          },
+          {
+            "q": "q6",
+            "anyOf": [
+              "none"
+            ]
+          },
+          {
+            "q": "q7",
+            "anyOf": [
+              "none"
+            ]
+          }
+        ]
+      },
+      "severity": "critical",
+      "kind": "risk",
+      "reason": "Independent transaction execution is reported with no specific access restrictions or additional action checks.",
+      "recommendation": "Prioritize containing high-impact execution; introduce scoped permissions and independent checks before transactions.",
+      "owasp": [
+        "ASI02",
+        "ASI03"
+      ],
+      "escalations": []
+    }
+  ],
+  "unknownRecommendations": {
+    "q1": "Confirm deployment and autonomy level.",
+    "q2": "Inventory agent capabilities and business impact.",
+    "q3": "Identify credentials used at tool and application boundaries.",
+    "q4": "Confirm how individual agents are authenticated.",
+    "q5": "Confirm how delegated authority is preserved.",
+    "q6": "Review the permissions assigned to the workflow.",
+    "q7": "Review enforced action-level checks.",
+    "q8": "Test access withdrawal and downstream revocation.",
+    "q9": "Inventory agent activity records and their protections.",
+    "q10": "Test reconstruction of originating authority and actions."
+  },
+  "owaspReference": "https://genai.owasp.org/agentic-applications-2026/"
+}

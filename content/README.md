@@ -26,12 +26,14 @@ The editor doesn't rename or delete authors, as their posts would lose their aut
 A save reaches the website once Vercel finishes deploying. If a change doesn't appear, look at the latest deployment in
 Vercel: a post with missing details stops the build with its name and the reason, and the old site stays up.
 
+- **Diagrams:** a code block marked `mermaid` is drawn as a diagram on the post (Mermaid is loaded from a CDN, only on
+  posts that have one).
 - The address comes from the file name, set from the title when the post is created. Changing the title later keeps the
   address; renaming the file breaks old links.
 - Use Heading 2 for sections. They make the "On this page" list.
 - Drafts are hidden from the website, but this repo is public, so anyone can read them on GitHub.
-- To add a category, add it to `values` in `.pages.yml`.
 
 ## On your computer
 
-`npm install` once, then `npm run dev` and open http://localhost:3000/media/blog. It shows drafts and rebuilds as you edit.
+`npm install` once, then `npm run dev` and open http://localhost:3000/media/blog. It looks as it will live and rebuilds as you edit;
+drafts are listed at http://localhost:3000/media/blog/drafts (only here, never on the website).

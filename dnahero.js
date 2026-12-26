@@ -347,8 +347,8 @@
       }
       if (!boxed()) return { halfW: W / 2, hp: (W / 2) * TURN };
       // the loop fits its slot's width, leaving room either side for the Know and Record labels
-      // (the Showcase hero layout runs it wider: about two thirds of the card)
-      const wide = ROOT.dataset.hlayout === 'showcase';
+      // (the Showcase and Centered hero layouts run it wider: about two thirds of the card)
+      const wide = ROOT.dataset.hlayout === 'showcase' || ROOT.dataset.hlayout === 'centered';
       // tablets (under 1100) run it a little wider, with less room kept for the labels
       const tablet = W < 1100;
       const halfW = W < 700 ? W * 0.44 : Math.min(W * (tablet ? 0.37 : wide ? 0.335 : 0.285), bandBox().width / 2 - (tablet ? 118 : 150));
@@ -389,9 +389,13 @@
         G.angle = ((180 - (mobile ? 64 : 72)) * Math.PI) / 180;
       }
       ({ halfW: G.halfW, hp: G.hp } = helixSpan()); // half a turn: the outer crossings sit just past the edges, or at the tips
+      // Centered: the headline sits above the loop, so a short screen leaves the slot little height. The loop keeps
+      // its full width and flattens a little to fit (as the Showcase layout does); only once it would read thin
+      // (flatter than 1 : 5) is it drawn narrower instead.
+      if (G.box && !G.lens && !mobile && W >= 1100 && ROOT.dataset.hlayout === 'centered' && G.hp * 0.2 > ampMax) G.halfW = G.hp = Math.max(ampMax / 0.2, 160);
       G.span = G.lens ? G.halfW : G.hp; // how far along the axis the strands (and the comets' loop) run
       G.k = Math.PI / G.hp;
-      G.amp = G.lens ? lensAmp() : Math.min(G.hp * (G.box ? (mobile ? 0.34 : W < 1100 ? 0.34 : ROOT.dataset.hlayout === 'showcase' ? 0.28 : 0.24) : 0.4), ampMax);
+      G.amp = G.lens ? lensAmp() : Math.min(G.hp * (G.box ? (mobile ? 0.34 : W < 1100 ? 0.34 : ROOT.dataset.hlayout === 'showcase' || ROOT.dataset.hlayout === 'centered' ? 0.28 : 0.24) : 0.4), ampMax);
       G.ak = G.amp * G.k;              // the strands' steepest slope, at the crossings
       G.n = 1 / Math.hypot(1, G.ak);
       G.persp = metal && !G.lens ? 0 : PERSP; // the metal shader draws the strands flat

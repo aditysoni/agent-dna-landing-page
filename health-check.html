@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Security Health Check | AgentDNA</title>
-  <meta name="description" content="A free, 5-minute security health check for your AI agents: a health score and a customised report on the risks, gaps and control weaknesses across your agentic workflows.">
+  <meta name="description" content="Ten questions, 2–3 minutes: see the identity, access and accountability risks in your agentic workflows, with prioritised next steps for your own setup.">
   <link rel="canonical" href="https://agentdna.io/health-check">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#062150">
@@ -23,7 +23,7 @@
   <meta property="og:site_name" content="AgentDNA">
   <meta property="og:url" content="https://agentdna.io/health-check">
   <meta property="og:title" content="Security Health Check | AgentDNA">
-  <meta property="og:description" content="A free security health check for your AI agents, with a customised report.">
+  <meta property="og:description" content="Ten questions on your AI agents, and a risk profile with prioritised next steps.">
   <meta property="og:image" content="https://agentdna.io/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,6 +33,9 @@
   <link rel="stylesheet" href="styles.css">
   <script src="consent.js" defer></script>
   <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="healthcheck.css">
+  <link rel="stylesheet" href="healthpaper.css">
 </head>
 <body class="demo-page">
 
@@ -44,7 +47,82 @@
         <img class="brand__name" src="assets/logo-wordmark.png" alt="AgentDNA">
       </a>
       <nav class="nav__links" id="navLinks">
-        <a href="index.html#platform">Platform</a><a href="index.html#how-it-works">How it works</a><a href="index.html#integrations">Integrations</a><a href="index.html#product">Dashboard</a><a href="index.html#quick-start">Quick start</a><a href="/media/blog">Media</a>
+        <!-- Product: the two products, a picture of the one under the pointer (it opens that product too), and the dashboard below (nav.js) -->
+        <div class="nav__group">
+          <button class="nav__top" type="button" aria-expanded="false" aria-controls="navProduct">Product<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button>
+          <div class="nav__panel" id="navProduct">
+            <div class="nav__list">
+              <a class="nav__item is-on" href="sdk.html" data-pv="sdk"><small>SDK</small><span>Secure your agent in under a minute.</span></a>
+              <a class="nav__item" href="gateway.html" data-pv="gateway"><small>Gateway</small><span>Check every tool call before it runs.</span></a>
+            </div>
+            <div class="nav__preview" aria-hidden="true">
+              <a class="nav__pv is-on" data-pv="sdk" href="sdk.html" tabindex="-1">
+                <div class="nav__code"><i>$ pip install agent-dna</i>
+<pre><b>from</b> agentdna <b>import</b> AgentDNA
+
+agent = AgentDNA(<u>"Assistant"</u>, <u>"agent"</u>,
+                 api_key=API_KEY)
+code = agent.verify(workflow)</pre>
+                  <em>✓ agentdna.verify.success</em></div>
+                <span class="nav__pv-go">Explore the SDK <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              </a>
+              <a class="nav__pv" data-pv="gateway" href="gateway.html" tabindex="-1">
+                <div class="nav__gate"><i>Agent → Gateway → Tools</i>
+                  <span><code>gmail.send</code><b>Allowed</b></span>
+                  <span><code>drive.read</code><b>Allowed</b></span>
+                  <span class="is-denied"><code>records.delete</code><b>Denied</b></span></div>
+                <span class="nav__pv-go">See the Gateway <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              </a>
+            </div>
+            <a class="nav__foot" href="index.html#product"><b>Dashboard</b><span>See every agent, decision and denial in one place.</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+        </div>
+        <a class="nav__top" href="index.html#platform">How it works</a>
+        <a class="nav__top" href="index.html#integrations">Integrations</a>
+        <!-- Media: the blog, and what is on its way; the newest post on the right -->
+        <div class="nav__group">
+          <button class="nav__top" type="button" aria-expanded="false" aria-controls="navMedia">Media<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button>
+          <div class="nav__panel" id="navMedia">
+            <div class="nav__list">
+              <a class="nav__item" href="/media/blog"><small>Blog</small><span>Notes on securing AI agents at work.</span></a>
+              <div class="nav__item nav__item--soon"><small>News <em>Soon</em></small><span>Announcements and press.</span></div>
+              <div class="nav__item nav__item--soon"><small>Insights <em>Soon</em></small><span>Research and reports.</span></div>
+            </div>
+            <div class="nav__preview">
+              <a class="nav__post" href="/media/blog/why-traditional-cybersecurity-measures-are-insufficient-for-ai-agents"><img src="/assets/blog/traditional-cybersecurity-cover.png" alt="" loading="lazy"><small>Latest post</small><b>Why Traditional Cybersecurity Measures Are Insufficient for AI Agents?</b></a>
+            </div>
+          </div>
+        </div>
+        <!-- Company: the same links as in the footer, with a card for the one under the pointer (nav.js) -->
+        <div class="nav__group">
+          <button class="nav__top" type="button" aria-expanded="false" aria-controls="navCompany">Company<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button>
+          <div class="nav__panel" id="navCompany">
+            <div class="nav__list">
+              <a class="nav__item is-on" href="about.html" data-pv="about"><small>About</small><span>Who we are and what we believe.</span></a>
+              <a class="nav__item" href="contact.html" data-pv="contact"><small>Contact</small><span>Talk to the AgentDNA team.</span></a>
+              <a class="nav__item" href="security.html" data-pv="report"><small>Report a vulnerability</small><span>Disclosure policy and safe harbour.</span></a>
+            </div>
+            <div class="nav__preview" aria-hidden="true">
+              <a class="nav__pv is-on" data-pv="about" href="about.html" tabindex="-1">
+                <div class="nav__about"><img src="assets/logo-helix.png" alt="" loading="lazy"><b>Security for the way AI agents actually work.</b></div>
+                <span class="nav__pv-go">About AgentDNA <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              </a>
+              <a class="nav__pv" data-pv="contact" href="contact.html" tabindex="-1">
+                <div class="nav__topics"><i>We can help with</i><span>Product questions</span><span>Sales and pricing</span><span>Partnerships</span><span>Press</span><span>Privacy</span></div>
+                <span class="nav__pv-go">Send a message <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              </a>
+              <a class="nav__pv" data-pv="report" href="security.html" tabindex="-1">
+                <div class="nav__policy"><b>Disclosure policy</b>
+                  <span><i>In scope</i>Website, Dashboard, APIs, SDK</span>
+                  <span><i>Safe harbour</i>Good-faith research</span>
+                  <span><i>Anonymous reports</i>Accepted</span></div>
+                <span class="nav__pv-go">Report a vulnerability <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- phones and tablets: the two next steps, at the foot of the drawer -->
+        <div class="nav__more"><a class="btn btn--primary" href="demo.html">Get A Demo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn btn--outline" href="health-check.html">Security Health Check</a></div>
       </nav>
       <a class="btn btn--primary nav__cta" href="demo.html">Get A Demo</a>
       <button class="nav__menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
@@ -52,64 +130,58 @@
   </header>
 
   <main>
-    <section class="demo">
+    <section class="demo" id="hcCard">
       <div class="demo__card">
         <!-- the pitch -->
         <div class="demo__pitch">
-          <span class="eyebrow demo__in" style="--d:0"><span class="eyebrow__mark"><img src="assets/logo-helix.png" alt=""></span>Security Health Check</span>
-          <h1 class="demo__title demo__in" style="--d:1">How secure are <span class="demo__accent">your AI agents?</span></h1>
-          <p class="demo__lede demo__in" style="--d:2">Tell us about your agents and the tools they reach. We’ll come back with a security health score and a customised report on the risks, gaps and control weaknesses across your agentic workflows.</p>
+          <span class="eyebrow demo__in" style="--d:0">Security Health Check</span>
+          <h1 class="demo__title demo__in" style="--d:1">How secure are your <span class="demo__accent">agentic workflows?</span></h1>
+          <p class="demo__lede demo__in" style="--d:2">Understand potential identity, access and accountability risks in 2–3 minutes. Ten questions, then your risk profile, right here.</p>
           <ul class="demo__list">
-            <li class="demo__in" style="--d:3"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4 6.6 11.4 12.5 5"/></svg></i><div><b>A security health score</b><span>Where your agent environment stands today, across identity, access and audit.</span></div></li>
-            <li class="demo__in" style="--d:4"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4 6.6 11.4 12.5 5"/></svg></i><div><b>Your risks and gaps, mapped</b><span>Agents acting without a verified identity, reaching more than they need, or leaving no record.</span></div></li>
-            <li class="demo__in" style="--d:5"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4 6.6 11.4 12.5 5"/></svg></i><div><b>A customised report</b><span>Prioritised next steps for your own workflows, yours to keep.</span></div></li>
+            <li class="demo__in" style="--d:3"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4 6.6 11.4 12.5 5"/></svg></i><div><b>Your overall risk exposure</b><span>Rated from low to critical, across five control areas.</span></div></li>
+            <li class="demo__in" style="--d:4"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4 6.6 11.4 12.5 5"/></svg></i><div><b>The gaps behind it</b><span>Each one with the answers that led to it, and what still needs verifying.</span></div></li>
+            <li class="demo__in" style="--d:5"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4 6.6 11.4 12.5 5"/></svg></i><div><b>What to focus on first</b><span>Prioritised next steps in a report you can print or save.</span></div></li>
           </ul>
-          <!-- the three pillars, the hero's words in its gradient -->
-          <div class="demo__pillars demo__in" style="--d:6" aria-hidden="true">
-            <span><b>Know</b>Every Agent.</span><span><b>Govern</b>Every Interaction.</span><span><b>Prove</b>Every Decision.</span>
-          </div>
+          <p class="hc__how demo__in" style="--d:6"><b>How to answer</b> Pick one representative, highest-impact workflow and answer for that. If it’s still in development, answer for the planned deployment where known.</p>
         </div>
 
-        <!-- the form -->
+        <!-- one question at a time (healthcheck.js) -->
         <div class="demo__panel demo__in" style="--d:2">
-          <form class="demo__form" id="demoForm" novalidate>
-            <p class="demo__form-title">Start your health check</p>
-            <div class="demo__row">
-              <label class="field"><span>First name <em>*</em></span><input name="firstName" autocomplete="given-name" required></label>
-              <label class="field"><span>Last name <em>*</em></span><input name="lastName" autocomplete="family-name" required></label>
+          <form class="hc" id="hcForm" novalidate>
+            <div class="hc__head"><span id="hcSection">Agentic environment</span><span id="hcCount">Question 1 of 10</span></div>
+            <div class="hc__bar" aria-hidden="true"><b></b></div>
+            <div class="hc__body">
+              <noscript>The health check needs JavaScript. You can also <a href="contact.html">contact us</a>.</noscript>
+              <fieldset class="hc__q" id="hcQuestion"></fieldset>
             </div>
-            <label class="field"><span>Work email <em>*</em></span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
-            <div class="demo__row">
-              <label class="field"><span>Company <em>*</em></span><input name="company" autocomplete="organization" required></label>
-              <label class="field field--select"><span>Company size <em>*</em></span>
-                <select name="companySize" required>
-                  <option value="" selected disabled>Select…</option>
-                  <option>1–50</option><option>51–200</option><option>201–1,000</option><option>1,001–5,000</option><option>5,000+</option>
-                </select>
-              </label>
+            <div class="hc__nav">
+              <button class="btn btn--outline" id="hcBack" type="button" hidden>Back</button>
+              <button class="btn btn--primary" id="hcNext" type="submit" disabled>Continue</button>
             </div>
-            <label class="field field--select"><span>AI agents in production <em>*</em></span>
-              <select name="agentCount" required>
-                <option value="" selected disabled>Select…</option>
-                <option>None yet, we’re planning</option><option>1–10</option><option>11–50</option><option>51–200</option><option>More than 200</option>
-              </select>
-            </label>
-            <label class="field"><span>What do your agents reach? <small>Optional</small></span><textarea name="message" rows="3" placeholder="The tools, APIs, MCP servers and SaaS apps your agents use…"></textarea></label>
-            <div class="demo__submit">
-              <button class="btn btn--primary" type="submit">Start my health check <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
-              <p class="demo__note">Free, about 5 minutes. We’ll only use your details to send your report. See our <a href="privacy.html">Privacy Policy</a>.</p>
-            </div>
+            <p class="demo__note" id="hcHint" hidden></p> <!-- only for an error -->
           </form>
-          <!-- shown once the form is sent -->
-          <div class="demo__done" id="demoDone" hidden tabindex="-1">
-            <span class="demo__done-mark" aria-hidden="true"><img src="assets/logo-helix.png" alt=""></span>
-            <p class="demo__done-title">Thanks<span id="demoName"></span>. Your health check is on its way.</p>
-            <p class="demo__done-body">We’ll email <b id="demoEmail"></b> with the next steps for your report.</p>
-            <a class="btn btn--outline" href="index.html">Back to AgentDNA</a>
-          </div>
         </div>
       </div>
     </section>
+
+    <!-- the risk profile, filled in by healthcheck.js -->
+    <div id="hcReport" hidden></div>
+
+    <!-- the details, asked for when the visitor opens the full report; the title, text and button are set in healthcheck.js -->
+    <dialog class="hc-box" id="hcBox" aria-labelledby="hcBoxTitle">
+      <form class="demo__form" id="hcDetails" novalidate>
+        <div class="hc-box__head">
+          <h2 class="demo__form-title" id="hcBoxTitle"></h2>
+          <button class="hc-box__close" id="hcBoxClose" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+        </div>
+        <p class="hc-box__text" id="hcBoxText"></p>
+        <label class="field"><span>Name <em>*</em></span><input name="name" autocomplete="name" required></label>
+        <label class="field"><span>Company email <em>*</em></span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+        <button class="btn btn--primary" id="hcBoxGo" type="submit"></button>
+        <button class="hc-link" id="hcBoxSkip" type="button" hidden></button>
+        <p class="demo__note" id="hcNote">We’ll save your details with your answers and result, and may follow up by email. See our <a href="privacy.html">Privacy Policy</a>.</p>
+      </form>
+    </dialog>
 
     <div class="closing closing--demo">
         <footer class="footer">
@@ -120,6 +192,7 @@
                 <img class="brand__name" src="assets/logo-wordmark.png" alt="AgentDNA">
               </a>
               <p>AgentDNA is a security platform that gives organizations visibility, control, and trust across their AI agent ecosystem.</p>
+              <nav class="footer__go" aria-label="Get started"><a href="demo.html">Get a demo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="health-check.html">Security Health Check <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></nav>
               <div class="social">
                 <a href="https://github.com/agent-dna" target="_blank" rel="noopener" aria-label="AgentDNA on GitHub"><span class="gh"><img src="assets/github-fill.svg" alt=""></span></a>
                 <a href="#" aria-label="Instagram" hidden><img src="assets/icon-instagram.svg" alt=""></a> <!-- hidden until there is an Instagram page -->
@@ -127,9 +200,10 @@
                 <a href="https://www.linkedin.com/company/agentdna" target="_blank" rel="noopener" aria-label="AgentDNA on LinkedIn"><img src="assets/icon-linkedin.svg" alt=""></a>
               </div>
             </div>
-            <nav class="footer__col" aria-label="Product"><h4>Product</h4><a href="index.html#platform">Platform</a><a href="index.html#how-it-works">How it works</a><a href="index.html#integrations">Integrations</a><a href="index.html#product">Dashboard</a><a href="index.html#quick-start">Quick start</a></nav>
-            <nav class="footer__col" aria-label="Security"><h4>Security</h4><a href="health-check.html" aria-current="page">Security Health Check</a><a href="demo.html">Get a demo</a><a href="security.html">Report a vulnerability</a></nav>
-            <nav class="footer__col" aria-label="Company"><h4>Company</h4><a href="https://docs.agentdna.io" target="_blank" rel="noopener">Documentation</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+            <nav class="footer__col" aria-label="Product"><h4>Product</h4><a href="sdk.html">SDK</a><a href="gateway.html">Gateway</a><a href="index.html#product">Dashboard</a></nav>
+            <nav class="footer__col" aria-label="Platform"><h4>Platform</h4><a href="index.html#platform">How it works</a><a href="index.html#integrations">Integrations</a><a href="https://docs.agentdna.io" target="_blank" rel="noopener">Documentation</a></nav>
+            <nav class="footer__col" aria-label="Media"><h4>Media</h4><a href="/media/blog">Blog</a><span>News <em>Soon</em></span><span>Insights <em>Soon</em></span></nav>
+            <nav class="footer__col" aria-label="Company"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="security.html">Report a vulnerability</a></nav>
           </div>
           <!-- ask an AI assistant about AgentDNA: each opens with the question filled in (hidden for now: remove `hidden` to show it) -->
           <div class="footer__ask" hidden>
@@ -147,7 +221,9 @@
 
 
   <script src="site.js"></script>
-  <script src="demo.js"></script>
-  <script src="thanks.js"></script>
+  <script src="nav.js"></script>
+  <script type="application/json" id="hcQuestions"></script> <!-- the questions, written in by scripts/build.js -->
+  <script src="healthpaper.js"></script>
+  <script src="healthcheck.js"></script>
 </body>
 </html>

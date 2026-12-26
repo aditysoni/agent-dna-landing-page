@@ -1,6 +1,6 @@
 name: Shreya Patil
-role: The AI security person
+role: Senior Security Engineer
 photo: /assets/authors/sreya.png
-bio: "Shreya looks after AI security at AgentDNA. Writes about prompt injection, over-trusted agents and how to limit the damage when one gets fooled."
+bio: "Shreya Patil is a Senior Security Engineer at AgentDNA, where she works on how AI agents are identified, authorised and held accountable when they act on someone's behalf. Most of her time goes into threat-modelling multi-agent systems and designing controls that don't depend on an agent's judgement. She holds an MS in Cybersecurity from Northeastern University and is a certified Azure AI Engineer and AWS Solutions Architect."
 linkedin: https://www.linkedin.com/in/-shreyapatil
 #x: https://x.com/Agent_DNA

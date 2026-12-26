@@ -11,5 +11,7 @@ AgentDNA checks every hand-off in an agent's work, not just the login at the sta
 
 ## Docs and product
 
+- [AgentDNA SDK](https://agentdna.io/sdk): integrate AgentDNA at the user, agent and tool boundaries; signed envelopes and encrypted access tokens
+- [AgentDNA Gateway](https://agentdna.io/gateway): centralized administration and enforcement; inventory, policies, context-based access control and incidents
 - [Documentation](https://docs.agentdna.io): SDK reference and guides
 - [Dashboard](https://dashboard.agentdna.io): sign up for an API key; observe, visualize, investigate and control agents

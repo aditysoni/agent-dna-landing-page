@@ -15,7 +15,8 @@
 .dh .dna-stage { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .dh .pillar { position: absolute; left: 0; top: 0; visibility: hidden; display: flex; flex-direction: column; align-items: center; white-space: nowrap; pointer-events: none; will-change: transform; }
 .dh .dna-hero.is-placed .pillar { visibility: visible; }
-.dh .pillar__sub { display: none; }
+/* under each name, the rest of its line: "Know / Every Agent.", "Govern / Every Interaction.", "Prove / Every Decision." */
+.dh .pillar__sub { font-size: 18px; line-height: 26px; color: var(--muted); }
 .dh .pillar__title { font-size: 32px; font-weight: 400; line-height: 40px; letter-spacing: -.02em; }
 .dh .pillar__title, .dh__accent { background: linear-gradient(90deg, var(--grad-a) 0%, var(--brand) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 /* the apps scanned one by one over the Control box while the helix holds (placed by dnahero.js) */
@@ -33,13 +34,18 @@
 .dh__top { display: contents; }
 .dh .eyebrow, .dh__title, .dh__aside { position: relative; z-index: 2; }
 .dh .eyebrow { grid-area: eyebrow; justify-self: start; align-self: start; }
+/* the kicker: no capsule here, just small tracked capitals in the brand blue between two hairlines that fade outwards */
+.dh .eyebrow { height: auto; gap: 14px; padding: 0; border-radius: 0; background: none; box-shadow: none; font-size: 12px; font-weight: 500; line-height: 16px; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; color: #3558c8; }
+.dh .eyebrow__mark { display: none; }
+.dh .eyebrow::before, .dh .eyebrow::after { content: ""; flex: none; width: 48px; height: 1px; background: linear-gradient(90deg, transparent, rgba(59, 108, 240, .6)); }
+.dh .eyebrow::after { transform: scaleX(-1); }
 .dh__title { grid-area: title; font-size: calc(var(--h1, 48px) * var(--fit, 1)); font-weight: 400; line-height: 1.167; /* 48 / 56 */ letter-spacing: -.02em; color: var(--ink); }
 .dh__headline { display: flex; flex-direction: column; }
 /* each line stays on one line once dnahero.js can fit it; without JS the lines simply wrap */
 .dh.js .dh__headline > span { white-space: nowrap; }
 .dh__aside { grid-area: aside; }
 /* the offer: 16 / 24; the buttons 48 high (the outline drawn inside, so both match) at their usual widths */
-.dh .hero__sub { font-size: 17px; line-height: 26px; text-wrap: pretty; }
+.dh .hero__sub { font-size: 20px; line-height: 30px; text-wrap: pretty; }
 .dh .hero__ctas { margin-top: 24px; }
 .dh .hero__ctas .btn { height: 48px; padding-top: 0; padding-bottom: 0; }
 /* no drop shadow under the primary, so both buttons show the same 48px edge */
@@ -59,16 +65,19 @@
   .dh[data-hlayout="showcase"] .hero__ctas { justify-content: flex-end; }
 }
 
-/* 2 · Centered: one column down the middle (headline, offer, buttons; no pill), the helix below */
-.dh[data-hlayout="centered"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "title" "aside" "band"; justify-items: center; text-align: center; }
-.dh[data-hlayout="centered"] .eyebrow { display: none; }
+/* 2 · Centered: one column down the middle (pill, headline, offer), the helix below */
+.dh[data-hlayout="centered"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr); grid-template-areas: "eyebrow" "title" "aside" "band"; justify-items: center; text-align: center; }
+.dh[data-hlayout="centered"] .eyebrow { justify-self: center; }
 /* the helix sits lower, clear of the buttons (dnahero.js centres it on the slot, so this moves it down) */
 /* the copy sits a little lower than the card's top padding, and the helix keeps a clear gap below the button */
-.dh[data-hlayout="centered"] .dh__title { margin-top: clamp(8px, 2.2vh, 24px); }
-/* the headline in two lines: "Know Every Agent. Govern Every Interaction." over "Prove Every Decision." */
-.dh[data-hlayout="centered"] .dh__headline { flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: .25em; }
-.dh[data-hlayout="centered"] .dh__headline > span:nth-child(3) { flex-basis: 100%; }
-.dh[data-hlayout="centered"] .dh__band { margin-top: clamp(32px, 6vh, 72px); min-height: clamp(180px, 24vh, 340px); }
+.dh[data-hlayout="centered"] .dh__title { margin-top: 20px; }
+.dh[data-hlayout="centered"] .dh__band { margin-top: clamp(8px, 2vh, 24px); min-height: clamp(200px, 28vh, 360px); }
+/* short laptop windows (a 13-inch screen with the browser's bars): the copy tightens so the helix keeps its height */
+@media (min-width: 1101px) and (max-height: 760px) {
+  .dh[data-hlayout="centered"] { --h1: 42px; padding-top: 24px; padding-bottom: 24px; }
+  .dh[data-hlayout="centered"] .dh__title { margin-top: 12px; }
+  .dh[data-hlayout="centered"] .dh__band { margin-top: 8px; min-height: 300px; }
+}
 
 /* shared by the centred layouts: the headline's lines, the offer and the buttons all centre */
 .dh[data-hlayout="centered"] .dh__headline, .dh[data-hlayout="core"] .dh__headline { align-items: center; }
@@ -112,7 +121,10 @@
   .dh[data-hlayout] .dh__title { font-size: 36px; line-height: 44px; }
   .dh.js .dh__headline > span { white-space: normal; }
   .dh[data-hlayout] .dh__band { min-height: 280px; }
+  .dh .eyebrow { gap: 10px; font-size: 11px; letter-spacing: .12em; }
+  .dh .eyebrow::before, .dh .eyebrow::after { width: 20px; }
   .dh .pillar__title { font-size: 24px; line-height: 32px; }
+  .dh .pillar__sub { font-size: 13px; line-height: 18px; }
   .dh .dh-app { width: 40px; height: 40px; border-radius: 12px; }
   .dh .dh-app img { width: 20px; height: 20px; }
   .dh[data-hlayout="core"] .dh__title, .dh[data-hlayout="core"] .dh__aside { margin-left: 16px; margin-right: 16px; }
@@ -124,11 +136,12 @@
 @media (max-width: 400px) {
   .dh { padding: 20px 16px; }
   .dh[data-hlayout] .dh__title { margin-top: 12px; font-size: 32px; line-height: 40px; }
-  .dh .eyebrow { font-size: 12px; }
+  .dh .eyebrow { font-size: 10px; }
   .dh .hero__sub { font-size: 15px; line-height: 22px; }
   .dh .hero__ctas { margin-top: 20px; }
   .dh[data-hlayout] .dh__band { min-height: 240px; margin-top: 16px; }
   .dh .pillar__title { font-size: 20px; line-height: 28px; }
+  .dh .pillar__sub { font-size: 11px; line-height: 16px; }
 }
 /* short phone screens (iPhone SE and similar): the whole card fits the screen; the copy tightens a
    little (the pill steps aside) and the helix takes whatever height is left */
@@ -149,7 +162,8 @@
 }
 @media (max-width: 340px) {
   .dh[data-hlayout] .dh__title { font-size: 28px; line-height: 36px; }
-  .dh .eyebrow { font-size: 11px; }
+  .dh .eyebrow { font-size: 10px; }
+  .dh .eyebrow::before, .dh .eyebrow::after { display: none; }
   .dh .hero__sub { font-size: 14px; line-height: 21px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -161,6 +175,8 @@ html.forced-dark .dh { background: radial-gradient(60% 50% at 85% 0%, rgba(33,40
 html.forced-dark .dh .pillar__title, html.forced-dark .dh__accent { background: none; color: #9db4ee; -webkit-text-fill-color: #9db4ee; }
 html.forced-dark .dh .dh-app { background: #060e1d; box-shadow: 0 0 0 1px rgba(175,195,255,0.075), 0 8px 24px rgba(0,0,0,0.272); }
 html.forced-dark .dh .dh-app::after { background: #3b6cf0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.4 5.2l1.7 1.7 3.5-3.7' fill='none' stroke='%23fff' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px no-repeat; box-shadow: 0 0 0 2px #060e1d; }
+html.forced-dark .dh .eyebrow { background: none; box-shadow: none; color: #9db4ee; }
+html.forced-dark .dh .pillar__sub { color: #b3b8c0; }
 html.forced-dark .dh__title { color: #e9eef6; }
 html.forced-dark .dh .hero__ctas .btn--primary { box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); }
 html.forced-dark .dh .hero__ctas .btn--outline { border: 0; box-shadow: inset 0 0 0 1px rgba(175,195,255,0.225); }

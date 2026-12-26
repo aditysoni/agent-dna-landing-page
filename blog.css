@@ -12,19 +12,16 @@
 .page--blog .bl-hero { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: end; gap: 64px; }
 .bl-hero .pg__title { margin-top: 20px; }
 .bl-hero .pg__lede { margin: 0 0 6px; font-size: 17px; line-height: 26px; }
-.bl-filter { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 32px -14px; }
-.bl-filter[hidden], .bl-card[hidden], .rail [hidden] { display: none; }
-.bl-filter button { height: 36px; padding: 0 14px; border-radius: 10px; font-size: 15px; color: #5b6880; transition: background .2s, color .2s; }
-.bl-filter button:hover { color: var(--navy); }
-.bl-filter button[aria-pressed="true"] { background: #eaeffc; color: var(--navy); font-weight: 500; }
-.bl-filter button:focus-visible, .bl-card a:focus-visible, .post__back:focus-visible, .post__doc a:focus-visible, .rail a:focus-visible, .rail button:focus-visible { outline: 2px solid #2b5cff; outline-offset: 4px; border-radius: 10px; }
+.rail [hidden] { display: none; }
+.bl-card a:focus-visible, .post__back:focus-visible, .post__doc a:focus-visible, .rail a:focus-visible, .rail button:focus-visible { outline: 2px solid #2b5cff; outline-offset: 4px; border-radius: 10px; }
 .bl-empty { padding: 64px 0; font-size: 17px; line-height: 28px; text-align: center; color: var(--muted); }
 
 /* a card is a row: cover, then text */
 .bl-card a { display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: center; gap: 28px; }
 .bl-card__body { display: flex; flex-direction: column; }
 .bl-card small { font: 500 12px/16px var(--mono); letter-spacing: .06em; color: #3461d8; }
-.bl-card h2 { margin: 8px 0 0; font-size: 20px; font-weight: 500; line-height: 28px; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; transition: color .2s; }
+.bl-card small + h2 { margin-top: 8px; }
+.bl-card h2 { margin: 0; font-size: 20px; font-weight: 500; line-height: 28px; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; transition: color .2s; }
 .bl-card a:hover h2 { color: #2b56c8; }
 .bl-card p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 640px; margin: 6px 0 0; font-size: 15px; line-height: 23px; color: var(--muted); }
 .bl-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 16px; font-size: 14px; line-height: 20px; color: #6b778c; }
@@ -35,29 +32,29 @@
 /* the newest three lead: one large, two beside it. Any more follow as full-width rows, so no gaps are left */
 .bl-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 56px; }
 .bl-card { padding: 28px 0; border-top: 1px solid rgba(6,33,80,.1); }
-.bl-card:nth-child(n + 4), .is-filtered .bl-card { grid-column: 1 / -1; }
-.bl-grid:not(.bl-grid--more, .is-filtered) > :nth-child(-n + 3) { border-top: 0; padding-top: 0; }
-.bl-grid:not(.bl-grid--more, .is-filtered) > :nth-child(3) { padding-top: 28px; border-top: 1px solid rgba(6,33,80,.1); }
-.bl-grid:not(.bl-grid--more, .is-filtered) > :nth-child(2) a, .bl-grid:not(.bl-grid--more, .is-filtered) > :nth-child(3) a { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 24px; }
-.bl-grid:not(.bl-grid--more, .is-filtered) > :nth-child(2) .post-cover, .bl-grid:not(.bl-grid--more, .is-filtered) > :nth-child(3) .post-cover { aspect-ratio: 1; }
-.bl-grid:not(.bl-grid--more, .is-filtered) > :first-child { grid-row: 1 / span 2; }
-.bl-grid:not(.bl-grid--more, .is-filtered) > :first-child a { display: block; }
-.bl-grid:not(.bl-grid--more, .is-filtered) > :first-child h2 { margin-top: 10px; font-size: 32px; font-weight: 400; line-height: 40px; letter-spacing: -.02em; }
-.bl-grid:not(.bl-grid--more, .is-filtered) > :first-child p { margin-top: 10px; font-size: 16px; line-height: 25px; }
-.bl-grid:not(.bl-grid--more, .is-filtered) > :first-child .bl-card__body { padding-top: 24px; }
+.bl-card:nth-child(n + 4) { grid-column: 1 / -1; }
+.bl-grid:not(.bl-grid--more) > :nth-child(-n + 3) { border-top: 0; padding-top: 0; }
+.bl-grid:not(.bl-grid--more) > :nth-child(3) { padding-top: 28px; border-top: 1px solid rgba(6,33,80,.1); }
+.bl-grid:not(.bl-grid--more) > :nth-child(2) a, .bl-grid:not(.bl-grid--more) > :nth-child(3) a { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 24px; }
+.bl-grid:not(.bl-grid--more) > :nth-child(2) .post-cover, .bl-grid:not(.bl-grid--more) > :nth-child(3) .post-cover { aspect-ratio: 1; }
+.bl-grid:not(.bl-grid--more) > :first-child { grid-row: 1 / span 2; }
+.bl-grid:not(.bl-grid--more) > :first-child a { display: block; }
+.bl-grid:not(.bl-grid--more) > :first-child h2 { font-size: 32px; font-weight: 400; line-height: 40px; letter-spacing: -.02em; }
+.bl-grid:not(.bl-grid--more) > :first-child p { margin-top: 10px; font-size: 16px; line-height: 25px; }
+.bl-grid:not(.bl-grid--more) > :first-child .bl-card__body { padding-top: 24px; }
 /* one post so far: it takes the whole row. Two: the second fills the space beside the first */
 .bl-grid:not(.bl-grid--more) > :only-child { grid-column: 1 / -1; }
-.bl-grid:not(.bl-grid--more, .is-filtered) > :only-child a { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; }
-.bl-grid:not(.bl-grid--more, .is-filtered) > :nth-child(2):last-child { grid-row: 1 / span 2; }
-.bl-grid:not(.bl-grid--more, .is-filtered) > :nth-child(2):last-child a { display: block; }
-.bl-grid:not(.bl-grid--more, .is-filtered) > :nth-child(2):last-child .post-cover { aspect-ratio: 16 / 9; }
-.bl-grid:not(.bl-grid--more, .is-filtered) > :nth-child(2):last-child .bl-card__body { padding-top: 24px; }
+.bl-grid:not(.bl-grid--more) > :only-child a { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; }
+.bl-grid:not(.bl-grid--more) > :nth-child(2):last-child { grid-row: 1 / span 2; }
+.bl-grid:not(.bl-grid--more) > :nth-child(2):last-child a { display: block; }
+.bl-grid:not(.bl-grid--more) > :nth-child(2):last-child .post-cover { aspect-ratio: 16 / 9; }
+.bl-grid:not(.bl-grid--more) > :nth-child(2):last-child .bl-card__body { padding-top: 24px; }
 
 /* the full-width rows put author and date at the right edge */
 @media (min-width: 901px) {
-  .bl-grid:not(.bl-grid--more) > :nth-child(n + 4) .bl-card__body, .is-filtered .bl-card__body { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; }
-  .bl-grid:not(.bl-grid--more) > :nth-child(n + 4) .bl-card__body > *, .is-filtered .bl-card__body > * { grid-column: 1; }
-  .bl-grid:not(.bl-grid--more) > :nth-child(n + 4) .bl-card__meta, .is-filtered .bl-card__meta { grid-area: 1 / 2 / span 3; align-self: center; margin: 0; }
+  .bl-grid:not(.bl-grid--more) > :nth-child(n + 4) .bl-card__body { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; }
+  .bl-grid:not(.bl-grid--more) > :nth-child(n + 4) .bl-card__body > * { grid-column: 1; }
+  .bl-grid:not(.bl-grid--more) > :nth-child(n + 4) .bl-card__meta { grid-area: 1 / 2 / span 2; align-self: center; margin: 0; }
 }
 
 /* under a post: up to three, side by side */
@@ -67,7 +64,7 @@
 .bl-grid--more:has(> :nth-child(3)) .bl-card a { display: block; }
 .bl-grid--more:has(> :nth-child(3)) .bl-card__body { padding-top: 20px; }
 
-/* covers: the author's image, or the category's drawing */
+/* covers: the author's image, or a drawing picked for the post */
 .post-cover { overflow: hidden; aspect-ratio: 16 / 9; border-radius: 16px; background: #f3f5fa; }
 .post-cover img, .post-cover svg { display: block; width: 100%; height: 100%; object-fit: cover; }
 .art { background: linear-gradient(160deg, #e6ecfd, #f1f4fc); fill: none; stroke-width: 2.5; }
@@ -78,7 +75,7 @@
 .art--navy .s0 { stroke: rgba(200,215,255,.22); } .art--navy .s2 { stroke: #9db8ff; }
 
 /* ---------- authors: a round photo, or initials ---------- */
-.avatar { display: grid; flex: none; place-items: center; overflow: hidden; width: 44px; height: 44px; border-radius: 50%; background: var(--navy); font: 500 15px/1 var(--sans); color: #fff; }
+.avatar { display: grid; flex: none; place-items: center; overflow: hidden; width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(6,33,80,.12); background: var(--navy); font: 500 15px/1 var(--sans); color: #fff; }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .avatar--team img { width: 62%; height: 62%; object-fit: contain; }
 .post__by { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
@@ -98,7 +95,8 @@
 .page--blog .post__head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; padding: 32px; }
 .post__head .post-cover { box-shadow: 0 0 0 1px rgba(6,33,80,.08); }
 .post__head .art:not(.art--navy) { background: #fff; }
-.post__head .pg__title { margin-top: 12px; font-size: 44px; line-height: 52px; }
+.post__head .pg__title { margin-top: 0; font-size: 44px; line-height: 52px; }
+.post__head .pg__kicker { margin-bottom: 12px; }
 .post__head .pg__lede { font-size: 18px; line-height: 27px; color: #4d5a70; }
 .post__back { display: flex; align-items: center; gap: 8px; width: fit-content; margin-bottom: 32px; font-size: 15px; line-height: 24px; color: #3a4a66; transition: color .2s; }
 .post__back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
@@ -132,13 +130,19 @@
 .post__doc p, .post__doc ul, .post__doc ol { margin: 0 0 20px; }
 .post__doc ol { padding-left: 24px; list-style: decimal; }
 .post__doc img { max-width: 100%; height: auto; margin: 32px 0; border-radius: 16px; box-shadow: 0 0 0 1px rgba(6,33,80,.08); }
+.post__doc img[src$=".svg"]:not(.author img) { width: 100%; padding: 28px; background: #fff; } /* a drawn diagram: room round it, and light whatever the theme, so its lines stay readable */
 .post__doc blockquote { margin: 28px 0; padding: 20px 24px; border-radius: 16px; background: #f3f5fa; }
 .post__doc blockquote p { color: var(--ink); }
 .post__doc blockquote p:last-child { margin-bottom: 0; }
 .post__doc hr { margin: 48px 0; border: 0; border-top: 1px solid rgba(6,33,80,.1); }
 .post__doc code { padding: 2px 6px; border-radius: 6px; background: #f1f3f6; font: 400 .88em/1.5 "Google Sans Code", ui-monospace, monospace; color: var(--navy); }
-.post__doc pre { overflow-x: auto; margin: 28px 0; padding: 24px; border-radius: 16px; background: var(--navy-deep); }
+.post__doc pre { tab-size: 2; overflow-x: auto; margin: 28px 0; padding: 24px; border-radius: 16px; background: var(--navy-deep); }
 .post__doc pre code { padding: 0; background: none; font-size: 14px; line-height: 24px; color: #e1e9ff; }
+/* a diagram (a ```mermaid block): a light card, whatever the theme, so its lines stay readable */
+.post__diagram { overflow-x: auto; margin: 28px 0; padding: 24px; border-radius: 16px; background: #f8f9fc; box-shadow: inset 0 0 0 1px rgba(6,33,80,.08); text-align: center; }
+.post__doc .post__diagram pre { margin: 0; padding: 0; border-radius: 0; background: none; font: 400 13px/20px "Google Sans Code", ui-monospace, monospace; color: #3a4a66; text-align: left; }
+.post__doc .post__diagram pre[data-processed] { font: inherit; text-align: center; }
+.post__diagram svg { max-width: 100%; height: auto; }
 .post__table { overflow-x: auto; margin: 28px 0; }
 .post__table table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 24px; }
 .post__table th { padding: 12px 12px 12px 0; border-bottom: 1px solid rgba(6,33,80,.2); font-weight: 500; text-align: left; color: var(--ink); }
@@ -174,7 +178,6 @@
 @media (max-width: 720px) { /* and to 16px here */
   .bl { padding: 16px 16px 0; }
   .bl--more { padding-top: 48px; }
-  .bl-filter { margin-bottom: 24px; }
   .page--blog .pg__hero, .page--blog .post__head { padding: 20px 8px 8px; border-radius: 18px; }
   .page--blog .bl-hero { padding-bottom: 24px; }
   .page--blog .bl-hero > *, .post__head > div:first-child { padding: 0 4px; }
@@ -184,23 +187,22 @@
   .post { padding: 0 16px; }
   .post__doc > p:first-child { font-size: 19px; line-height: 29px; }
   .post__doc h2 { font-size: 24px; line-height: 32px; }
-  .bl-grid:not(.bl-grid--more, .is-filtered) > :first-child h2 { font-size: 26px; line-height: 34px; }
+  .bl-grid:not(.bl-grid--more) > :first-child h2 { font-size: 26px; line-height: 34px; }
   /* rows keep a small square cover beside the title; the summary is on the post */
-  .bl-grid.bl-grid:not(.x) > .bl-card:not(:first-child) a, .bl-grid--more.bl-grid:not(.x) > .bl-card a, .is-filtered.bl-grid:not(.x) > .bl-card a { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: start; gap: 16px; }
-  .bl-grid.bl-grid:not(.x) > .bl-card:not(:first-child) .post-cover, .bl-grid--more.bl-grid:not(.x) > .bl-card .post-cover, .is-filtered.bl-grid:not(.x) > .bl-card .post-cover { aspect-ratio: 1; }
+  .bl-grid.bl-grid:not(.x) > .bl-card:not(:first-child) a, .bl-grid--more.bl-grid:not(.x) > .bl-card a { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: start; gap: 16px; }
+  .bl-grid.bl-grid:not(.x) > .bl-card:not(:first-child) .post-cover, .bl-grid--more.bl-grid:not(.x) > .bl-card .post-cover { aspect-ratio: 1; }
   .bl-grid.bl-grid:not(.x) > .bl-card:not(:first-child) .bl-card__body { padding-top: 0; }
-  .bl-grid > .bl-card:not(:first-child) p, .bl-grid--more p, .is-filtered p { display: none; }
-  .bl-card h2 { margin-top: 4px; font-size: 18px; line-height: 25px; }
+  .bl-grid > .bl-card:not(:first-child) p, .bl-grid--more p { display: none; }
+  .bl-card h2 { font-size: 18px; line-height: 25px; }
   .bl-card__meta { margin-top: 10px; }
-  .bl-grid:not(.bl-grid--more, .is-filtered) > .bl-card:not(:first-child) .avatar, .bl-grid--more .avatar, .is-filtered .avatar { display: none; }
+  .bl-grid:not(.bl-grid--more) > .bl-card:not(:first-child) .avatar, .bl-grid--more .avatar { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .post__back svg, .rail__card svg { transition: none; } }
 
 /* only when the browser forces a dark theme (see the forced-dark script in each page head) */
 html.forced-dark .bl__title, html.forced-dark .bl-card h2, html.forced-dark .bl-card__meta b, html.forced-dark .post__by b, html.forced-dark .author b, html.forced-dark .rail > p, html.forced-dark .post .lg__toc p, html.forced-dark .rail__card b, html.forced-dark .post__table th, html.forced-dark .post__doc > p:first-child, html.forced-dark .post__doc blockquote p { color: #e9eef6; }
 html.forced-dark .bl__title, html.forced-dark .bl-grid.bl-grid > .bl-card, html.forced-dark .author, html.forced-dark .post__doc hr, html.forced-dark .post__table th, html.forced-dark .post__table td { border-color: rgba(175,195,255,.125); }
-html.forced-dark .bl-filter button, html.forced-dark .post__back, html.forced-dark .post__table td, html.forced-dark .post__head .pg__lede { color: #c3cfe2; }
-html.forced-dark .bl-filter button[aria-pressed="true"] { background: #1a2740; color: #e1edff; }
+html.forced-dark .post__back, html.forced-dark .post__table td, html.forced-dark .post__head .pg__lede { color: #c3cfe2; }
 html.forced-dark .bl-empty, html.forced-dark .bl-card p, html.forced-dark .bl-card__meta, html.forced-dark .post__by div span, html.forced-dark .author div > span, html.forced-dark .rail__card span { color: #b3b8c0; }
 html.forced-dark .bl-card small, html.forced-dark .bl-card a:hover h2, html.forced-dark .rail__card em { color: #8db0fb; }
 html.forced-dark .post-cover, html.forced-dark .post__doc blockquote, html.forced-dark .rail__card { background: #101a2e; }
