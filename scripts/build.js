@@ -191,7 +191,10 @@ const swap = (html, find, put) => {
   if (!find.test(html)) throw new Error(`about.html changed: the blog can't find ${find} in it (see scripts/build.js)`);
   return html.replace(find, () => put);
 };
-const SHARE = '/assets/og-blog.png'; // the logo, 1200×630: the picture shown when the blog or a post is shared (covers stay on the pages)
+// the logo, 1200×630: the picture shown when the blog or a post is shared (covers stay on the pages)
+// a Vercel preview loads it from its own address, so a change to it can be checked before it is live
+const { VERCEL_ENV, VERCEL_BRANCH_URL } = process.env;
+const SHARE = `${VERCEL_ENV === 'preview' && VERCEL_BRANCH_URL ? `https://${VERCEL_BRANCH_URL}` : SITE}/assets/og-blog.png`;
 const page = ({ path, title, description, type = 'website', main, head = '', scripts = '', draft }) => {
   const url = SITE + path, d = esc(description), t = esc(title);
   let h = shell;
@@ -202,7 +205,7 @@ const page = ({ path, title, description, type = 'website', main, head = '', scr
   h = swap(h, /<meta property="og:type"[^>]*>/, `<meta property="og:type" content="${type}">\n  <meta property="og:url" content="${url}">`);
   h = swap(h, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${t}">`);
   h = swap(h, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${d}">`);
-  h = swap(h, /<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${SITE + SHARE}">\n  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">\n  <meta property="og:image:type" content="image/png">\n  <meta property="og:image:alt" content="AgentDNA">\n  <meta name="twitter:image" content="${SITE + SHARE}">\n  <meta name="twitter:image:alt" content="AgentDNA">`);
+  h = swap(h, /<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${SHARE}">\n  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">\n  <meta property="og:image:type" content="image/png">\n  <meta property="og:image:alt" content="AgentDNA">\n  <meta name="twitter:image" content="${SHARE}">\n  <meta name="twitter:image:alt" content="AgentDNA">`);
   h = swap(h, /<\/head>/, `  <link rel="stylesheet" href="blog.css">\n${head}</head>`);
   h = swap(h, /<body class="[^"]*">/, '<body class="page page--blog">');
   h = h.replaceAll(' aria-current="page"', '');
