@@ -10,6 +10,9 @@ import { parse } from 'yaml';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const POSTS = join(ROOT, 'content/blog'), AUTHORS = join(ROOT, 'content/authors');
 const SITE = 'https://agentdna.io', BLOG = '/media/blog'; // where the blog is served; old addresses redirect in vercel.json
+// where agentdna.io redirects to, so what readers see in the address bar: the share buttons give out the same address,
+// because apps keep a separate link preview for each one
+const SHARE_SITE = 'https://www.agentdna.io';
 // in the repo but not part of the website (dotfiles are skipped as well)
 const PRIVATE = new Set(['dist', 'node_modules', 'api', 'content', 'scripts', 'sheets', 'package.json', 'package-lock.json', 'vercel.json']);
 
@@ -302,9 +305,9 @@ ${p.html}
         <aside class="rail" aria-label="Share and next steps">
           <p>Share</p>
           <div class="rail__share">
-            <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(SITE + p.url)}" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><img src="/assets/icon-linkedin.svg" alt=""></a>
-            <a href="https://x.com/intent/post?url=${encodeURIComponent(SITE + p.url)}&amp;text=${encodeURIComponent(p.title)}" target="_blank" rel="noopener" aria-label="Share on X"><img src="/assets/icon-x.svg" alt=""></a>
-            <button type="button" data-copy="${SITE + p.url}" hidden>Copy link</button>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(SHARE_SITE + p.url)}" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><img src="/assets/icon-linkedin.svg" alt=""></a>
+            <a href="https://x.com/intent/post?url=${encodeURIComponent(SHARE_SITE + p.url)}&amp;text=${encodeURIComponent(p.title)}" target="_blank" rel="noopener" aria-label="Share on X"><img src="/assets/icon-x.svg" alt=""></a>
+            <button type="button" data-copy="${SHARE_SITE + p.url}" hidden>Copy link</button>
           </div>
           <a class="rail__card" href="/health-check.html"><b>How secure are your agents?</b><span>Get a security health score and a customised report in 5 minutes.</span><em>Security Health Check ${ARROW}</em></a>
         </aside>
