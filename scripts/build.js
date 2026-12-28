@@ -245,7 +245,7 @@ const listPage = (posts, drafts = false) => {
     main: `    <section class="pg">
       <div class="pg__hero bl-hero">
         <div>
-          <span class="eyebrow"><span class="eyebrow__mark"><img src="/assets/logo-helix.png" alt=""></span>AgentDNA Blog</span>
+          <span class="eyebrow">AgentDNA Blog</span>
           <h1 class="pg__title">Notes on securing <span class="pg__accent">AI agents at work.</span></h1>
         </div>
         <p class="pg__lede">Identity, access and evidence for autonomous AI, written for the people who answer for it and the engineers who build it.</p>

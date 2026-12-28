@@ -3,10 +3,6 @@
 .page--product { --card: #fff; --soft: #f3f5fa; --tint: #eef2fe; --tint-2: #dfe7ff; --head: #222; --body: #3a4a66; --dim: #5d6b85; --line: rgba(6,33,80,.1); --blue: #3b6cf0; --blue-ink: #14246b;
   --ok-bg: rgba(89,236,150,.28); --ok: #0b6b33; --no-bg: rgba(236,89,89,.14); --no: #b32b2b; --lift: 0 32px 64px -40px rgba(20,36,107,.4); --code: "Google Sans Code", ui-monospace, monospace; }
 
-/* the homepage hero's label (dnahero.css): blue capitals between two fading lines, instead of the pill */
-.page--product .eyebrow { height: auto; gap: 14px; padding: 0; border-radius: 0; background: none; box-shadow: none; font-size: 12px; font-weight: 500; line-height: 16px; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; color: #3558c8; }
-.page--product .eyebrow::before, .page--product .eyebrow::after { content: ""; flex: none; width: 48px; height: 1px; background: linear-gradient(90deg, transparent, rgba(59,108,240,.6)); }
-.page--product .eyebrow::after { transform: scaleX(-1); }
 
 .pd-head { max-width: 720px; }
 .pd-head .pg__h2 { margin-top: 0; max-width: none; }
@@ -173,8 +169,6 @@
 }
 /* ---------- phones ---------- */
 @media (max-width: 720px) {
-  .page--product .eyebrow { gap: 10px; font-size: 11px; letter-spacing: .12em; }
-  .page--product .eyebrow::before, .page--product .eyebrow::after { width: 20px; }
   .pd-head p, .pd-split__text > p { font-size: 16px; line-height: 26px; }
   .pd-pip { display: flex; justify-content: space-between; }
   .pd-pip i { margin-right: -4px; }
@@ -213,4 +207,3 @@
 /* forced dark: only when the browser forces a dark theme (see the forced-dark script in each page head) */
 html.forced-dark .page--product { --card: #060e1d; --soft: #131c2e; --tint: #17223b; --tint-2: #1f2d4e; --head: #e9eef6; --body: #c3cfe2; --dim: #a4afc2; --line: rgba(175,195,255,.14); --blue-ink: #c9d8ff;
   --ok-bg: #12301f; --ok: #64d997; --no-bg: #301718; --no: #fd8c81; --lift: 0 32px 64px -40px rgba(0,0,0,.72); }
-html.forced-dark .page--product .eyebrow { background: none; box-shadow: none; color: #9db4ee; }

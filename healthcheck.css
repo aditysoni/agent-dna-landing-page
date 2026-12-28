@@ -1,10 +1,6 @@
 /* ---------- Security Health Check (health-check.html): the questions in the form panel (demo.css), then the risk
  * profile in the inner pages' hero, sections and closing band (pages.css). Severity colours as in vuln.css. ---------- */
 .demo[hidden] { display: none; }
-/* the label above the title: the homepage hero's and product pages' tracked capitals between two hairlines */
-.demo-page .eyebrow { height: auto; gap: 14px; padding: 0; border-radius: 0; background: none; box-shadow: none; font-size: 12px; font-weight: 500; line-height: 16px; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; color: #3558c8; }
-.demo-page .eyebrow::before, .demo-page .eyebrow::after { content: ""; flex: none; width: 48px; height: 1px; background: linear-gradient(90deg, transparent, rgba(59,108,240,.6)); }
-.demo-page .eyebrow::after { transform: scaleX(-1); }
 .hc__how { max-width: 500px; margin: 32px 0 0; padding-top: 24px; border-top: 1px solid rgba(6,33,80,.1); font-size: 14px; line-height: 20px; color: var(--muted); }
 .hc__how b { display: block; margin-bottom: 4px; font-weight: 500; color: var(--ink); }
 
@@ -174,8 +170,6 @@ html:has(.hc-box[open]) { overflow: hidden; }
   .hc-ask { width: 100%; }
 }
 @media (max-width: 720px) {
-  .demo-page .eyebrow { gap: 10px; font-size: 11px; letter-spacing: .12em; }
-  .demo-page .eyebrow::before, .demo-page .eyebrow::after { width: 20px; }
   .hc__opt { min-height: 48px; }
   .hc-panel { padding: 20px 16px; }
   .hc-lock__over { padding-top: 128px; }
@@ -192,7 +186,6 @@ html:has(.hc-box[open]) { overflow: hidden; }
 }
 
 /* forced-dark:start: only when the browser forces a dark theme (see the forced-dark script in the page head) */
-html.forced-dark .demo-page .eyebrow { background: none; box-shadow: none; color: #9db4ee; }
 html.forced-dark .hc__how { border-top: 1px solid rgba(175,195,255,0.125); color: #b3b8c0; }
 html.forced-dark .hc__how b, html.forced-dark .hc__head, html.forced-dark .hc__q legend { color: #e9eef6; }
 html.forced-dark .hc__head span + span, html.forced-dark .hc__mode { color: #a4afc2; }
