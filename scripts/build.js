@@ -191,7 +191,8 @@ const swap = (html, find, put) => {
   if (!find.test(html)) throw new Error(`about.html changed: the blog can't find ${find} in it (see scripts/build.js)`);
   return html.replace(find, () => put);
 };
-const page = ({ path, title, description, image, type = 'website', main, head = '', scripts = '', draft }) => {
+const SHARE = '/assets/og-blog.png'; // the logo, 1200×630: the picture shown when the blog or a post is shared (covers stay on the pages)
+const page = ({ path, title, description, type = 'website', main, head = '', scripts = '', draft }) => {
   const url = SITE + path, d = esc(description), t = esc(title);
   let h = shell;
   h = swap(h, /<title>[^<]*<\/title>/, `<title>${t}</title>`);
@@ -201,7 +202,7 @@ const page = ({ path, title, description, image, type = 'website', main, head = 
   h = swap(h, /<meta property="og:type"[^>]*>/, `<meta property="og:type" content="${type}">\n  <meta property="og:url" content="${url}">`);
   h = swap(h, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${t}">`);
   h = swap(h, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${d}">`);
-  if (image) h = swap(h, /<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${esc(new URL(image, SITE).href)}">`);
+  h = swap(h, /<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${SITE + SHARE}">\n  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">\n  <meta property="og:image:type" content="image/png">\n  <meta property="og:image:alt" content="AgentDNA">\n  <meta name="twitter:image" content="${SITE + SHARE}">\n  <meta name="twitter:image:alt" content="AgentDNA">`);
   h = swap(h, /<\/head>/, `  <link rel="stylesheet" href="blog.css">\n${head}</head>`);
   h = swap(h, /<body class="[^"]*">/, '<body class="page page--blog">');
   h = h.replaceAll(' aria-current="page"', '');
@@ -271,7 +272,7 @@ const postPage = (p, posts) => {
     image: new URL(p.cover || '/assets/og-image.png', SITE).href, mainEntityOfPage: SITE + p.url,
   };
   return page({
-    path: p.url, title: `${p.title} | AgentDNA`, description: p.summary, image: p.cover, type: 'article', draft: p.draft,
+    path: p.url, title: `${p.title} | AgentDNA`, description: p.summary, type: 'article', draft: p.draft,
     head: `  <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n`,
     scripts: `  <script src="pages.js"></script>\n  <script src="blog.js"></script>\n${p.diagrams ? MERMAID : ''}`,
     main: `    <article>
