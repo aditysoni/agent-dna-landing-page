@@ -3,8 +3,6 @@
 .vr svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .vr__head { padding: 72px 0 40px; text-align: center; }
 .vr__head .pg__lede { margin-left: auto; margin-right: auto; }
-.vr__kicker { display: inline-flex; align-items: center; gap: 8px; font: 500 12px/16px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #3b6cf0; }
-.vr__kicker svg { width: 16px; height: 16px; }
 .vr__title { margin: 16px 0 0; font-size: 48px; font-weight: 400; line-height: 56px; letter-spacing: -.02em; color: var(--ink); }
 .vr__body { display: grid; grid-template-columns: minmax(0, 640px); justify-content: center; }
 
@@ -104,7 +102,6 @@
 
 /* forced-dark:start: generated from the rules above, only when the browser forces a dark theme (see the forced-dark script in each page head) */
 html.forced-dark .vr svg { fill: none; stroke: currentColor; }
-html.forced-dark .vr__kicker { color: #8db0fb; }
 html.forced-dark .vr__title { color: #e9eef6; }
 html.forced-dark .vr__policy { border-top: 1px solid rgba(175,195,255,0.125); }
 html.forced-dark .vr__policy .vr__policy-title { color: #a4afc2; }
