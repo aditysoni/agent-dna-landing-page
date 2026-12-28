@@ -1,4 +1,4 @@
-/* ---------- Inner pages: About, the legal pages, Cookie settings, 404 (built on styles.css) ----------
+/* ---------- Inner pages: About, Team, the legal pages, Cookie settings, 404 (built on styles.css) ----------
  * Same parts as the landing page: the hero card's gradient, the pill, Google Sans at 48/56 · 16/24, navy
  * buttons, 8pt spacing, hairlines at rgba(6,33,80,.1). */
 .pg { max-width: 1440px; margin: 0 auto; padding: 16px; }
@@ -63,6 +63,20 @@
 .ab-principles li:first-child i { color: #9db8ff; }
 .ab-principles li:first-child b { font-size: 28px; line-height: 36px; color: #fff; }
 .ab-principles li:first-child span { max-width: 520px; color: rgba(225,233,255,.72); }
+
+/* Team: three people to a row (two on phones); the photos are multiplied onto one tint, so a white backdrop still reads as a tile */
+.tm { padding-top: 64px; }
+.tm__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 320px)); justify-content: space-between; gap: 56px 24px; margin: 0; padding: 0; } /* 320px: the photos are 350 to 531px wide */
+.tm__grid li { position: relative; list-style: none; }
+.tm__grid span { display: block; overflow: hidden; isolation: isolate; border-radius: 20px; background: #e9eefa; }
+.tm__grid span img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; mix-blend-mode: multiply; }
+.tm__grid h2 { margin: 20px 40px 0 0; font-size: 20px; font-weight: 500; line-height: 28px; color: var(--ink); }
+.tm__grid p { margin: 4px 0 0; font-size: 15px; line-height: 22px; color: var(--muted); }
+/* LinkedIn, at the right of the name and title */
+.tm__grid a { position: absolute; right: -10px; bottom: 7px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; transition: opacity .2s; }
+.tm__grid a:hover { opacity: .6; }
+.tm__grid a:focus-visible { outline: 2px solid #2b5cff; }
+.tm__grid a img { width: 20px; height: 20px; }
 
 /* the closing band */
 .pg__band { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 48px 56px; border-radius: 24px;
@@ -190,6 +204,8 @@
   .ab-pillars { grid-template-columns: minmax(0, 1fr); }
   .ab-pillars li, .ab-pillars li + li { padding: 24px 0; border-left: 0; border-bottom: 1px solid rgba(6,33,80,.1); }
   .ab-principles { grid-template-columns: 1fr 1fr; }
+  .tm { padding-top: 48px; }
+  .tm__grid { gap: 40px 16px; }
   .pg__band { flex-direction: column; align-items: flex-start; padding: 40px 32px; }
   .lg__head { padding: 48px 32px 32px; }
   .lg__head::after { margin-top: 32px; }
@@ -210,6 +226,10 @@
   .ab-principles { grid-template-columns: minmax(0, 1fr); }
   .ab-principles li:first-child { grid-column: auto; }
   .ab-principles li { min-height: 0; }
+  .tm { padding-top: 32px; }
+  .tm__grid { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
+  .tm__grid span { border-radius: 16px; }
+  .tm__grid h2 { margin: 12px 28px 0 0; font-size: 17px; line-height: 24px; }
   .pg__band { padding: 32px 20px; border-radius: 18px; }
   .pg__band h2 { font-size: 26px; line-height: 34px; }
   .pg__ctas { flex-direction: column; align-items: stretch; width: 100%; }
@@ -268,6 +288,9 @@ html.forced-dark .ab-principles li:first-child { background: radial-gradient(70%
 html.forced-dark .ab-principles li:first-child i { color: #9db8ff; }
 html.forced-dark .ab-principles li:first-child b { color: #ffffff; }
 html.forced-dark .ab-principles li:first-child span { color: rgba(225,233,255,0.72); }
+html.forced-dark .tm__grid h2 { color: #e9eef6; }
+html.forced-dark .tm__grid p { color: #b3b8c0; }
+html.forced-dark .tm__grid a img { filter: brightness(0) invert(1); }
 html.forced-dark .pg__band { background: radial-gradient(60% 120% at 100% 0%, rgba(59,108,240,0.35), transparent 70%), #062150; color: #ffffff; }
 html.forced-dark .pg__band h2 { color: #ffffff; }
 html.forced-dark .pg__band p { color: rgba(225,233,255,0.7); }
