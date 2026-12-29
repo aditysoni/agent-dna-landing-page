@@ -34,16 +34,17 @@ const tooMany = (key, max, minutes) => {
   return false;
 };
 
+// resolves to true if this report had already been sent
 const send = async (email, key) => {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST', signal: AbortSignal.timeout(20000),
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': key },
     body: JSON.stringify(email),
   });
-  if (res.ok) return;
+  if (res.ok) return false;
   const err = await res.json().catch(() => ({}));
   // the same report is already on its way (a double press, or a retry after a lost reply)
-  if (res.status === 409 && /idempotent_request/.test(err.name)) return;
+  if (res.status === 409 && /idempotent_request/.test(err.name)) return true;
   throw new Error(`Resend ${res.status} ${err.name || ''}: ${err.message || ''}`);
 };
 
@@ -65,12 +66,12 @@ export async function POST(request) {
     const filename = `AgentDNA-Security-Health-Check-${day.slice(0, 10)}.pdf`;
     // one email an hour for the same person and answers
     const key = createHash('sha256').update(JSON.stringify([to.toLowerCase(), person, data.answers, result.versions, day.slice(0, 13)])).digest('hex');
-    await send({
+    const already = await send({
       from: FROM, to: [to], reply_to: REPLY_TO, ...reportEmail(result, person, { filename, pages, bytes: pdf.length }),
       attachments: [{ filename, content: pdf.toString('base64'), content_type: 'application/pdf' }],
       tags: [{ name: 'form', value: 'health-check' }],
     }, `health-report/${key}`);
-    return reply(200, { sent: true });
+    return reply(200, { sent: true, already });
   } catch (err) {
     if (err instanceof InputError) return reply(400, { error: err.message });
     console.error(err);
