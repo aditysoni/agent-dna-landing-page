@@ -6,7 +6,7 @@ import { evaluateAssessment, InputError } from './_health-check/evaluator.mjs';
 import { reportEmail } from './_health-check/email.mjs';
 import { renderPdf } from './_health-check/pdf.mjs';
 
-const FROM = 'AgentDNA <info@agentdna.io>', REPLY_TO = 'info@agentdna.io';
+const FROM = 'AgentDNA <info@agentdna.io>', TEAM = 'info@agentdna.io'; // TEAM gets the replies, and a hidden copy of each report
 const MAX_BODY = 16384;
 const reply = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
 
@@ -67,7 +67,7 @@ export async function POST(request) {
     // one email an hour for the same person and answers
     const key = createHash('sha256').update(JSON.stringify([to.toLowerCase(), person, data.answers, result.versions, day.slice(0, 13)])).digest('hex');
     const already = await send({
-      from: FROM, to: [to], reply_to: REPLY_TO, ...reportEmail(result, person, { filename, pages, bytes: pdf.length }),
+      from: FROM, to: [to], bcc: [TEAM], reply_to: TEAM, ...reportEmail(result, person, { filename, pages, bytes: pdf.length }),
       attachments: [{ filename, content: pdf.toString('base64'), content_type: 'application/pdf' }],
       tags: [{ name: 'form', value: 'health-check' }],
     }, `health-report/${key}`);
