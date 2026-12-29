@@ -19,7 +19,7 @@ This folder is setup only. Don't upload it to the server.
 The tabs `demo`, `contact`, `health-check` and `vulnerability` are created with a header row on the first submission.
 To get an Excel file: **File → Download → Microsoft Excel (.xlsx)**.
 
-A `health-check` row is added when a visitor opens the full report, not when they only see their overall risk. It holds
+A `health-check` row is added when a visitor asks for the report by email, not when they only see their overall risk. It holds
 their name and email (the company, size, agent count and message columns stay blank: the form no longer asks for them),
 the overall risk, the rating of each control area, the gaps found and the ten answers. "Request an in-depth analysis" on
 the result adds a row to `contact`, with the topic *In-depth analysis*.

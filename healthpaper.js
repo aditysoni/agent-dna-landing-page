@@ -1,4 +1,4 @@
-// The Security Health Check report on paper (Print or save report, or the browser's own print). Not the web page squeezed
+// The Security Health Check report on paper (the PDF made by api/health-report.js, or the browser's own print). Not the web page squeezed
 // onto a sheet: real A4 pages with the logo, a footer and page numbers. Every card is measured first and the cards are
 // shared out evenly, so none is cut in two and no heading is left without its content. Styles are in healthpaper.css;
 // healthcheck.js says what's in it: Paper.set(result, person), or Paper.set(null) for no report.
@@ -47,7 +47,7 @@ const Paper = (() => {
           <dl class="hp-expo"><dt>Potential business impact</dt><dd><b>${esc(r.exposure.businessImpact)}</b></dd>
             <dt>How agents are used</dt><dd>${esc(r.exposure.deployment)}</dd>
             <dt>Reported capabilities</dt>${r.exposure.capabilities.map((c) => `<dd>${esc(c)}</dd>`).join('')}</dl></div>`
-    : `<div class="hp-card hp-more"><h2>See the full report</h2><p>It lists each point we found, the answers behind it and what to focus on first. Choose “View full report” on the health check page.</p><a href="https://agentdna.io/health-check">agentdna.io/health-check</a></div>`}
+    : `<div class="hp-card hp-more"><h2>See the full report</h2><p>It lists each point we found, the answers behind it and what to focus on first. Choose “Get report on email” on the health check page.</p><a href="https://agentdna.io/health-check">agentdna.io/health-check</a></div>`}
       </div>`;
   };
 

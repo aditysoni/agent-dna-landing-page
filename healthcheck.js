@@ -1,9 +1,9 @@
-// Security Health Check (health-check.html): the questions one at a time, then the risk profile. The overall rating shows
-// straight away; the rest is blurred filler until the visitor gives a name and company email in the box, and only then
-// are the findings fetched. The questions come from the page (written in by scripts/build.js); the answers are rated by
-// /api/health-check. The details, answers and result go to the Google Sheet (sendToSheet, in site.js) before the full
-// report shows; then /api/health-report emails it to the visitor as a PDF. Every health check starts blurred again. A
-// visitor who heads for the tabs or goes back without opening the report is asked once more, and can skip it.
+// Security Health Check (health-check.html): the questions one at a time, then the risk profile: the overall rating and
+// the rating of each control area. The questions come from the page (written in by scripts/build.js); the answers are
+// rated by /api/health-check. The findings themselves go out only by email: "Get report on email" opens a box that asks
+// for a name and company email, saves them with the answers and result to the Google Sheet (sendToSheet, in site.js), has
+// /api/health-report send the PDF, and says whether it went. A visitor who heads for the tabs or goes back without asking
+// for the report is asked once more, and can skip it.
 (() => {
   const $ = (id) => document.getElementById(id);
   const card = $('hcCard'), form = $('hcForm'), report = $('hcReport');
@@ -89,11 +89,21 @@
     if (!res.ok) { say(el, body.error || 'Something went wrong. Please try again.'); throw new Error('refused'); }
     return body;
   };
-  // the full report, once its row is in the sheet; looking back through the answers doesn't add a second row
-  const fullReport = async (who) => {
-    const r = await rate(true, note), data = row(r, who), key = JSON.stringify(data);
+  // the row holds the gaps as well, so it needs the full result; trying again with the same details doesn't add a second row
+  const save = async (who) => {
+    const data = row(await rate(true, note), who), key = JSON.stringify(data);
     if (key !== saved) { await sendToSheet(data, note); saved = key; }
-    return r;
+  };
+  // the PDF by email: resolves to true if this report had already gone to this address within the hour
+  const email = async (who) => {
+    let res, body;
+    try {
+      res = await fetch('/api/health-report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ version: config.version, answers, ...who }), signal: AbortSignal.timeout(45000) });
+      body = await res.json();
+    } catch { /* offline, or no answer in time */ }
+    if (res?.ok) return !!body?.already;
+    say(note, res?.status === 429 || res?.status === 400 ? body?.error || 'Something went wrong. Please try again.' : `We couldn’t email your report to ${who.email}. Please try again in a moment.`);
+    throw new Error('not sent');
   };
   // the sheet's columns are in sheets/Code.gs
   const row = (r, who) => ({
@@ -116,24 +126,26 @@
 
   // ---------- the box that asks for the details, worded for the button that opened it ----------
   const WORDS = {
-    view: ['See your full report', 'Every gap we found, the answers behind it, and what to focus on first. We’ll email you the PDF too.', 'View full report'],
-    print: ['Get your full report', 'Tell us who it’s for. We’ll email you the PDF, and you can print or save it here.', 'Print or save report'],
-    ask: ['Who should we reply to?', 'We’ll open your full report and email you the PDF too.', 'Send request'],
-    leave: ['Before you go', '', 'View full report', 'No thanks'], // the text is what was found, set below
-    back: ['Before you go', '', 'View full report', 'Skip and go back'],
+    report: ['Get your report by email', 'Every gap we found, the answers behind it, and what to focus on first, as a PDF.', 'Email my report'],
+    ask: ['Who should we reply to?', 'We’ll email you the full report too.', 'Send request'],
+    leave: ['Before you go', '', 'Email my report', 'No thanks'], // the text is what was found, set below
+    back: ['Before you go', '', 'Email my report', 'Skip and go back'],
   };
   const skip = $('hcBoxSkip');
-  let then = null, reason = ''; // what to do once the report is open, and why the box is
-  const askDetails = (why, after) => {
+  const sent = $('hcSent');
+  let then = null, reason = ''; // what else to do once the details are in, and why the box is open
+  const askDetails = (why, after = null) => {
     const [title, text, button, no] = WORDS[why];
     $('hcBoxTitle').textContent = title; go.innerHTML = `${button} ${ARROW}`;
-    $('hcBoxText').textContent = text || `We found ${found(result.counts)} in your workflow. Tell us who the report is for to see ${result.counts.gaps + result.counts.actions === 1 ? 'it' : 'them'}.`;
+    $('hcBoxText').textContent = text || `We found ${found(result.counts)} in your workflow. We can email you the full report as a PDF.`;
     skip.hidden = !no; skip.textContent = no || '';
     then = after; reason = why;
+    details.hidden = false; sent.hidden = true; dialog.setAttribute('aria-labelledby', 'hcBoxTitle');
     if (!dialog.open) dialog.showModal();
     details.elements.name.focus();
   };
   // closing the box after the back button carries on back; Esc or a press outside it stays on the page
+  $('hcSentDone').addEventListener('click', () => dialog.close());
   [skip, $('hcBoxClose')].forEach((b) => b.addEventListener('click', () => {
     if (busy) return;
     dialog.close();
@@ -145,20 +157,20 @@
   dialog.addEventListener('pointerdown', (e) => { outside = e.target === dialog; });
   dialog.addEventListener('click', (e) => { if (outside && e.target === dialog && !busy) dialog.close(); });
 
-  // ---------- leaving with the report still blurred: the box opens once per health check ----------
+  // ---------- leaving without the report: the box opens once per health check ----------
   // Browsers don't let a page show anything of its own while a tab closes, so the box opens when the mouse goes up out
   // of the page, toward the tabs. The back button is caught with an extra history entry, added with the result.
   let result = null, asked = false, trapped = !!history.state?.hcResult;
   const canAsk = () => result && !person && !report.hidden && !asked && !busy;
   document.documentElement.addEventListener('mouseleave', (e) => {
     if (e.clientY > 0 || dialog.open || !canAsk()) return;
-    asked = true; askDetails('leave', toRest);
+    asked = true; askDetails('leave');
   });
   addEventListener('popstate', (e) => {
     if (e.state?.hcResult) { trapped = true; return; } // forward again
     if (!trapped) return;
     trapped = false;
-    if (canAsk()) { asked = true; askDetails('back', toRest); } else if (!busy) history.back(); // nothing to ask: go back as usual
+    if (canAsk()) { asked = true; askDetails('back'); } else if (!busy) history.back(); // nothing to ask: go back as usual
   });
 
   details.addEventListener('submit', async (e) => {
@@ -168,105 +180,36 @@
     // the sheet keeps first and last names apart, as on the other forms
     const [firstName, ...rest] = details.elements.name.value.trim().split(/\s+/);
     const who = { firstName, lastName: rest.join(' '), email: details.elements.email.value.trim() };
-    busy = go.disabled = true; go.classList.add('is-busy');
+    const label = go.innerHTML;
+    busy = go.disabled = true; go.classList.add('is-busy'); go.textContent = 'Sending…';
     try {
-      const r = await fullReport(who);
+      await save(who);
       person = who;
-      dialog.close();
-      unlock(r);
-      email();
-      then();
+      Paper.set(result, who);
+      $('hcFor').innerHTML = forWhom(); report.querySelector('.hc-ask__note')?.replaceChildren(replyTo());
+      then?.(); then = null; // the request for an analysis doesn't wait for the email, and goes once
+      const already = await email(who);
+      $('hcSentText').textContent = `${already ? 'We’ve already emailed this report' : 'We’ve emailed your report'} to ${who.email}. If you can’t find it in a few minutes, check your spam folder.`;
+      $('hcMail').textContent = `Report sent to ${who.email}.`; $('hcMail').hidden = false;
+      details.hidden = true; sent.hidden = false; dialog.setAttribute('aria-labelledby', 'hcSentTitle');
+      $('hcSentTitle').focus();
     } catch { /* the small print says what went wrong */ }
-    busy = go.disabled = false; go.classList.remove('is-busy');
+    busy = go.disabled = false; go.classList.remove('is-busy'); go.innerHTML = label;
   });
 
   // ---------- the risk profile ----------
   const chip = (f) => `<span class="hc-chip hc-chip--${f.severity}">${esc(f.severityLabel)}</span>`;
-  const finding = (f) => `
-    <li class="hc-find">
-      <div class="hc-find__head"><h3>${esc(f.title)}</h3>${chip(f)}</div>
-      <div>
-        <p>${esc(f.reason)}</p>
-        <p class="hc-find__focus"><b>Focus</b>${esc(f.recommendation)}</p>
-        <details><summary>Why this was identified</summary>
-          <dl>${f.evidence.map((x) => `<dt>${esc(x.question)}</dt><dd>${x.selected.map(esc).join('; ')}</dd>`).join('')}</dl>
-          ${f.owasp.length ? `<p>Related OWASP categories: ${f.owasp.map(esc).join(', ')}</p>` : ''}
-        </details>
-      </div>
-    </li>`;
-  const actions = (list, start = 1) => `<ol class="hc-steps" start="${start}">${list.map((p, i) => `<li><i aria-hidden="true">${String(start + i).padStart(2, '0')}</i><span>${esc(p.action)}</span></li>`).join('')}</ol>`;
   const LEVELS = ['low', 'moderate', 'high', 'critical'];
 
-  // everything under the overall rating, once the visitor has given their details
-  const rest = (r) => {
-    const more = r.priorities.slice(3);
-    return `
-      <section class="pg__section hc-first">
-        <div>
-          <h2 class="pg__h2" tabindex="-1">What to focus on first</h2>
-          ${actions(r.priorities.slice(0, 3))}
-          ${more.length ? `<details class="hc-more"><summary>${more.length} more recommended action${more.length === 1 ? '' : 's'}</summary>${actions(more, 4)}</details>` : ''}
-        </div>
-        <div class="hc-panel">
-          <h2>Workflow exposure</h2>
-          <dl class="hc-expo">
-            <dt>Potential business impact</dt><dd><b>${esc(r.exposure.businessImpact)}</b></dd>
-            <dt>How agents are used</dt><dd>${esc(r.exposure.deployment)}</dd>
-            <dt>Reported capabilities</dt><dd><ul>${r.exposure.capabilities.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></dd>
-          </dl>
-        </div>
-      </section>
-
-      <section class="pg__section">
-        <h2 class="pg__h2">Key gaps identified</h2>
-        ${r.findings.length ? `<ul class="hc-finds">${r.findings.map(finding).join('')}</ul>` : '<p class="hc-none">No elevated exposure rule matched the reported answers. This does not establish that the workflow is secure.</p>'}
-      </section>
-
-      ${r.unknowns.length || r.verification.length ? `<section class="pg__section">
-        <h2 class="pg__h2">Controls requiring verification</h2>
-        <ul class="hc-finds">
-          ${r.unknowns.length ? `<li class="hc-find"><div class="hc-find__head"><h3>Unknown answers</h3></div><ul class="hc-unknown">${r.unknowns.map((u) => `<li>${esc(u.recommendation)}</li>`).join('')}</ul></li>` : ''}
-          ${r.verification.map(finding).join('')}
-        </ul>
-      </section>` : ''}`;
-  };
-
-  // before that: the same headings over blurred filler (the same for everyone; the real findings aren't on the page yet)
-  const FILLER = 'The full report explains this point, with the answers that led to it and what to do about it next.';
-  const blurred = (n) => `<ul class="hc-finds hc-blur" aria-hidden="true">${`
-    <li class="hc-find"><div class="hc-find__head"><h3>In the full report</h3><span class="hc-chip">Rating</span></div><div><p>${FILLER}</p><p class="hc-find__focus"><b>Focus</b>${FILLER}</p></div></li>`.repeat(n)}</ul>`;
   const count = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
   const found = (c) => (c.gaps ? `${count(c.gaps, 'gap')} and ` : '') + count(c.actions, 'recommended action');
-  const locked = ({ counts: c }) => `
-      <div class="hc-lock">
-        <section class="pg__section hc-first">
-          <div>
-            <h2 class="pg__h2">What to focus on first</h2>
-            <ol class="hc-steps hc-blur" aria-hidden="true">${['01', '02', '03'].map((n) => `<li><i>${n}</i><span>${FILLER}</span></li>`).join('')}</ol>
-          </div>
-          <div class="hc-panel">
-            <h2>Workflow exposure</h2>
-            <dl class="hc-expo hc-blur" aria-hidden="true"><dt>In the full report</dt><dd><b>Rating</b></dd><dt>In the full report</dt><dd>${FILLER}</dd></dl>
-          </div>
-        </section>
-        ${c.gaps ? `<section class="pg__section"><h2 class="pg__h2">Key gaps identified</h2>${blurred(Math.min(c.gaps, 2))}</section>` : ''}
-        ${c.checks ? `<section class="pg__section"><h2 class="pg__h2">Controls requiring verification</h2>${blurred(1)}</section>` : ''}
-        <div class="hc-lock__over">
-          <div class="hc-lock__card">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
-            <p class="hc-lock__title">${found(c)} found</p>
-            <p>See what’s behind your rating and what to focus on first.</p>
-            <button class="btn btn--primary" type="button" data-do="view">View full report ${ARROW}</button>
-          </div>
-        </div>
-      </div>`;
 
   const today = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   const forWhom = () => `${person ? `${esc(`${person.firstName} ${person.lastName}`.trim())} · ` : ''}${today()}`;
-  const replyTo = () => (person ? `We’ll reply to ${esc(person.email)}.` : 'We’ll ask for your name and company email next.');
+  const replyTo = () => (person ? `We’ll reply to ${person.email}.` : 'We’ll ask for your name and company email next.');
 
   const show = (r) => {
-    result = r; person = null; asked = false; // each health check starts blurred
+    result = r; person = null; asked = false;
     if (!trapped) { history.pushState({ hcResult: true }, ''); trapped = true; }
     const s = r.overall.severity, at = LEVELS.indexOf(s);
     report.innerHTML = `
@@ -280,7 +223,7 @@
             ${r.overall.hasUnknowns ? '<p class="pg__lede">Some answers are unknown. The classification is provisional; unverified controls may change it.</p>' : ''}
             <p class="pg__meta" id="hcFor">${forWhom()}</p>
             <div class="pg__ctas">
-              <button class="btn btn--primary" type="button" data-do="print">Print or save report</button>
+              <button class="btn btn--primary" type="button" data-do="report">Get report on email</button>
               <button class="btn btn--outline" type="button" data-do="review">Review answers</button>
               <button class="hc-link" type="button" data-do="again">Start again</button>
             </div>
@@ -292,8 +235,6 @@
           </div>
         </div>
       </section>
-
-      <div id="hcRest">${locked(r)}</div>
 
       <section class="pg__section hc-talk">
         <div class="pg__band">
@@ -311,35 +252,13 @@
         <p>Questionnaire v${esc(r.versions.questionnaire)} · Rules v${esc(r.versions.rules)} · <a href="${esc(r.owaspReference)}" target="_blank" rel="noopener">OWASP reference</a></p>
       </section>`;
     card.hidden = true; report.hidden = false;
-    Paper.set(r); // what prints (healthpaper.js)
+    Paper.set(r); // what the browser's own print shows (healthpaper.js)
     window.scrollTo({ top: 0, behavior: 'instant' });
     report.querySelector('h1').focus({ preventScroll: true });
     $('hcAsk').addEventListener('submit', (e) => {
       e.preventDefault();
       if (person) ask(e.target, r); else askDetails('ask', () => ask(e.target, r));
     });
-  };
-
-  // the details are in: the blur clears where it was, and the rest of the page (a note half typed, say) stays as it is
-  const unlock = (r) => {
-    Paper.set(r, person);
-    $('hcRest').innerHTML = rest(r); $('hcRest').className = 'is-clear';
-    $('hcFor').innerHTML = forWhom(); report.querySelector('.hc-ask__note').innerHTML = replyTo();
-  };
-  const toRest = () => {
-    $('hcRest').querySelector('h2').focus({ preventScroll: true });
-    if ($('hcRest').getBoundingClientRect().top < 0) $('hcRest').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
-  };
-
-  // the PDF by email, while the visitor reads on: the line under the buttons says how it's going
-  const email = async () => {
-    const line = $('hcMail'), who = person;
-    line.hidden = false; line.textContent = `Emailing the PDF to ${who.email}…`;
-    try {
-      const res = await fetch('/api/health-report', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ version: config.version, answers, ...who }), signal: AbortSignal.timeout(60000) });
-      if (!res.ok) throw new Error('refused');
-      line.textContent = `We’ve emailed the PDF to ${who.email}. If it isn’t there in a few minutes, check your spam folder.`;
-    } catch { line.innerHTML = `We couldn’t email the PDF to ${esc(who.email)}. You can still print or save it here, or <button class="hc-link" type="button" data-do="email">try again</button>.`; }
   };
 
   // the follow-up goes to the contact tab, with the result, so the visitor doesn't fill in their details twice
@@ -358,9 +277,7 @@
   report.addEventListener('click', (e) => {
     const what = e.target.closest('[data-do]')?.dataset.do;
     if (!what) return;
-    if (what === 'view') { askDetails('view', toRest); return; }
-    if (what === 'email') { email(); return; }
-    if (what === 'print') { if (person) window.print(); else askDetails('print', () => window.print()); return; }
+    if (what === 'report') { askDetails('report'); return; }
     if (what === 'again') { answers = {}; saved = ''; details.reset(); } // a new health check, maybe for someone else
     step = 0; report.hidden = true; card.hidden = false; Paper.set(null);
     window.scrollTo({ top: 0, behavior: 'instant' });

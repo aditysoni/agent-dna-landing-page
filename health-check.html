@@ -145,7 +145,7 @@ code = agent.verify(workflow)</pre>
           <ul class="demo__list">
             <li class="demo__in" style="--d:3"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4 6.6 11.4 12.5 5"/></svg></i><div><b>Your overall risk exposure</b><span>Rated from low to critical, across five control areas.</span></div></li>
             <li class="demo__in" style="--d:4"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4 6.6 11.4 12.5 5"/></svg></i><div><b>The gaps behind it</b><span>Each one with the answers that led to it, and what still needs verifying.</span></div></li>
-            <li class="demo__in" style="--d:5"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4 6.6 11.4 12.5 5"/></svg></i><div><b>What to focus on first</b><span>Prioritised next steps in a report you can print or save.</span></div></li>
+            <li class="demo__in" style="--d:5"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4 6.6 11.4 12.5 5"/></svg></i><div><b>What to focus on first</b><span>Prioritised next steps, in a report we email you as a PDF.</span></div></li>
           </ul>
           <p class="hc__how demo__in" style="--d:6"><b>How to answer</b> Pick one representative, highest-impact workflow and answer for that. If it’s still in development, answer for the planned deployment where known.</p>
         </div>
@@ -172,7 +172,7 @@ code = agent.verify(workflow)</pre>
     <!-- the risk profile, filled in by healthcheck.js -->
     <div id="hcReport" hidden></div>
 
-    <!-- the details, asked for when the visitor opens the full report; the title, text and button are set in healthcheck.js -->
+    <!-- the details, asked for before the report is emailed, then whether it was; the title, text and button are set in healthcheck.js -->
     <dialog class="hc-box" id="hcBox" aria-labelledby="hcBoxTitle">
       <form class="demo__form" id="hcDetails" novalidate>
         <div class="hc-box__head">
@@ -186,6 +186,12 @@ code = agent.verify(workflow)</pre>
         <button class="hc-link" id="hcBoxSkip" type="button" hidden></button>
         <p class="demo__note" id="hcNote">We’ll email you the report, save your details with your answers and result, and may follow up by email. See our <a href="privacy.html">Privacy Policy</a>.</p>
       </form>
+      <div class="hc-sent" id="hcSent" hidden>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24"/><path d="M15 24.8 21.4 31 33.5 18"/></svg>
+        <h2 class="demo__form-title" id="hcSentTitle" tabindex="-1">Check your inbox</h2>
+        <p id="hcSentText"></p>
+        <button class="btn btn--primary" id="hcSentDone" type="button">Done</button>
+      </div>
     </dialog>
 
     <div class="closing closing--demo">
