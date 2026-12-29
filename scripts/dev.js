@@ -7,8 +7,11 @@ import { tmpdir } from 'node:os';
 import { extname, join, resolve, sep } from 'node:path';
 import { build } from './build.js';
 import { POST as healthCheck } from '../api/health-check.js';
+import { POST as healthReport } from '../api/health-report.js';
 
 const ROOT = resolve(import.meta.dirname, '..'), TMP = mkdtempSync(join(tmpdir(), 'agentdna-')), OUT = join(TMP, 'site'), PORT = process.env.PORT || 3000;
+const API = { '/api/health-check': healthCheck, '/api/health-report': healthReport }; // the serverless functions in api/
+try { process.loadEnvFile(join(ROOT, '.env.local')); } catch { /* no .env.local: reports aren't emailed */ }
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon', '.mp4': 'video/mp4', '.xml': 'application/xml', '.txt': 'text/plain', '.md': 'text/markdown' };
 
 build({ drafts: true, out: OUT });
@@ -23,10 +26,9 @@ watch(ROOT, { recursive: true }, (_, file) => {
 
 const isFile = (p) => { try { return statSync(p).isFile(); } catch { return false; } };
 createServer(async (req, res) => {
-  // the serverless function in api/
-  if (req.url === '/api/health-check') {
+  if (Object.hasOwn(API, req.url)) {
     if (req.method !== 'POST') { res.writeHead(405).end(); return; }
-    const r = await healthCheck(new Request(`http://localhost${req.url}`, { method: 'POST', headers: { 'Content-Type': req.headers['content-type'] || '' }, body: req, duplex: 'half' }));
+    const r = await API[req.url](new Request(`http://localhost${req.url}`, { method: 'POST', headers: { 'Content-Type': req.headers['content-type'] || '', Origin: req.headers.origin || '', Host: req.headers.host || '' }, body: req, duplex: 'half' }));
     res.writeHead(r.status, Object.fromEntries(r.headers)).end(await r.text());
     return;
   }

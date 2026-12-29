@@ -6,7 +6,11 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "functions": {
-    "api/health-check.js": { "includeFiles": "api/_health-check/config/*.json" }
+    "api/health-check.js": { "includeFiles": "api/_health-check/config/*.json" },
+    "api/health-report.js": {
+      "includeFiles": "{api/_health-check/config/*.json,healthpaper.css,healthpaper.js,assets/logo-*.png,node_modules/@sparticuz/chromium/bin/*}",
+      "maxDuration": 60
+    }
   },
   "redirects": [
     {
