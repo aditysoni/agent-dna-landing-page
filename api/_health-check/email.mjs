@@ -1,7 +1,10 @@
 // The email the Security Health Check report goes out with (api/health-report.js): subject, HTML and plain text.
 // Email apps are not browsers: tables for layout, every style inline, a plain colour behind each gradient or picture,
-// and pictures by full address (they have to be on the live site). The colours are healthpaper.css's.
-const SITE = 'https://agentdna.io', ASSETS = 'https://www.agentdna.io/assets';
+// and pictures by full address: the live site's, or a preview's own (as for the blog's share image in scripts/build.js).
+// The colours are healthpaper.css's.
+const { VERCEL_ENV, VERCEL_BRANCH_URL } = process.env;
+const SITE = 'https://agentdna.io';
+const ASSETS = `https://${VERCEL_ENV === 'preview' && VERCEL_BRANCH_URL ? VERCEL_BRANCH_URL : 'www.agentdna.io'}/assets`;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const SANS = "'Google Sans','DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 const LEVELS = ['low', 'moderate', 'high', 'critical'];
