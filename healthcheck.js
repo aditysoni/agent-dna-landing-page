@@ -2,8 +2,8 @@
 // straight away; the rest is blurred filler until the visitor gives a name and company email in the box, and only then
 // are the findings fetched. The questions come from the page (written in by scripts/build.js); the answers are rated by
 // /api/health-check. The details, answers and result go to the Google Sheet (sendToSheet, in site.js) before the full
-// report shows. Every health check starts blurred again. A visitor who heads for the tabs or goes back without opening
-// the report is asked once more, and can skip it.
+// report shows; then /api/health-report emails it to the visitor as a PDF. Every health check starts blurred again. A
+// visitor who heads for the tabs or goes back without opening the report is asked once more, and can skip it.
 (() => {
   const $ = (id) => document.getElementById(id);
   const card = $('hcCard'), form = $('hcForm'), report = $('hcReport');
@@ -116,9 +116,9 @@
 
   // ---------- the box that asks for the details, worded for the button that opened it ----------
   const WORDS = {
-    view: ['See your full report', 'Every gap we found, the answers behind it, and what to focus on first.', 'View full report'],
-    print: ['Get your full report', 'Tell us who it’s for, then print it or save it as a PDF.', 'Print or save report'],
-    ask: ['Who should we reply to?', 'We’ll open your full report too.', 'Send request'],
+    view: ['See your full report', 'Every gap we found, the answers behind it, and what to focus on first. We’ll email you the PDF too.', 'View full report'],
+    print: ['Get your full report', 'Tell us who it’s for. We’ll email you the PDF, and you can print or save it here.', 'Print or save report'],
+    ask: ['Who should we reply to?', 'We’ll open your full report and email you the PDF too.', 'Send request'],
     leave: ['Before you go', '', 'View full report', 'No thanks'], // the text is what was found, set below
     back: ['Before you go', '', 'View full report', 'Skip and go back'],
   };
@@ -174,6 +174,7 @@
       person = who;
       dialog.close();
       unlock(r);
+      email();
       then();
     } catch { /* the small print says what went wrong */ }
     busy = go.disabled = false; go.classList.remove('is-busy');
@@ -283,6 +284,7 @@
               <button class="btn btn--outline" type="button" data-do="review">Review answers</button>
               <button class="hc-link" type="button" data-do="again">Start again</button>
             </div>
+            <p class="hc-mail" id="hcMail" role="status" hidden></p>
           </div>
           <div class="hc-panel">
             <h2>Risk by control area</h2>
@@ -329,6 +331,17 @@
     if ($('hcRest').getBoundingClientRect().top < 0) $('hcRest').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
   };
 
+  // the PDF by email, while the visitor reads on: the line under the buttons says how it's going
+  const email = async () => {
+    const line = $('hcMail'), who = person;
+    line.hidden = false; line.textContent = `Emailing the PDF to ${who.email}…`;
+    try {
+      const res = await fetch('/api/health-report', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ version: config.version, answers, ...who }), signal: AbortSignal.timeout(60000) });
+      if (!res.ok) throw new Error('refused');
+      line.textContent = `We’ve emailed the PDF to ${who.email}. If it isn’t there in a few minutes, check your spam folder.`;
+    } catch { line.innerHTML = `We couldn’t email the PDF to ${esc(who.email)}. You can still print or save it here, or <button class="hc-link" type="button" data-do="email">try again</button>.`; }
+  };
+
   // the follow-up goes to the contact tab, with the result, so the visitor doesn't fill in their details twice
   const ask = (f, r) => {
     const who = person, btn = f.querySelector('button'), text = f.elements.message.value.trim();
@@ -346,6 +359,7 @@
     const what = e.target.closest('[data-do]')?.dataset.do;
     if (!what) return;
     if (what === 'view') { askDetails('view', toRest); return; }
+    if (what === 'email') { email(); return; }
     if (what === 'print') { if (person) window.print(); else askDetails('print', () => window.print()); return; }
     if (what === 'again') { answers = {}; saved = ''; details.reset(); } // a new health check, maybe for someone else
     step = 0; report.hidden = true; card.hidden = false; Paper.set(null);

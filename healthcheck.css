@@ -46,6 +46,8 @@
 .pg__lede + .pg__lede { margin-top: 8px; }
 .hc-link { padding: 0 8px; border: 0; background: none; font: 500 16px/20px var(--sans); color: var(--navy); cursor: pointer; text-decoration: underline; text-decoration-color: rgba(6,33,80,.25); text-underline-offset: 3px; }
 .hc-link:hover { text-decoration-color: currentColor; }
+.hc-mail { margin: 18px 0 0; font-size: 14px; line-height: 21px; color: var(--muted); overflow-wrap: anywhere; }
+.hc-mail .hc-link { padding: 0; font-size: inherit; line-height: inherit; }
 
 .hc-panel { padding: 28px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px rgba(6,33,80,.08), 0 32px 64px -40px rgba(20,36,107,.4); }
 .hc-panel h2 { margin: 0 0 8px; font-size: 18px; font-weight: 500; line-height: 24px; color: var(--ink); }
@@ -201,7 +203,7 @@ html.forced-dark .hc-box, html.forced-dark .hc-lock__card { background: #060e1d;
 html.forced-dark .hc-box::backdrop { background: rgba(0,4,12,0.7); }
 html.forced-dark .hc-box__close { color: #c3cfe2; }
 html.forced-dark .hc-box__close:hover { background: #151f31; }
-html.forced-dark .hc-box__text, html.forced-dark .hc-lock__card p { color: #b3b8c0; }
+html.forced-dark .hc-box__text, html.forced-dark .hc-mail, html.forced-dark .hc-lock__card p { color: #b3b8c0; }
 html.forced-dark .hc-lock__card p.hc-lock__title { color: #e9eef6; }
 html.forced-dark .hc-lock__card > svg { stroke: #8db0fb; }
 html.forced-dark .hc__nav .btn--primary { box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); }
