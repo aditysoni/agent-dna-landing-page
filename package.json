@@ -2,14 +2,16 @@
   "name": "agentdna-landing-page",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=22.12" },
   "scripts": {
     "build": "node scripts/build.js",
     "dev": "node --watch scripts/dev.js",
     "test": "node --test"
   },
   "dependencies": {
+    "@sparticuz/chromium": "^158.0.1",
     "marked": "^18.4.2",
+    "puppeteer-core": "^26.3.0",
     "yaml": "^2.9.1"
   }
 }
