@@ -14,11 +14,14 @@ ${read('healthpaper.css', 'utf8')}</style></head><body><script>${read('healthpap
   ...['emblem', 'wordmark', 'helix'].map((n) => [`assets/logo-${n}.png`, ['image/png', read(`assets/logo-${n}.png`)]]),
 ]);
 
+// Unpacked once per running copy of the function: two requests unpacking at the same time would start a half-written file
+let unpacked;
 const launch = async () => {
   if (!process.env.VERCEL) return puppeteer.launch({ headless: 'shell', ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' }) });
   const { default: chromium } = await import('@sparticuz/chromium');
   chromium.setGraphicsMode = false;
-  return puppeteer.launch({ headless: 'shell', args: puppeteer.defaultArgs({ args: chromium.args, headless: 'shell' }), executablePath: await chromium.executablePath() });
+  unpacked ??= chromium.executablePath().catch((err) => { unpacked = null; throw err; });
+  return puppeteer.launch({ headless: 'shell', args: await puppeteer.defaultArgs({ args: chromium.args, headless: 'shell' }), executablePath: await unpacked });
 };
 
 // `person` is { firstName, lastName }, as in healthcheck.js, or null for a report without a name
